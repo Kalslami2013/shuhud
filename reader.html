@@ -141,6 +141,7 @@ nav.main button[aria-selected="true"]{background:var(--moss);color:var(--parchme
 @media (min-width:760px){.feed{grid-template-columns:repeat(2,minmax(0,1fr))}.feed>.card,.feed>.lead,.feed>.more,.feed>.empty{grid-column:1/-1}}
 .tz{background:var(--bark);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:start;color:inherit;font:inherit;padding:0;backdrop-filter:blur(8px);transition:border-color .15s,transform .15s;min-width:0}
 .tz:hover,.tz:focus-visible{border-color:var(--th,var(--leaf));transform:translateY(-2px)}
+.tz{position:relative}.tz-link{position:absolute;inset:0;z-index:3;border-radius:inherit}
 .tz-img{width:100%;background:#0d1a14;position:relative;overflow:hidden;display:grid;place-items:center;font-size:54px}
 .tz-img.noimg{aspect-ratio:16/9}.tz-img:not(.noimg)>span{display:none}
 .tz-img{aspect-ratio:16/9}.tz-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
@@ -793,8 +794,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
 <button type="button" class="narr-stop" id="narr-stop" hidden>■ <span data-i18n="nStopAll">إيقاف القراءة</span></button>
 
 
-<script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1795764617"</script>
-<script src="local.js?v=1795764617"></script>
+<script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1795974191"</script>
+<script src="local.js?v=1795974191"></script>
 <script>
 const __nil=new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>"":k==="then"?undefined:k==="length"?0:(k==="hidden"||k==="disabled")?true:["value","textContent","innerHTML","innerText","src","href","className"].includes(k)?"":["files","options","children"].includes(k)?[]:__nil,set:()=>true,apply:()=>__nil});
 const __CUT=new Set(["az-key", "az-note", "az-region", "az-save", "b-clip", "b-copy", "b-open", "b-paste", "b-use", "d-adv", "d-angle", "d-az-box", "d-bridge", "d-bridge-box", "d-file", "d-go", "d-key-box", "d-len", "d-manual", "d-manual-box", "d-narr", "d-note", "d-out", "d-src", "d-text", "d-tone", "d-url", "drop", "files", "gh-box", "gh-link", "gh-save", "gh-tok", "gh-unlink", "k-key", "k-save", "m-angle", "m-caption", "m-cat", "m-crisis", "m-dispatch", "m-emoji", "m-fact", "m-figures", "m-files", "m-hab", "m-headline", "m-impacts", "m-name", "m-place", "m-preview", "m-question", "m-save", "m-title", "m-type", "media-add", "media-add-btn", "p-add-btn", "p-form", "p-logo", "p-name", "p-name-en", "p-save", "p-type", "p-url", "photo-in", "picks", "run-live", "run-pick", "run-track", "s-add-btn", "s-form", "s-plat", "s-save", "s-url", "scene-in", "st-actions", "st-amb", "st-amb-w", "st-audio-w", "st-body", "st-cap", "st-close", "st-dur", "st-dur-w", "st-motion", "st-motion-w", "st-mprev", "st-music", "st-note", "st-photo", "st-res", "st-res-w", "st-size", "st-size-w", "st-style", "st-style-w", "st-theme", "st-theme-w", "st-title", "st-tone", "st-tone-w", "studio", "tr-all", "tr-order", "tr-status", "track", "v-desk", "v-guide", "v-track"]);
@@ -1207,6 +1208,9 @@ let WIKIIMG={"Golden mahseer":"https://upload.wikimedia.org/wikipedia/commons/th
 fetch(SITE_DATA+"wiki-img.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{WIKIIMG={...WIKIIMG,...(j||{})};try{if(!editId)renderFeed()}catch(_){}}).catch(()=>{});
 fetch(SITE_DATA+"short-ids.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{SHORTID={...SHORTID,...(j||{})};if(openId)setPieceUrl(openId,true)}).catch(()=>{});
 function pieceUrl(id){return "https://alshuhud.org/p/"+(SHORTID[id]?SHORTID[id]:encodeURIComponent(id)+".html")}
+/* real links on piece cards (29 Nov 2026, Kamal): right-click or Ctrl/middle-click opens the piece in a new tab; a plain click still opens it in place */
+function pieceHref(id){const u=pieceUrl(id);return isEn()&&SHORTID[id]?u.replace("/p/","/en/p/"):u}
+const newTabClick=e=>e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button>0;
 /* Wikimedia thumbnails come at 330/500px: ask for 960px; if that size does not exist, fall back to the original link */
 function bigImg(u){u=String(u||"");const m=/^(https:\/\/upload\.wikimedia\.org\/.+\/thumb\/.+\/)(\d+)px-([^\/]+)$/.exec(u);return m&&+m[2]<960?m[1]+"960px-"+m[3]:u}
 /* the original file behind a Wikimedia thumbnail (always there, even when Wikimedia refuses to render a new size) */
@@ -1240,7 +1244,7 @@ function narrFit(el){const r=(el.naturalWidth||1)/(el.naturalHeight||1);el.class
 function narrHTML(u,name){return u?`<img class="narr" onload="narrFit(this)" data-full="${esc(bigImg(u))}" src="${esc(bigImg(u).replace("/960px-","/330px-"))}" alt="${esc(name||"")}" title="${esc(name||"")}" loading="lazy" onerror="const o=wikiOrig(this.src);if(o&&!this.dataset.orig){this.dataset.orig=1;this.src=o}else this.remove()">`:""}
 function teaserHTML(raw,lead){
   const i=L(raw),r=who(i);const sh=shownImg(raw),img=sh.img;
-  return `<article class="tz${lead?" lead":""}" style="--th:${THEMES[themeOf(raw)].ui}" data-open="${esc(raw.id)}" tabindex="0" role="link" aria-label="${esc(i.headline)}">
+  return `<article class="tz${lead?" lead":""}" style="--th:${THEMES[themeOf(raw)].ui}" data-open="${esc(raw.id)}" tabindex="0" role="link" aria-label="${esc(i.headline)}"><a class="tz-link" href="${esc(pieceHref(raw.id))}" tabindex="-1" aria-hidden="true"></a>
     <div class="tz-img${img?"":" noimg"}">${img?`<img src="${esc(bigImg(img))}" data-fb="${esc(img)}" alt="" loading="${lead?"eager":"lazy"}" onerror="imgFail(this)">${narrHTML(sh.narr,r.n)}`:""}<span aria-hidden="true">${r.e}</span></div>
     <div class="tz-b"><div class="tz-meta"><span class="tag">${esc(catName(raw.category||""))}</span><span>${fmtDate(i.createdAt||i.eventDate)}</span></div>
       <h3>${esc(i.headline)}</h3>${i.angle?`<p>${esc(i.angle)}</p>`:""}
@@ -1334,7 +1338,7 @@ function idFromPath(){const m=location.pathname.match(/^\/p\/([^\/]+?)(?:\.html)
 (()=>{try{const q=new URLSearchParams(location.search).get("p");if(q&&/^[\w-]{1,120}$/.test(q)){openId=q;window.__scrollTo=q;if(PIECE_URLS)history.replaceState({p:q},"","/p/"+encodeURIComponent(q)+".html"+location.hash)}}catch(e){}})();
 addEventListener("popstate",()=>{if(!PIECE_URLS)return;const id=idFromPath();if(id===openId)return;openId=id;renderFeed(true);if(id){const c=$(`#feed .card[data-id="${CSS.escape(id)}"]`);if(c)c.scrollIntoView({block:"start"})}});
 function openPiece(id){openId=openId===id?null:id;{const fqi=$("#feed-q");if(openId&&fqi&&fqi.value){fqi.value="";fqi.blur()}}setPieceUrl(openId);renderFeed(true);if(openId){const c=$(`#feed .card[data-id="${CSS.escape(id)}"]`);if(c)c.scrollIntoView({behavior:"smooth",block:"start"})}}
-$("#feed").addEventListener("click",e=>{if(e.target.closest("[data-more]")){shown+=12;renderFeed();return}const t=e.target.closest("[data-open]");if(t)openPiece(t.dataset.open)});
+$("#feed").addEventListener("click",e=>{if(e.target.closest("[data-more]")){shown+=12;renderFeed();return}const t=e.target.closest("[data-open]");if(t){if(e.target.closest("a.tz-link")&&newTabClick(e))return;e.preventDefault();openPiece(t.dataset.open)}});
 $("#feed").addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest("[data-open]");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openPiece(t.dataset.open)}});
 function updateStatus(){
   $("#status").classList.remove("count");
@@ -3110,7 +3114,7 @@ function rsFullHTML(r0){const r=rsGet(r0);const back=`<button class="btn rs-back
         <div><div class="rs-lbl">${T("rsSp")}</div><div class="rs-chips">${sp}</div></div>
         <div><div class="rs-lbl">${T("rsPl")}</div><div class="rs-chips">${x.pl.map(n=>`<span>${esc(n)}</span>`).join("")}</div></div>
         <div><div class="rs-lbl">${T("rsTh")}</div><p class="rs-th">${esc(x.th)}</p></div>
-        ${ps.length?`<div class="rs-seen"><div class="rs-lbl">${T("rsSeen")} (${ps.length})</div><ul>${ps.slice(0,8).map(raw=>`<li><a href="#" data-rsopen="${esc(raw.id)}">${esc(L(raw).headline)}</a></li>`).join("")}</ul></div>`:""}
+        ${ps.length?`<div class="rs-seen"><div class="rs-lbl">${T("rsSeen")} (${ps.length})</div><ul>${ps.slice(0,8).map(raw=>`<li><a href="${esc(pieceHref(raw.id))}" data-rsopen="${esc(raw.id)}">${esc(L(raw).headline)}</a></li>`).join("")}</ul></div>`:""}
         <div class="rs-ft"><a href="https://www.openstreetmap.org/?mlat=${r.ll[0]}&mlon=${r.ll[1]}#map=8/${r.ll[0]}/${r.ll[1]}" target="_blank" rel="noopener">${T("rsMap")} ↗</a><span>·</span><span>${T("rsSrc")}:</span>${r.src.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}${canEditCards()?`<button class="btn rs-edb" type="button" data-rsedit="${r.id}">${T("edBtn")}</button>`:""}</div>
       </aside>
     </div></article>`}
@@ -3183,7 +3187,7 @@ function atWarCard(id){const c=CONF.find(x=>x.id===id);if(!c)return "";const en=
   return `<div class="at-k">⚔️ ${T("atWarK")}</div><h3>${esc(x.name)}</h3><div class="at-meta">${esc(x.st)}</div>${c.img?`<figure class="at-wimg"><img src="${esc(c.img)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${c.credit?`<figcaption>📷 ${esc(c.credit)}</figcaption>`:""}</figure>`:""}<p class="at-wenv">${esc(x.env)}</p>
   ${x.ax?`<div class="at-ax"><b class="at-axh">${T("atWarAx")}</b>${x.ax.map(a=>`<div class="at-axi"><span class="at-axe">${a[0]}</span><div><b>${esc(a[1])}</b><p>${esc(a[2])}</p></div></div>`).join("")}</div>`:""}
   <div class="rs-figs at-wfigs">${x.figs.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join("")}</div>
-  ${near.length?`<div class="at-near"><b>🐾 ${T("atWarPcs")}</b>${near.map(n=>`<a href="#" data-atopen="${esc(n.id)}">${who(L(n.raw)).e} ${esc(L(n.raw).headline||"")} <span>· ${fmtDate(n.raw.createdAt)}</span></a>`).join("")}</div>`:""}
+  ${near.length?`<div class="at-near"><b>🐾 ${T("atWarPcs")}</b>${near.map(n=>`<a href="${esc(pieceHref(n.id))}" data-atopen="${esc(n.id)}">${who(L(n.raw)).e} ${esc(L(n.raw).headline||"")} <span>· ${fmtDate(n.raw.createdAt)}</span></a>`).join("")}</div>`:""}
   ${c.rs?`<button class="btn" type="button" data-atrs="${c.rs}">🌳 ${T("mgRes")}</button>`:""}
   <div class="at-wsrc">${c.src.map(s=>`<a class="at-src" href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])} ↗</a>`).join("")}</div>`}
 function atWarDraw(ctx,path,proj,t){AT.war=AT.layers.war?CONF:[];
@@ -3265,14 +3269,14 @@ function atCard(){const c=document.getElementById("at-card");if(!c)return;const 
   if(s.k==="p"){const raw=(items||[]).find(r=>r.id===s.id);if(!raw){c.innerHTML="";return}const i=L(raw),r=who(i);
     c.innerHTML=`<div class="at-k">${r.e} ${esc(r.n)}</div><h3>${esc(i.headline||"")}</h3><div class="at-meta"><span class="tag">${esc(catName(raw.category||""))}</span> ${esc(i.place||"")} · ${fmtDate(i.createdAt||raw.createdAt||i.eventDate)}</div>${i.angle?`<p>${esc(stripMd(i.angle))}</p>`:""}<button class="btn primary" type="button" data-atopen="${esc(raw.id)}">${T("atRead")}</button>`;return}
   if(s.k==="h"){const h=(AT.hot||[]).find(x=>x.id===s.id);if(!h){c.innerHTML="";return}
-    c.innerHTML=`<div class="at-k">🔥 ${T("atHotK")} · ${esc(catName(h.cat))}</div><h3>${esc(h.name)}</h3><div class="at-meta">${T("atHotN")(h.grp.length)}</div><div class="at-near">${h.grp.map(q=>`<a href="#" data-atopen="${esc(q.id)}">${who(L(q.raw)).e} ${esc(L(q.raw).headline||"")} <span>· ${fmtDate(q.raw.createdAt)}</span></a>`).join("")}</div>`;return}
+    c.innerHTML=`<div class="at-k">🔥 ${T("atHotK")} · ${esc(catName(h.cat))}</div><h3>${esc(h.name)}</h3><div class="at-meta">${T("atHotN")(h.grp.length)}</div><div class="at-near">${h.grp.map(q=>`<a href="${esc(pieceHref(q.id))}" data-atopen="${esc(q.id)}">${who(L(q.raw)).e} ${esc(L(q.raw).headline||"")} <span>· ${fmtDate(q.raw.createdAt)}</span></a>`).join("")}</div>`;return}
   if(s.k==="m"||s.k==="mr"){c.innerHTML=atMigCard(s);return}
   if(s.k==="w"){c.innerHTML=atWarCard(s.id);return}
   if(s.k==="r"){const r=rsGet(RESERVES.find(x=>x.id===s.id)),x=en?r.en:r.ar;
     c.innerHTML=`<div class="at-k">🌳 ${T("atReserve")}</div><h3>${esc(x.name)}</h3><div class="at-meta">${r.cc} ${esc(x.cty)} · ${esc(x.st)}</div><p>${esc(stripMd(x.about||"")).slice(0,260)}</p><button class="btn primary" type="button" data-atrs="${r.id}">${T("rsFull")}</button>`;return}
   const a=AT.alerts.find(x=>x.id===s.id);if(!a){c.innerHTML="";return}const near=atNear(a.lat,a.lon,1500);
   c.innerHTML=`<div class="at-k"><span class="at-dot" style="background:${AT_LEVEL[a.level]||AT_LEVEL.green}"></span>${AT_ICON[a.type]||"⚠️"} ${T("atLive")} · ${esc(a.src)} · ${atAgo(a.at)}</div><h3>${esc(en?a.en:a.ar)}</h3>${a.detail&&a.detail!==a.en?`<p class="at-det">${esc(a.detail)}</p>`:""}${a.url?`<a class="at-src" href="${esc(a.url)}" target="_blank" rel="noopener">${T("atSource")} ↗</a>`:""}
-    ${near.length?`<div class="at-near"><b>${T("atNear")}</b>${near.map(n=>`<a href="#" data-atopen="${esc(n.p.id)}">🐾 ${esc(L(n.p.raw).headline||"")} <span>(${Math.round(n.d)} ${en?"km":"كم"})</span></a>`).join("")}</div>`:""}`}
+    ${near.length?`<div class="at-near"><b>${T("atNear")}</b>${near.map(n=>`<a href="${esc(pieceHref(n.p.id))}" data-atopen="${esc(n.p.id)}">🐾 ${esc(L(n.p.raw).headline||"")} <span>(${Math.round(n.d)} ${en?"km":"كم"})</span></a>`).join("")}</div>`:""}`}
 function atList(){const l=document.getElementById("at-list");if(!l)return;const en=isEn();
   const wars=`<h3>⚔️ ${T("atWarList")}</h3><div class="at-wars">${[...CONF].sort((a,b)=>WAR_PRI.indexOf(a.id)-WAR_PRI.indexOf(b.id)).map(c=>`<button type="button" class="chip" data-atwar="${c.id}">⚔️ ${esc((en?c.en:c.ar).name)}</button>`).join("")}</div>`;
   if(AT.alertsFail){l.innerHTML=wars+`<p class="note">${T("atNoAlerts")}</p>`;return}
@@ -3283,7 +3287,7 @@ function atRenderChrome(){const b=document.getElementById("at-tools");if(!b)retu
 document.addEventListener("click",e=>{
   const l=e.target.closest("[data-atl]");if(l){AT.layers[l.dataset.atl]=!AT.layers[l.dataset.atl];if(l.dataset.atl==="mig")AT.migFocus=null;atRenderChrome();return}
   const m=e.target.closest("[data-atm]");if(m){AT.mode=m.dataset.atm;AT.zoom=1;AT.pan=[0,0];atRenderChrome();atSize();return}
-  const o=e.target.closest("[data-atopen]");if(o){e.preventDefault();const id=o.dataset.atopen;show("live");openId=null;openPiece(id);return}
+  const o=e.target.closest("[data-atopen]");if(o){if(o.tagName==="A"&&newTabClick(e))return;e.preventDefault();const id=o.dataset.atopen;show("live");openId=null;openPiece(id);return}
   const r=e.target.closest("[data-atrs]");if(r){show("ids");idsView("rs");rsOpen(r.dataset.atrs);return}
   const wb=e.target.closest("[data-atwar]");if(wb){const c=CONF.find(x=>x.id===wb.dataset.atwar);if(!c)return;AT.layers.war=true;AT.migFocus=null;AT.sel={k:"w",id:c.id};if(AT.mode==="globe")AT.rot=[-c.ll[1],-Math.max(-60,Math.min(60,c.ll[0]))];AT.idle=performance.now();atRenderChrome();atCard();document.getElementById("at-stage").scrollIntoView({behavior:"smooth",block:"center"});return}
   const g=e.target.closest("[data-atgo]");if(g){const a=AT.alerts.find(x=>x.id===g.dataset.atgo);if(!a)return;AT.sel={k:"a",id:a.id};AT.layers.alerts=true;if(AT.mode==="globe")AT.rot=[-a.lon,-Math.max(-60,Math.min(60,a.lat))];AT.idle=performance.now();atRenderChrome();atCard();document.getElementById("at-stage").scrollIntoView({behavior:"smooth",block:"center"})}});
@@ -3404,7 +3408,7 @@ function mgCardHTML(m){const en=isEn(),x=en?m.en:m.ar,s=mgStage(m,MG_M),ps=mgPie
     <div><div class="rs-lbl">${T("mgTh")}</div><p class="rs-ab">${esc(x.th)}</p></div>
     <div class="mg-src"><div class="rs-lbl">${T("mgSrc")}</div>${m.src.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])} ↗</a>`).join("")}</div>
   </details>
-  ${ps.length?`<div class="mg-pcs"><div class="rs-lbl">🐾 ${T("mgPcs")}</div>${ps.map(p=>`<a href="#" data-atopen="${esc(p.id)}">${esc(L(p).headline||"")}</a>`).join("")}</div>`:""}
+  ${ps.length?`<div class="mg-pcs"><div class="rs-lbl">🐾 ${T("mgPcs")}</div>${ps.map(p=>`<a href="${esc(pieceHref(p.id))}" data-atopen="${esc(p.id)}">${esc(L(p).headline||"")}</a>`).join("")}</div>`:""}
   <div class="mg-ft"><button class="btn primary" type="button" data-mggo="${m.id}">🌍 ${T("mgOnGlobe")}</button>${R?`<button class="btn" type="button" data-rssp="${esc(en?x.name:R.n)}">${R.e} ${T("mgCard")}</button>`:""}${m.rs?`<button class="btn" type="button" data-atrs="${m.rs}">🌳 ${T("mgRes")}</button>`:""}</div>
 </article>`}
 function renderMig(){const w=document.getElementById("mg-wrap");if(!w)return;
@@ -3496,7 +3500,7 @@ function idsView(v){document.querySelectorAll("[data-idv]").forEach(b=>b.setAttr
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-idv]");if(b){idsView(b.dataset.idv);return}
   const c=e.target.closest("[data-rssp]");if(c){const n=c.dataset.rssp;idsView("sp");spQuery=n;document.querySelectorAll(".sp-q:not(#feed-q)").forEach(o=>o.value=n);renderSpecies();const v=document.getElementById("v-ids");if(v)v.scrollIntoView({behavior:"smooth"});return}
-  const o=e.target.closest("[data-rsopen]");if(o){e.preventDefault();const id=o.dataset.rsopen;show("live");openId=null;openPiece(id)}});
+  const o=e.target.closest("[data-rsopen]");if(o){if(o.tagName==="A"&&newTabClick(e))return;e.preventDefault();const id=o.dataset.rsopen;show("live");openId=null;openPiece(id)}});
 function renderSpecies(){
   const ids=$("#ids-grid"),red=$("#red-grid");if(!ids||!red)return;
   const q=spQuery.trim().toLowerCase();
