@@ -806,8 +806,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
 <button type="button" class="narr-stop" id="narr-stop" hidden>■ <span data-i18n="nStopAll">إيقاف القراءة</span></button>
 
 
-<script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796066284"</script>
-<script src="local.js?v=1796066284"></script>
+<script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796066688"</script>
+<script src="local.js?v=1796066688"></script>
 <script>
 const __nil=new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>"":k==="then"?undefined:k==="length"?0:(k==="hidden"||k==="disabled")?true:["value","textContent","innerHTML","innerText","src","href","className"].includes(k)?"":["files","options","children"].includes(k)?[]:__nil,set:()=>true,apply:()=>__nil});
 const __CUT=new Set(["az-key", "az-note", "az-region", "az-save", "b-clip", "b-copy", "b-open", "b-paste", "b-use", "d-adv", "d-angle", "d-az-box", "d-bridge", "d-bridge-box", "d-file", "d-go", "d-key-box", "d-len", "d-manual", "d-manual-box", "d-narr", "d-note", "d-out", "d-src", "d-text", "d-tone", "d-url", "drop", "files", "gh-box", "gh-link", "gh-save", "gh-tok", "gh-unlink", "k-key", "k-save", "m-angle", "m-caption", "m-cat", "m-crisis", "m-dispatch", "m-emoji", "m-fact", "m-figures", "m-files", "m-hab", "m-headline", "m-impacts", "m-name", "m-place", "m-preview", "m-question", "m-save", "m-title", "m-type", "media-add", "media-add-btn", "p-add-btn", "p-form", "p-logo", "p-name", "p-name-en", "p-save", "p-type", "p-url", "photo-in", "picks", "run-live", "run-pick", "run-track", "s-add-btn", "s-form", "s-plat", "s-save", "s-url", "scene-in", "st-actions", "st-amb", "st-amb-w", "st-audio-w", "st-body", "st-cap", "st-close", "st-dur", "st-dur-w", "st-motion", "st-motion-w", "st-mprev", "st-music", "st-note", "st-photo", "st-res", "st-res-w", "st-size", "st-size-w", "st-style", "st-style-w", "st-theme", "st-theme-w", "st-title", "st-tone", "st-tone-w", "studio", "tr-all", "tr-order", "tr-status", "track", "v-desk", "v-guide", "v-track"]);
@@ -2391,6 +2391,26 @@ function proSetup(i){const acc=PRO_ACC[stItem&&stItem.category]||"#F2B84B";PP=pr
    Shorts, Reels and TikTok overlay the same places; tall phones also crop ~9% of each side. SZ (px) is set per slide by proFrame:
    s = margin on the side where lines start (right in Arabic), e = the other side, t = top, b = bottom; the physical right side always keeps the larger margin (the buttons) */
 let SZ=null,SZ_SHOW=false;const CT0=k=>(isEn()?{szBtn:"👁 Safe zone"}:{szBtn:"👁 المنطقة الآمنة"})[k];const szFor=(W,H,en)=>{const u=W/1080;return {s:(en?110:220)*u,e:(en?220:110)*u,t:250*u,b:560*u}};
+/* the ground of vertical-video text scenes (30 Nov 2026, Kamal: the dark lower part looked like we were running from the buttons):
+   the piece's photo, softened and darkened, drifting slowly, fills the whole frame down to the platform's own captions, as news Shorts do */
+const szSoftC=new Map();function szSoft(img){if(szSoftC.has(img))return szSoftC.get(img);
+  /* a smooth blur, made once: canvas blur where the browser has it, otherwise a small copy enlarged in two smooth steps (no blocks) */
+  const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,c=document.createElement("canvas"),w=360,h=Math.max(1,Math.round(w*ih/iw));c.width=w;c.height=h;const x=c.getContext("2d");x.imageSmoothingQuality="high";
+  if("filter" in x){x.filter="blur(10px)";x.drawImage(img,-20,-20,w+40,h+40);x.filter="none"}
+  else{const a=document.createElement("canvas");a.width=40;a.height=Math.max(1,Math.round(40*ih/iw));const ax=a.getContext("2d");ax.imageSmoothingQuality="high";ax.drawImage(img,0,0,a.width,a.height);
+    const b=document.createElement("canvas");b.width=120;b.height=Math.max(1,Math.round(120*ih/iw));const bx=b.getContext("2d");bx.imageSmoothingQuality="high";bx.drawImage(a,0,0,b.width,b.height);x.drawImage(b,0,0,w,h)}
+  szSoftC.set(img,c);return c}
+function szGround(ctx,W,H,u){const img=stPhoto||stNarr;ctx.fillStyle="#070b10";ctx.fillRect(0,0,W,H);
+  if(img){const sm=szSoft(img),t=MOTION?MOTION.t:0,r=Math.max(W/sm.width,H/sm.height)*(1.18+.04*Math.sin(t*.09)),dx=Math.sin(t*.06)*30*u,dy=Math.cos(t*.05)*40*u;
+    ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(sm,(W-sm.width*r)/2+dx,(H-sm.height*r)/2+dy,sm.width*r,sm.height*r);ctx.restore()}
+  ctx.fillStyle="rgba(5,8,12,.5)";ctx.fillRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(5,8,12,.35)");g.addColorStop(.35,"rgba(5,8,12,0)");g.addColorStop(.7,"rgba(5,8,12,.05)");g.addColorStop(1,"rgba(5,8,12,.6)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const a=ctx.createRadialGradient(W*.5,H*.42,0,W*.5,H*.42,W*.9);a.addColorStop(0,hexA(PP.acc,.16));a.addColorStop(1,hexA(PP.acc,0));ctx.fillStyle=a;ctx.fillRect(0,0,W,H)}
+/* each text scene of a vertical video sits in the optical middle of the safe zone: its drawn height is measured once, offscreen */
+function szShift(i,W,H,s){if(s._dy!=null)return s._dy;s._dy=0;try{const c=document.createElement("canvas");c.width=Math.round(W/4);c.height=Math.round(H/4);const x=c.getContext("2d");x.scale(.25,.25);
+  const keepM=MOTION;MOTION=null;s.draw(x,1);MOTION=keepM;const d=x.getImageData(0,0,c.width,c.height).data;let lo=-1,hi=-1;
+  for(let y=0;y<c.height;y++){for(let k=(y*c.width)*4+3;k<(y+1)*c.width*4;k+=4)if(d[k]>40){if(lo<0)lo=y;hi=y;break}}
+  if(lo>=0){const u=W/1080,a=s.sz.t+125*u,b=H-s.sz.b-100*u,top=lo*4,bot=hi*4+4,c0=(a+b)/2;let dy=c0-(top+bot)/2;dy=Math.min(dy,b-bot);dy=Math.max(dy,a-top);s._dy=Math.round(dy)}}catch(e){}return s._dy}
 let PRO_U=1;const proFont=(w,s)=>CL!=="en"&&s>=28*PRO_U?`${w>=700?800:500} ${s}px ${FDf()}`:`${w} ${s}px ${FBf()}`;
 /* «زجاجي»: the piece's own photo, softened and tinted with the subject colour, under one frosted panel (20 Nov 2026, Kamal) */
 const glassCache=new Map();
@@ -2426,7 +2446,8 @@ function proChrome(ctx,W,H,u,i,idx,total,onPhoto){const pad=SZ?SZ.s:80*u,pe=SZ?S
   const cat=CL==="en"?(CAT_EN[i.category]||i.category):i.category;
   if(cat){ctx.save();ctx.textAlign=AL("left");ctx.font=proFont(700,onPhoto?30*u:24*u);ctx.fillStyle=onPhoto&&!PP.color?"#FFFFFF":PP.acc;if(onPhoto){ctx.shadowColor="rgba(0,0,0,.65)";ctx.shadowBlur=14*u}ctx.fillText(cat,MX(pe),ty+pad+30*u);
     if(onPhoto&&!PP.color){const w=ctx.measureText(cat).width;ctx.shadowBlur=0;ctx.fillStyle=PP.base||PP.acc;ctx.fillRect(CL==="en"?W-pe-Math.min(w,90*u):pe,ty+pad+44*u,Math.min(w,90*u),5*u)}ctx.restore()}
-  ctx.fillStyle=onPhoto?"rgba(255,255,255,.22)":PP.rule;ctx.fillRect(CL==="en"?pad:pe,fy-104*u,W-pad-pe,2*u);
+  /* vertical video: no footer line or address in the lower part (the platform's own caption sits there; the brand is at the top) */
+  if(SZ)return;ctx.fillStyle=onPhoto?"rgba(255,255,255,.22)":PP.rule;ctx.fillRect(CL==="en"?pad:pe,fy-104*u,W-pad-pe,2*u);
   ctx.font=proFont(500,22*u);ctx.fillStyle=dim;ctx.direction="ltr";ctx.textAlign=AL("left");
   if(total)ctx.fillText(`${idx} / ${total}`,MX(pe),fy-62*u);
   ctx.textAlign=AL("right");ctx.fillText("alshuhud.org",MX(W-pad),fy-62*u)}
@@ -2486,7 +2507,7 @@ function proSlides(i,W,H,forVideo,target=0){
           sy=Math.max(top+110*u,top+90*u+(bottom-top-90*u-(vh+lh2+70*u))/2.4)}
         fade(ctx,p,a,a+.25,()=>{const q=forVideo?(p-a)/.4:1;
           let yy=txt(ctx,countUp(f.value,q),{x:W-pad,y:sy+big*.95,maxW:cw,font:proFont(700,big),color:PP.acc,lh:big*1.05,maxLines:2});
-          yy=txt(ctx,f.label,{x:W-pad,y:yy+18*u,maxW:cw*.92,font:proFont(500,40*u),color:PP.ink,lh:58*u,maxLines:Math.max(1,Math.floor((slot-big-120*u)/(58*u)))});
+          yy=txt(ctx,f.label,{x:W-pad,y:yy+18*u,maxW:cw*.92,font:proFont(500,(sz?46:40)*u),color:PP.ink,lh:(sz?64:58)*u,maxLines:Math.max(1,Math.floor((slot-big-120*u)/(58*u)))});
           if(f.source)txt(ctx,(en?"Source: ":"المصدر: ")+f.source,{x:W-pad,y:yy+14*u,maxW:cw,font:proFont(400,24*u),color:PP.faint,lh:34*u,maxLines:1})})});
     }})}
   /* 4 · chain of impact */
@@ -2536,9 +2557,10 @@ function proStill(i,W,H,slide,idx,total,res){const cv=document.createElement("ca
   proFrame(ctx,i,W,H,slide,idx,total,1,1,.5);return cv}
 function proFrame(ctx,i,W,H,s,idx,total,alpha,cp,pp){const u=W/1080;PRO_U=u;SZ=s.sz||null;const img=s.photo||(s.key&&sceneImgs[s.key]);
   const keep0=PP;if(s.ground==="color"&&!img)PP=proPal("color",PP.base||PP.acc);
-  ctx.save();ctx.globalAlpha*=alpha;proGround(ctx,W,H);if(img)proPhoto(ctx,W,H,img,s.key||"cover",pp,1,s.photo?1:1.25);ctx.restore();
+  const szg=!!(s.sz&&!img&&!GLASS()&&(stPhoto||stNarr));if(szg)PP={...PP,ink:"#FFFFFF",dim:"rgba(255,255,255,.8)",faint:"rgba(255,255,255,.62)",acc:PP.light||PP.color?(PP.base||PP.acc):PP.acc};
+  ctx.save();ctx.globalAlpha*=alpha;if(szg)szGround(ctx,W,H,u);else proGround(ctx,W,H);if(img)proPhoto(ctx,W,H,img,s.key||"cover",pp,1,s.photo?1:1.25);ctx.restore();
   const keep=PP;if(img)PP={...PP,ink:"#FFFFFF",dim:"rgba(255,255,255,.78)",faint:"rgba(255,255,255,.62)"};
-  ctx.save();ctx.globalAlpha*=alpha;if(!s.outro)proChrome(ctx,W,H,u,i,idx,total,!!img);s.draw(ctx,cp);ctx.restore();PP=keep0}
+  ctx.save();ctx.globalAlpha*=alpha;if(!s.outro)proChrome(ctx,W,H,u,i,idx,total,!!img);const dy=s.sz&&!s.outro&&s.key!=="cover"?szShift(i,W,H,s):0;if(dy)ctx.translate(0,dy);s.draw(ctx,cp);ctx.restore();PP=keep0}
 
 /* the first slide is drawn whole from the very first frame (17 Nov 2026, Kamal): players and social networks use that frame as the thumbnail */
 function renderFrame(ctx,i,W,H,S,time){
