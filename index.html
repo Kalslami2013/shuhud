@@ -806,8 +806,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
 <button type="button" class="narr-stop" id="narr-stop" hidden>■ <span data-i18n="nStopAll">إيقاف القراءة</span></button>
 
 
-<script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796066688"</script>
-<script src="local.js?v=1796066688"></script>
+<script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796069581"</script>
+<script src="local.js?v=1796069581"></script>
 <script>
 const __nil=new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>"":k==="then"?undefined:k==="length"?0:(k==="hidden"||k==="disabled")?true:["value","textContent","innerHTML","innerText","src","href","className"].includes(k)?"":["files","options","children"].includes(k)?[]:__nil,set:()=>true,apply:()=>__nil});
 const __CUT=new Set(["az-key", "az-note", "az-region", "az-save", "b-clip", "b-copy", "b-open", "b-paste", "b-use", "d-adv", "d-angle", "d-az-box", "d-bridge", "d-bridge-box", "d-file", "d-go", "d-key-box", "d-len", "d-manual", "d-manual-box", "d-narr", "d-note", "d-out", "d-src", "d-text", "d-tone", "d-url", "drop", "files", "gh-box", "gh-link", "gh-save", "gh-tok", "gh-unlink", "k-key", "k-save", "m-angle", "m-caption", "m-cat", "m-crisis", "m-dispatch", "m-emoji", "m-fact", "m-figures", "m-files", "m-hab", "m-headline", "m-impacts", "m-name", "m-place", "m-preview", "m-question", "m-save", "m-title", "m-type", "media-add", "media-add-btn", "p-add-btn", "p-form", "p-logo", "p-name", "p-name-en", "p-save", "p-type", "p-url", "photo-in", "picks", "run-live", "run-pick", "run-track", "s-add-btn", "s-form", "s-plat", "s-save", "s-url", "scene-in", "st-actions", "st-amb", "st-amb-w", "st-audio-w", "st-body", "st-cap", "st-close", "st-dur", "st-dur-w", "st-motion", "st-motion-w", "st-mprev", "st-music", "st-note", "st-photo", "st-res", "st-res-w", "st-size", "st-size-w", "st-style", "st-style-w", "st-theme", "st-theme-w", "st-title", "st-tone", "st-tone-w", "studio", "tr-all", "tr-order", "tr-status", "track", "v-desk", "v-guide", "v-track"]);
@@ -2371,6 +2371,13 @@ function forestAudio(ac,dest){
    the news and the figures lead; the narrator is a small signature and one quote. */
 const PRO=()=>{const s=$("#st-style");return !s||s.value!=="classic"};
 const PRO_ACC={"الحروب والبيئة":"#E5484D","كوارث بشرية":"#EF5B4C","التقنية والذكاء الاصطناعي":"#8B7CF6","التلوث":"#C9A227","المياه":"#22B8CF","الطاقة":"#F5A524","كوارث طبيعية":"#FF7A1A","الغابات":"#30A46C","المناخ":"#F76B15","البحار والمحيطات":"#3B8BFF","الميكروبات والأوبئة":"#D35BE8","الانقراض":"#E2B714","الكون":"#7C83FF","المدن":"#9AA6B8","الغذاء والزراعة":"#84CC16","الهجرة والنزوح":"#E8A04C","الطبيعة تتعافى":"#2FBF71"};
+/* Flexoki topic colours (30 Nov 2026, Kamal's colour reference, design/flexoki-colors.html in kamal-apps): calmer, print-like hues that sit together,
+   [on dark = Flexoki 400-ish, on light = 600/700]; PAL_FX=false brings back the older bright set */
+let PAL_FX=true;
+const PRO_ACC_FX={"الحروب والبيئة":["#D14D41","#AF3029"],"كوارث بشرية":["#E8705F","#942822"],"التقنية والذكاء الاصطناعي":["#8B7EC8","#5E409D"],"التلوث":["#D0A215","#8E6B01"],
+  "المياه":["#3AA99F","#24837B"],"الطاقة":["#DFB431","#8E6B01"],"كوارث طبيعية":["#DA702C","#BC5215"],"الغابات":["#768D21","#3D4C07"],"المناخ":["#EC8B49","#9D4310"],
+  "البحار والمحيطات":["#4385BE","#205EA6"],"الميكروبات والأوبئة":["#CE5D97","#A02F6F"],"الانقراض":["#E47DA8","#87285E"],"الكون":["#A699D0","#4F3685"],
+  "المدن":["#9F9D96","#575653"],"الغذاء والزراعة":["#A0AF54","#66800B"],"الهجرة والنزوح":["#5ABDAC","#1C6C66"],"الطبيعة تتعافى":["#BEC97E","#536907"]};
 let PP={},stNarr=null;
 const CALM_CATS=["الطبيعة تتعافى","الغذاء والزراعة","المياه","الغابات","البحار والمحيطات"];
 /* the card ground: dark for heavy news, light for calm subjects, or the subject's own colour */
@@ -2380,9 +2387,11 @@ function toneOf(raw){const v=$("#st-tone")?$("#st-tone").value:"auto";if(GLASS()
 function proPal(tone,acc){
   if(tone==="color")return{bg:acc,bg2:acc,ink:"#FFFFFF",dim:"rgba(255,255,255,.86)",faint:"rgba(255,255,255,.72)",rule:"rgba(255,255,255,.3)",acc:"#FFFFFF",base:acc,color:true,light:false};
   const light=tone==="light";
+  if(PAL_FX)return light?{bg:"#FFFCF0",bg2:"#F2F0E5",ink:"#100F0F",dim:"#575653",faint:"#6F6E69",rule:"rgba(16,15,15,.16)",acc,base:acc,light:true}
+              :{bg:"#100F0F",bg2:"#1C1B1A",ink:"#FFFCF0",dim:"#B7B5AC",faint:"#878580",rule:"rgba(255,252,240,.16)",acc,base:acc,light:false};
   return light?{bg:"#F4F1EA",bg2:"#E9E4D8",ink:"#12161B",dim:"#4B5563",faint:"#6B7280",rule:"rgba(18,22,27,.16)",acc,base:acc,light:true}
               :{bg:"#0B0F14",bg2:"#121821",ink:"#F5F3EE",dim:"#B4BCC8",faint:"#8792A2",rule:"rgba(255,255,255,.16)",acc,base:acc,light:false}}
-function proSetup(i){const acc=PRO_ACC[stItem&&stItem.category]||"#F2B84B";PP=proPal(toneOf(stItem),acc);return;
+function proSetup(i){const tone=toneOf(stItem),fx=PAL_FX&&PRO_ACC_FX[stItem&&stItem.category],acc=fx?fx[tone==="light"?1:0]:(PRO_ACC[stItem&&stItem.category]||"#F2B84B");PP=proPal(tone,acc);return;
   const light=false;PP=light?{bg:"#F4F1EA",bg2:"#E9E4D8",ink:"#12161B",dim:"#4B5563",faint:"#6B7280",rule:"rgba(18,22,27,.16)",acc,light:true}
           :{bg:"#0B0F14",bg2:"#121821",ink:"#F5F3EE",dim:"#B4BCC8",faint:"#8792A2",rule:"rgba(255,255,255,.16)",acc,light:false}}
 /* Arabic text from about 28px (at 1080 wide) up is set in the site's Camel face, as on alshuhud.org: bold weights become ExtraBold 800, the rest Medium 500;
