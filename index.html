@@ -810,8 +810,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
 <button type="button" class="narr-stop" id="narr-stop" hidden>■ <span data-i18n="nStopAll">إيقاف القراءة</span></button>
 
 
-<script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796107188"</script>
-<script src="local.js?v=1796107188"></script>
+<script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796107506"</script>
+<script src="local.js?v=1796107506"></script>
 <script>
 const __nil=new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>"":k==="then"?undefined:k==="length"?0:(k==="hidden"||k==="disabled")?true:["value","textContent","innerHTML","innerText","src","href","className"].includes(k)?"":["files","options","children"].includes(k)?[]:__nil,set:()=>true,apply:()=>__nil});
 const __CUT=new Set(["az-key", "az-note", "az-region", "az-save", "b-clip", "b-copy", "b-open", "b-paste", "b-use", "d-adv", "d-angle", "d-az-box", "d-bridge", "d-bridge-box", "d-file", "d-go", "d-key-box", "d-len", "d-manual", "d-manual-box", "d-narr", "d-note", "d-out", "d-src", "d-text", "d-tone", "d-url", "drop", "files", "gh-box", "gh-link", "gh-save", "gh-tok", "gh-unlink", "k-key", "k-save", "m-angle", "m-caption", "m-cat", "m-crisis", "m-dispatch", "m-emoji", "m-fact", "m-figures", "m-files", "m-hab", "m-headline", "m-impacts", "m-name", "m-place", "m-preview", "m-question", "m-save", "m-title", "m-type", "media-add", "media-add-btn", "p-add-btn", "p-form", "p-logo", "p-name", "p-name-en", "p-save", "p-type", "p-url", "photo-in", "picks", "run-live", "run-pick", "run-track", "s-add-btn", "s-form", "s-plat", "s-save", "s-url", "scene-in", "st-actions", "st-amb", "st-amb-w", "st-audio-w", "st-body", "st-cap", "st-close", "st-dur", "st-dur-w", "st-mlist", "st-motion", "st-motion-w", "st-mpop", "st-mprev", "st-music", "st-note", "st-photo", "st-res", "st-res-w", "st-size", "st-size-w", "st-style", "st-style-w", "st-theme", "st-theme-w", "st-title", "st-tone", "st-tone-w", "studio", "tr-all", "tr-order", "tr-status", "track", "v-desk", "v-guide", "v-track"]);
@@ -2736,12 +2736,25 @@ function capTexts(raw,lg){const en=lg==="en"&&raw.en,i=en?{...raw,...raw.en}:raw
   if(nar)L2.push("",en?`🐾 Told by: ${nar}`:`🐾 يرويها: ${nar}`);
   if(i.question)L2.push("",`❓ ${i.question}`);
   L2.push("",en?`Read the full testimony, with every source: ${link}`:`الشهادة كاملة بمصادرها: ${link}`,"",en?`📬 Weekly newsletter: alshuhud.substack.com`:`📬 النشرة الأسبوعية: alshuhud.substack.com`,"",tg);
-  return {short:shortT,long:L2.join("\n"),link}}
+  /* YouTube (1 Dec 2026, Kamal): a title (shown ~40–60 characters on phones, at most 100) and a description with link, sources and photo credit */
+  let ytT=head;if(ytT.length>100)ytT=ytT.slice(0,99).replace(/\s+\S*$/,"")+"…";
+  const L3=[ang];
+  if(f)L3.push("",`📊 ${f.value}${f.label?": "+f.label:""}${f.source?` (${f.source})`:""}`);
+  if(nar)L3.push("",en?`🐾 Told by: ${nar}`:`🐾 الراوي: ${nar}`);
+  L3.push("",en?`📖 Full testimony: ${link}`:`📖 الشهادة كاملة: ${link}`);
+  if(i.question)L3.push("",`❓ ${i.question}`);
+  let sn="";try{sn=srcNames(i)||""}catch(_){}
+  if(sn)L3.push("",(en?"Sources: ":"المصادر: ")+sn);
+  let cr=String((en&&raw.en&&raw.en.imageCredit)||raw.imageCredit||"").trim();if(en&&/[\u0600-\u06FF]/.test(cr))cr=cr.replace(/،/g,",").split("·").map(x=>x.trim()).filter(x=>!/[\u0600-\u06FF]/.test(x)).join(" · ")+(/أرشيفية/.test(cr)?" · Archive photo":"");if(cr)L3.push(en?`Photo: ${cr}`:`الصورة: ${cr}`);
+  L3.push("",en?"Shuhud: human crises, as the other species live them":"«شهود»: أزمات البشر كما تعيشها الكائنات الأخرى","🌐 alshuhud.org",en?"📬 alshuhud.substack.com":"📬 النشرة الأسبوعية: alshuhud.substack.com","",tg+" #Shorts");
+  return {short:shortT,long:L2.join("\n"),link,ytTitle:ytT,ytDesc:L3.join("\n")}}
 function renderCap(){const box=document.getElementById("st-cap");if(!box)return;if(!stItem||stItem.id==="draft"){box.innerHTML="";return}
   const lg=capLang||(isEn()&&stItem.en?"en":"ar"),t=capTexts(stItem,lg),en=isEn();
   box.innerHTML=`<div class="cap-box"><div class="cap-h"><b>${T("capH")}</b><span class="cap-lg"><button type="button" class="chip" data-caplg="ar" aria-pressed="${lg==="ar"}">عربي</button>${stItem.en?`<button type="button" class="chip" data-caplg="en" aria-pressed="${lg==="en"}">English</button>`:""}</span></div>
     <div class="cap-row"><div class="cap-l">${T("capShort")} <span class="cap-n">${t.short.length-t.link.length+23}/280</span></div><textarea readonly dir="${lg==="en"?"ltr":"rtl"}" rows="5">${esc(t.short)}</textarea><button type="button" class="btn" data-capcp="short">${T("capCopy")}</button></div>
-    <div class="cap-row"><div class="cap-l">${T("capLong")}</div><textarea readonly dir="${lg==="en"?"ltr":"rtl"}" rows="10">${esc(t.long)}</textarea><button type="button" class="btn" data-capcp="long">${T("capCopy")}</button></div></div>`}
+    <div class="cap-row"><div class="cap-l">${T("capLong")}</div><textarea readonly dir="${lg==="en"?"ltr":"rtl"}" rows="10">${esc(t.long)}</textarea><button type="button" class="btn" data-capcp="long">${T("capCopy")}</button></div>
+    <div class="cap-row"><div class="cap-l">${en?"YouTube · title":"يوتيوب · العنوان"} <span class="cap-n">${t.ytTitle.length}/100</span></div><textarea readonly dir="${lg==="en"?"ltr":"rtl"}" rows="2">${esc(t.ytTitle)}</textarea><button type="button" class="btn" data-capcp="ytTitle">${T("capCopy")}</button></div>
+    <div class="cap-row"><div class="cap-l">${en?"YouTube · description":"يوتيوب · الوصف"}</div><textarea readonly dir="${lg==="en"?"ltr":"rtl"}" rows="10">${esc(t.ytDesc)}</textarea><button type="button" class="btn" data-capcp="ytDesc">${T("capCopy")}</button></div></div>`}
 document.addEventListener("click",async e=>{const l=e.target.closest("[data-caplg]");if(l){capLang=l.dataset.caplg;renderCap();return}
   const c=e.target.closest("[data-capcp]");if(!c||!stItem)return;const lg=capLang||(isEn()&&stItem.en?"en":"ar"),t=capTexts(stItem,lg)[c.dataset.capcp];
   try{await navigator.clipboard.writeText(t);toast(T("capDone"))}catch(_){const ta=c.parentElement.querySelector("textarea");ta.select();try{document.execCommand("copy");toast(T("capDone"))}catch(__){}}});
