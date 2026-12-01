@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><body style="background:#111;color:#eee;font:15px monospace;padding:12px"><h3>Safari parse test</h3><pre id=o></pre><script>
+const cs=["5ba6d22", "53077e1", "82510a3", "5d1eb51", "3555d68", "69586b3", "dfee862", "125c6ee", "ddde00d", "ca8bdc5"],o=document.getElementById("o");const log=t=>{o.textContent+=t+"\n"};
+(async()=>{log(navigator.userAgent.slice(0,60));for(const c of cs){try{const s=await (await fetch("v_"+c+".js?"+Date.now())).text();const t0=performance.now();let r="OK";try{new Function(s)}catch(e){r="ERR "+e.name+": "+e.message}log(c+"  "+r+"  "+Math.round(performance.now()-t0)+"ms  "+s.length)}catch(e){log(c+" fetch fail "+e)}await new Promise(r=>setTimeout(r,50))}log("done")})();
+</script>
