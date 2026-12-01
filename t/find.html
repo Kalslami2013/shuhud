@@ -1,7 +1,0 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><body style="background:#111;color:#eee;font:14px monospace;padding:12px;word-break:break-all"><h3>Safari find test</h3><div id=n style="font-size:22px;color:#fc0"></div><pre id=o style="white-space:pre-wrap"></pre><script>
-const o=document.getElementById("o"),n=document.getElementById("n");
-(async()=>{const S=await (await fetch("stm.json?"+Date.now())).json();n.textContent="total "+S.length;await new Promise(r=>setTimeout(r,300));
-let bad=[];for(let k=0;k<S.length;k++){n.textContent="#"+k+" / "+S.length;o.textContent="trying #"+k+":\n"+S[k].slice(0,400);await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
- try{new Function(S[k])}catch(e){bad.push(k+" "+e.message)}}
-n.textContent="done "+S.length;o.textContent="errors: "+bad.join("\n")})();
-</script>
