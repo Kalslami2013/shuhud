@@ -817,10 +817,10 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
 <button type="button" class="narr-stop" id="narr-stop" hidden>■ <span data-i18n="nStopAll">إيقاف القراءة</span></button>
 
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796135220"</script>
-<script src="local.js?v=1796135220"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796135404"</script>
+<script src="local.js?v=1796135404"></script>
 <script>
-const __nil=new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>"":k==="then"?undefined:k==="length"?0:(k==="hidden"||k==="disabled")?true:["value","textContent","innerHTML","innerText","src","href","className"].includes(k)?"":["files","options","children"].includes(k)?[]:__nil,set:()=>true,apply:()=>__nil});
+window.__m="start";const __nil=new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>"":k==="then"?undefined:k==="length"?0:(k==="hidden"||k==="disabled")?true:["value","textContent","innerHTML","innerText","src","href","className"].includes(k)?"":["files","options","children"].includes(k)?[]:__nil,set:()=>true,apply:()=>__nil});
 const __CUT=new Set(["az-key", "az-note", "az-region", "az-save", "b-clip", "b-copy", "b-open", "b-paste", "b-use", "d-adv", "d-angle", "d-az-box", "d-bridge", "d-bridge-box", "d-file", "d-go", "d-key-box", "d-len", "d-manual", "d-manual-box", "d-narr", "d-note", "d-out", "d-src", "d-text", "d-tone", "d-url", "drop", "files", "gh-box", "gh-link", "gh-save", "gh-tok", "gh-unlink", "k-key", "k-save", "m-angle", "m-caption", "m-cat", "m-crisis", "m-dispatch", "m-emoji", "m-fact", "m-figures", "m-files", "m-hab", "m-headline", "m-impacts", "m-name", "m-place", "m-preview", "m-question", "m-save", "m-title", "m-type", "media-add", "media-add-btn", "p-add-btn", "p-form", "p-logo", "p-name", "p-name-en", "p-save", "p-type", "p-url", "photo-in", "picks", "run-live", "run-pick", "run-track", "s-add-btn", "s-form", "s-plat", "s-save", "s-url", "scene-in", "st-actions", "st-amb", "st-amb-w", "st-audio-w", "st-body", "st-cap", "st-close", "st-dur", "st-dur-w", "st-mlist", "st-motion", "st-motion-w", "st-mpop", "st-mprev", "st-music", "st-note", "st-photo", "st-res", "st-res-w", "st-size", "st-size-w", "st-style", "st-style-w", "st-theme", "st-theme-w", "st-title", "st-tone", "st-tone-w", "studio", "tr-all", "tr-order", "tr-status", "track", "v-desk", "v-guide", "v-track"]);
 const $=s=>{const e=document.querySelector(s);if(e)return e;const m=/^#([\w-]+)/.exec(s);return m&&__CUT.has(m[1])?__nil:null};
 var MEDIA_DIRTY=true;
@@ -966,7 +966,7 @@ const T=k=>DICT[lang][k]??DICT.ar[k];
 const catName=c=>lang==="en"?(CAT_EN[c]||c):c;
 const isEn=()=>lang==="en";
 /* the item as shown in the current language */
-function L(i){if(!isEn()||!i)return i;return i.en?{...i,...i.en,_tr:true}:{...i,_missing:true}}
+window.__m=1;function L(i){if(!isEn()||!i)return i;return i.en?{...i,...i.en,_tr:true}:{...i,_missing:true}}
 function applyStatic(){
   document.documentElement.lang=lang;document.documentElement.dir=isEn()?"ltr":"rtl";document.body.classList.toggle("en",isEn());
   document.title=window.SHUHUD_READER?(isEn()?"Shuhud | The world's crises, told by the species living them":"شهود | أزمات العالم بلسان الكائنات التي تعيشها"):(isEn()?"Shuhud":"شهود");
@@ -1120,7 +1120,7 @@ function srcList(i){
 }
 /* light markup in the testimony (17 Nov 2026, Kamal): **bold**, [text](https://link), "## " subheading, "> " quote, ![caption](image url) on its own paragraph */
 const MD_IMG=/^!\[([^\]\n]*)\]\(((?:https?:\/\/|\/_blob\/|media\/)[^\s)]+)\)$/;
-function mdInline(t){return t.replace(/\*\*([^*\n]+?)\*\*/g,"<strong>$1</strong>").replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g,(m,a,u)=>`<a href="${u}" target="_blank" rel="noopener nofollow">${a}</a>`)}
+window.__m=2;function mdInline(t){return t.replace(/\*\*([^*\n]+?)\*\*/g,"<strong>$1</strong>").replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g,(m,a,u)=>`<a href="${u}" target="_blank" rel="noopener nofollow">${a}</a>`)}
 function richText(src){return String(src||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(par=>{
   const raw=par.match(MD_IMG);if(raw){const u=pieceImg(raw[2]);return `<figure class="v-fig"><img src="${esc(u)}" alt="${esc(raw[1])}" loading="lazy" onerror="this.closest('figure').remove()">${raw[1]?`<figcaption>${esc(raw[1])}</figcaption>`:""}</figure>`}
   if(/^##\s+/.test(par))return `<h4 class="v-sub">${mdInline(esc(par.replace(/^##\s+/,"")))}</h4>`;
@@ -1284,7 +1284,7 @@ const RADAR_SRC={ar:["الأناضول","الجزيرة نت","الشرق الأ
 let radarAll=[],radarShown=12,radarAt="",reqIds=new Set();
 async function loadRadar(){try{const r=await fetch(RADAR_URL+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const l=await r.json();if(Array.isArray(l)){radarAll=l;renderRadar();try{renderPicks()}catch(e){}}}catch(e){}
   try{const r=await fetch(RADAR_URL.replace("feed.json","feed-status.json")+"?t="+Date.now(),{cache:"no-store"});if(r.ok){const j=await r.json();radarAt=j&&j.at||"";radarFoot()}}catch(e){}}
-function agoTxt(iso){const m=Math.max(1,Math.round((Date.now()-Date.parse(iso))/60000));const en=isEn();
+window.__m=3;function agoTxt(iso){const m=Math.max(1,Math.round((Date.now()-Date.parse(iso))/60000));const en=isEn();
   if(m<60)return en?m+" min ago":"منذ "+m+" د";const h=Math.round(m/60);if(h<24)return en?h+" h ago":"منذ "+h+" س";const d=Math.round(h/24);return en?d+" d ago":"منذ "+d+(d===1?" يوم":" أيام")}
 /* the whole radar list, newest first: the first screen keeps at most two items per outlet, older items follow as the reader scrolls */
 /* the Arabic page shows Arabic sources plus the world's press and bodies (English, French) through their machine translation; the English page shows English and French */
@@ -1448,7 +1448,7 @@ $("#track").addEventListener("click",e=>{const b=e.target.closest("[data-tk]");i
   if(window.SHUHUD_STANDALONE&&!READER){const li=b.closest("li");const open=li.querySelector(".mk-menu");document.querySelectorAll("#track .mk-menu").forEach(m=>m.remove());if(open)return;
     li.insertAdjacentHTML("beforeend",`<div class="mk-menu"><button class="btn" type="button" data-mko="manual" data-id="${esc(t.id)}">${T("mkManual")}</button><button class="btn" type="button" data-mko="bridge" data-id="${esc(t.id)}">${T("mkBridge")}</button><button class="btn export" type="button" data-mko="queue" data-id="${esc(t.id)}">${T("mkQueue")}</button></div>`);return}
   trackToDesk(t,sample?"auto":"bridge")});
-function trackToDesk(t,how){
+window.__m=4;function trackToDesk(t,how){
   const ta=$("#d-text");ta.value=`${t.trAr?t.trAr+"\n\n":""}${t.text}${t.en&&t.en.text&&t.en.text!==t.text?"\n\n"+t.en.text:""}\n\n(${t.date})`;ta.dataset.touched="1";$("#d-src").value=t.source||"";$("#d-url").value=t.url||"";$("#d-angle").value="";
   fromTrack=t.id;chosen="auto";renderRoster();
   location.hash="desk";show("desk");
@@ -1628,7 +1628,7 @@ async function translateItem(raw){
 }
 
 /* ---------- roster ---------- */
-function renderRoster(){
+window.__m=5;function renderRoster(){
   const counts={};items.forEach(i=>counts[i.animal]=(counts[i.animal]||0)+1);
   const rg=k=>isEn()?REGIONS.find(x=>x.k===k).en:REGIONS.find(x=>x.k===k).ar;
   $("#roster").innerHTML=REGIONS.map(R=>{const list=Object.entries(ROSTER).filter(([k,r])=>r.r===R.k);return `<h3 class="region">${esc(rg(R.k))}</h3><div class="roster-grid">${list.map(([k,r])=>`<button type="button" class="rc" data-rk="${k}"><div class="ava">${r.e}</div><div><b>${esc(rName(k))}</b><small>${esc(rBio(k))}</small><div class="cnt">${counts[k]?T("stories")(counts[k])+" · "+T("readThem"):READER?"":T("writeAs")}</div></div></button>`).join("")}</div>`}).join("");
@@ -1836,7 +1836,7 @@ const MX=x=>CL==="en"?CWd-x:x;                       /* positions are written ri
 const AL=a=>CL==="en"?(a==="right"?"left":a==="left"?"right":a):a;
 const DIR=()=>CL==="en"?"ltr":"rtl";
 const FR=(ctx,x,y,w,h)=>ctx.fillRect(CL==="en"?CWd-x-w:x,y,w,h);
-function setCanvasLang(i,W){CWd=W;CL=isEn()&&i.en?"en":"ar"}
+window.__m=6;function setCanvasLang(i,W){CWd=W;CL=isEn()&&i.en?"en":"ar"}
 let downloads=null,stItem=null,stMode="cards",stUrls=[],stAbort=null;
 const SIZES={info:[["long",1080,0],["4x5",1080,1350],["1x1",1080,1080],["9x16",1080,1920],["16x9",1920,1080],["a4",1240,1754]],cards:[["4x5",1080,1350],["3x4",1080,1440],["1x1",1080,1080],["9x16",1080,1920]],video:[["9x16",1080,1920],["4x5",1080,1350],["1x1",1080,1080]]};
 
@@ -2024,7 +2024,7 @@ function slidesFor(i,W,H,forVideo,target=0){
   if(forVideo&&target){const tot=S.reduce((a,x)=>a+x.d,0),f=Math.min(2.2,Math.max(.7,target/tot));S.forEach(x=>x.d*=f)}
   return S;
 }
-function drawStill(i,W,H,slide,idx,total,t=0,res=1){
+window.__m=7;function drawStill(i,W,H,slide,idx,total,t=0,res=1){
   const cv=document.createElement("canvas");cv.width=Math.round(W*res);cv.height=Math.round(H*res);const ctx=cv.getContext("2d"),u=W/1080;ctx.scale(res,res);
   if(PRO())return proStill(i,W,H,slide,idx,total,res);
   xbg(ctx,W,H,t);if(slide.key&&sceneImgs[slide.key])drawSceneBg(ctx,W,H,sceneImgs[slide.key]);brand.total=0;if(!slide.outro)brand(ctx,W,u,idx,total);slide.draw(ctx,1);if(!slide.outro)foot(ctx,W,H,u,i);return cv;
@@ -2239,7 +2239,7 @@ const THEME_KW=[
   ["city",/مدينة|مدن|حضري|مركز بيانات|مراكز البيانات|city|urban|data cent/i]
 ];
 const CAT_THEME={"البحار والمحيطات":"ocean","المياه":"river","الغابات":"forest","الانقراض":"forest","الكون":"cosmos","المدن":"city","الميكروبات والأوبئة":"lab","الهجرة والنزوح":"desert","الطبيعة تتعافى":"forest","الغذاء والزراعة":"fields","الحروب والبيئة":"war","كوارث بشرية":"war","التقنية والذكاء الاصطناعي":"city","التلوث":"city","الطاقة":"city","المناخ":"ice","كوارث طبيعية":"desert"};
-function themeOf(raw){
+window.__m=8;function themeOf(raw){
   if(raw.theme&&THEMES[raw.theme])return raw.theme;
   const txt=[raw.animalHabitat,raw.crisis,raw.angle,raw.headline,raw.place,raw.en&&raw.en.animalHabitat,raw.en&&raw.en.angle].filter(Boolean).join(" ");
   /* the narrator's habitat says the most about where the story lives */
@@ -2457,7 +2457,7 @@ function startMusic(ac,outs,name,total,extra){
   tick();const iv=setInterval(tick,100);stops.push(()=>clearInterval(iv));
   return()=>{stops.forEach(f=>f());try{master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(master.gain.value,ac.currentTime);master.gain.linearRampToValueAtTime(0,ac.currentTime+.4)}catch(e){}};
 }
-function trackFor(raw){const v=$("#st-music")?$("#st-music").value:"auto";return v==="auto"?autoTrack(raw):v}
+window.__m=9;function trackFor(raw){const v=$("#st-music")?$("#st-music").value:"auto";return v==="auto"?autoTrack(raw):v}
 
 /* ---------- video ---------- */
 function pickMime(){if(!window.MediaRecorder)return null;return["video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}})||null}
@@ -2667,7 +2667,7 @@ function proSlides(i,W,H,forVideo,target=0){
   return S;
 }
 /* one still card in the editorial style */
-function proStill(i,W,H,slide,idx,total,res){const cv=document.createElement("canvas");cv.width=Math.round(W*res);cv.height=Math.round(H*res);const ctx=cv.getContext("2d"),u=W/1080;ctx.scale(res,res);
+window.__m=10;function proStill(i,W,H,slide,idx,total,res){const cv=document.createElement("canvas");cv.width=Math.round(W*res);cv.height=Math.round(H*res);const ctx=cv.getContext("2d"),u=W/1080;ctx.scale(res,res);
   proFrame(ctx,i,W,H,slide,idx,total,1,1,.5);return cv}
 function proFrame(ctx,i,W,H,s,idx,total,alpha,cp,pp){const u=W/1080;PRO_U=u;SZ=s.sz||null;const img=s.photo||(s.key&&sceneImgs[s.key]);
   const keep0=PP;if(s.ground==="color"&&!img)PP=proPal("color",PP.base||PP.acc);
@@ -2818,7 +2818,7 @@ async function cePersist(){const m=stItem.cineText||{};try{localStorage.setItem(
   if(db&&stItem.id&&stItem.id!=="draft"){try{await db.collection("dispatches").doc(stItem.id).update({cineText:m})}catch(e){}}}
 function ceSet(k,val){const lg=cLang(),all={...(stItem.cineText||{})},m={...(all[lg]||{})};val=String(val).replace(/\s+/g," ").trim();
   if(val===String(CINE_AUTO[k]||"").trim())delete m[k];else m[k]=val;all[lg]=m;stItem={...stItem,cineText:all}}
-function ceHTML(){const O=cineOv(),lim=isEn()?15:12;
+window.__m=11;function ceHTML(){const O=cineOv(),lim=isEn()?15:12;
   return `<details class="cine-ed" open><summary>${CE("t")}</summary><p class="ce-note">${CE("note")}</p>${CE_KEYS.map(k=>{const v=k in O?O[k]:(CINE_AUTO[k]||""),n=cWords(v);
     return `<div class="ce-row${v.trim()?"":" off"}"><label for="ce-${k}">${CE(k)}</label><textarea id="ce-${k}" data-ce="${k}" rows="${["hook","witness","cause","mean","rest"].includes(k)?2:1}" dir="auto">${esc(v)}</textarea><span class="ce-n${n>lim?" over":""}">${n} ${CE("w")}</span></div>`}).join("")}
     <div class="ce-act"><button class="btn" type="button" id="ce-reset">${CE("reset")}</button></div></details>`}
@@ -2988,7 +2988,7 @@ const RUN_DAILY="تشغيل يدوي طلبه كمال الآن من داخل ا
 let mcp=null;
 const runsGet=()=>{try{return JSON.parse(localStorage.getItem(RUN_KEY)||"{}")}catch(e){return{}}};
 const runsSet=o=>{try{localStorage.setItem(RUN_KEY,JSON.stringify(o))}catch(e){}};
-function runNotes(){const last=runsGet();document.querySelectorAll("[data-note]").forEach(n=>{const k=n.dataset.note,t=last[k];if(n.dataset.msg){n.textContent=n.dataset.msg;return}
+window.__m=12;function runNotes(){const last=runsGet();document.querySelectorAll("[data-note]").forEach(n=>{const k=n.dataset.note,t=last[k];if(n.dataset.msg){n.textContent=n.dataset.msg;return}
   /* 20 Nov 2026 (Kamal): the busy note now ends as soon as the work is seen: new pieces or tracker items arrive in the live database,
      or the site's pieces.json is newer than the press (sync); otherwise it falls back to 15 minutes (5 for sync) */
   const hm=x=>new Date(x).toLocaleTimeString(isEn()?"en-GB":"ar",{hour:"2-digit",minute:"2-digit"}),done=last[k+"_done"];
@@ -3149,7 +3149,7 @@ let spWikiT=null;
 const iucnLink=sci=>"https://www.iucnredlist.org/search?query="+encodeURIComponent(sci);
 const photoSearch=s=>"https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search="+encodeURIComponent(s);
 let spEditK=null,spEdBusy=false;
-function spEditHTML(k){const s=spInfo(k),en=isEn();
+window.__m=13;function spEditHTML(k){const s=spInfo(k),en=isEn();
   const f=(key,lbl,val,rows)=>`<label class="l">${T(lbl)}</label>${rows?`<textarea class="ed-i" data-k="${key}" rows="${rows}">${esc(val||"")}</textarea>`:`<input class="ed-i" data-k="${key}" value="${esc(val||"")}">`}`;
   return `<div class="ed" data-sped="${esc(k)}">
     <p class="note">${T(en?"edNoteEn":"spEdNote")}</p>
@@ -3337,7 +3337,7 @@ document.addEventListener("click",e=>{const f=e.target.closest("[data-rsfull],[d
   if(a==="save"){rsSave(r,box);return}
   if(a==="del"){b.closest(".ed-row").remove();return}
   if(a==="addfig"||a==="addsrc"){const t=document.createElement("div");t.innerHTML=a==="addfig"?rsRow("fig","","",T("edVal"),T("edLbl")):rsRow("src","","",T("edSrcName"),"https://");box.querySelector(`[data-list="${a==="addfig"?"fig":"src"}"]`).appendChild(t.firstElementChild)}});
-function rsCardHTML(r0){const r=rsGet(r0);const en=isEn(),x=en?r.en:r.ar,ps=rsPieces(r);
+window.__m=14;function rsCardHTML(r0){const r=rsGet(r0);const en=isEn(),x=en?r.en:r.ar,ps=rsPieces(r);
   return `<article class="rs rs-brief" id="rs-${r.id}">
     <div class="rs-ph"><img src="${esc(r.img)}" alt="${esc(x.name)}" loading="lazy" onerror="this.remove()"><span class="rs-cty">${r.cc} ${esc(x.cty)}</span>${r.credit?`<span class="sp-cr">📷 ${esc(r.credit)}</span>`:""}</div>
     <div class="rs-bd">
@@ -3501,7 +3501,7 @@ function atDraw(now){const {ctx,w,h,dpr}=AT;if(!ctx)return;ctx.setTransform(dpr,
   if(AT.layers.pieces)atPieces().forEach(o=>put(o,(x,y)=>{let c="#f2b84b";try{c=THEMES[themeOf(o.raw)].ui||c}catch(e){}ctx.beginPath();ctx.arc(x,y,5.5,0,7);ctx.fillStyle=c;ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle="#f4efe2";ctx.stroke()}));
   atWarLabels(ctx,proj);
   if(AT.sel){const s=AT.pts.find(p=>p.o.k===AT.sel.k&&p.o.id===AT.sel.id);if(s){ctx.beginPath();ctx.arc(s.x,s.y,11,0,7);ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke()}}}
-function atHit(x,y){let best=null,bd=14;for(const p of AT.pts){const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=p}}return best}
+window.__m=15;function atHit(x,y){let best=null,bd=14;for(const p of AT.pts){const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=p}}return best}
 function atPick(x,y){/* a war label is the clearest target, so it wins over dots under it (20 Nov 2026, Kamal) */
   const wl=(AT.wlab||[]).find(b=>x>=b.x0&&x<=b.x1&&y>=b.y0&&y<=b.y1);if(wl){AT.sel={k:"w",id:wl.id};atCard();const cd=document.getElementById("at-card");if(cd&&innerWidth<900)cd.scrollIntoView({behavior:"smooth",block:"nearest"});return}
   const p=atHit(x,y);if(p){AT.sel={k:p.o.k,id:p.o.id};atCard();return}
@@ -3660,7 +3660,7 @@ function mgCardHTML(m){const en=isEn(),x=en?m.en:m.ar,s=mgStage(m,MG_M),ps=mgPie
   ${ps.length?`<div class="mg-pcs"><div class="rs-lbl">🐾 ${T("mgPcs")}</div>${ps.map(p=>`<a href="${esc(pieceHref(p.id))}" data-atopen="${esc(p.id)}">${esc(L(p).headline||"")}</a>`).join("")}</div>`:""}
   <div class="mg-ft"><button class="btn primary" type="button" data-mggo="${m.id}">🌍 ${T("mgOnGlobe")}</button>${R?`<button class="btn" type="button" data-rssp="${esc(en?x.name:R.n)}">${R.e} ${T("mgCard")}</button>`:""}${m.rs?`<button class="btn" type="button" data-atrs="${m.rs}">🌳 ${T("mgRes")}</button>`:""}</div>
 </article>`}
-function renderMig(){const w=document.getElementById("mg-wrap");if(!w)return;
+window.__m=16;function renderMig(){const w=document.getElementById("mg-wrap");if(!w)return;
   w.innerHTML=`<div class="mg-head"><p class="manifesto">${T("mgTitle")}</p><p class="at-sub">${T("mgSub")}</p>
     <div class="mg-months" role="toolbar">${Array.from({length:12},(_,i)=>`<button type="button" class="chip" aria-pressed="${i===MG_M}" data-mgm="${i}">${esc(mgMonth(i))}${i===new Date().getMonth()?" ●":""}</button>`).join("")}</div>
     <button class="btn" type="button" data-mggo="*">🌍 ${T("mgAll")}</button></div>
@@ -3895,7 +3895,7 @@ if(!window.SHUHUD_STANDALONE){const SIC=new Map(),sfx=u=>{if(!SIC.has(u))SIC.set
     nodes.forEach(n=>{const u=n.getAttribute(attr)||"";if(!u.startsWith("https://alshuhud.org/"))return;n.dataset.site=u;n.removeAttribute(attr);sfx(u).then(d=>{if(d&&n.dataset.site===u)n.setAttribute(attr,d)})})}};
   new MutationObserver(ms=>ms.forEach(m=>{m.addedNodes.forEach(n=>{if(n.nodeType===1)fix(n)});if(m.type==="attributes")fix(m.target)})).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","poster"]})}
 const vidTag=(m,f)=>m.poster?`<video src="${esc(mSrc(f))}" poster="${esc(/^media\/g_/.test(m.poster.url||"")&&Date.now()-Date.parse(m.createdAt||0)<9e5?"https://raw.githubusercontent.com/Kalslami2013/shuhud/main/"+m.poster.url:mView(m.poster))}" controls playsinline preload="none"></video>`:(()=>{const mm=/\/media\/([^/?#]+)\.(mp4|webm)$/i.exec(mSrc(f));return mm&&THUMBS.has(mm[1]+"."+mm[2])?`<video src="${esc(mSrc(f))}" poster="/media/t/${esc(mm[1])}.webp" controls playsinline preload="none"></video>`:`<video src="${esc(mSrc(f))}#t=2" controls playsinline preload="metadata"></video>`})();
-function mediaHTML(m){
+window.__m=17;function mediaHTML(m){
   const files=Array.isArray(m.files)?m.files:[];const isVid=f=>String(f.mime||"").startsWith("video/");
   let body="";
   const mdir=m.lang==="en"?"ltr":m.lang==="ar"?"rtl":(isEn()?"ltr":"rtl");
@@ -4058,7 +4058,7 @@ let partners=[],pArmed=null,pBusy=false;
 const P_TYPES=["funding","knowledge","media","tech"];
 const canEditPartners=()=>typeof canAddMedia==="function"&&canAddMedia();
 const canDelPartner=p=>(!!assets&&!!db&&!READER&&!window.SHUHUD_STANDALONE)||(typeof ghMode==="function"&&ghMode()&&!!ghTok()&&String(p.id).startsWith("g_"));
-function renderPartners(){
+window.__m=18;function renderPartners(){
   if(typeof renderSocials==="function")renderSocials();
   const box=$("#partners");if(!box)return;const pOnly=partners.filter(p=>!isSocial(p));const edit=canEditPartners();
   $("#p-add-btn").hidden=!edit;if(!edit)$("#p-form").hidden=true;
@@ -4146,7 +4146,7 @@ Object.assign(DICT.en,{instBtn:"📲 Install the app",instTitle:"Install the Shu
   addEventListener("keydown",e=>{if(e.key==="Escape")sheet.hidden=true});
 })();
 /* ---------- capabilities ---------- */
-applyStatic();renderCats();renderFeed();renderRoster();updateStatus();renderTrack();renderSpecies();renderMedia();renderPartners();
+window.__m="end";applyStatic();renderCats();renderFeed();renderRoster();updateStatus();renderTrack();renderSpecies();renderMedia();renderPartners();
 (async()=>{
   const c=window.claude;
   if(!c?.use){statusMsg="openInClaude";dbReady=true;updateStatus();renderFeed();return}
