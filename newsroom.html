@@ -95,6 +95,10 @@ button{font-family:inherit;cursor:pointer}
 .st-info img{width:100%;display:block}
 .st-video{display:flex;justify-content:center}
 .st-video canvas{max-width:100%;max-height:58vh;width:auto;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+.mp-wrap{position:relative;display:inline-block}#st-mlist{padding:4px 10px}
+#st-mpop{position:absolute;z-index:40;top:calc(100% + 6px);inset-inline-start:0;width:270px;max-height:min(420px,60vh);overflow:auto;background:#121a16;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+#st-mpop .mp{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:14px}#st-mpop .mp:hover,#st-mpop .mp.on{background:rgba(156,199,122,.16)}#st-mpop .mp.sel{color:var(--amber)}
+#st-mpop .mp i{font-style:normal;opacity:.55;font-size:12px;margin-inline-start:auto}#st-mpop .hint{font-size:12px;color:var(--dim);padding:4px 10px 8px}
 .sz-wrap{position:relative;display:inline-block;max-width:100%}.sz-ov{position:absolute;inset:0;pointer-events:none;display:none;border-radius:12px;overflow:hidden}.sz-wrap.on .sz-ov{display:block}
 .sz-ov i{position:absolute;background:rgba(230,60,60,.32);outline:1px dashed rgba(255,120,120,.9)}.sz-top{top:0;left:0;right:0;height:11%}.sz-bot{bottom:0;left:0;right:0;height:29%}.sz-btns{right:0;top:45%;height:26%;width:19%}.sz-l{left:0;top:11%;bottom:29%;width:9%}.sz-r{right:0;top:11%;height:34%;width:9%}
 .st-out{width:100%;max-height:50vh;margin-top:12px;border-radius:12px;background:#000}
@@ -1004,7 +1008,7 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   <div class="st-panel">
     <div class="st-head"><h3 id="st-title" data-i18n="stTitle">استوديو التصدير</h3><button class="btn" id="st-close" type="button" data-i18n="close">إغلاق</button></div>
     <div class="st-tabs" role="tablist"><button type="button" role="tab" data-m="cards" aria-selected="true" data-i18n="tCards">بطاقات سوشيال</button><button type="button" role="tab" data-m="info" aria-selected="false" data-i18n="tInfo">إنفوجراف</button><button type="button" role="tab" data-m="video" aria-selected="false" data-i18n="tVideo">فيديو</button></div>
-    <div class="st-opts"><label id="st-size-w"><span data-i18n="size">المقاس</span> <select id="st-size" class="mini"></select></label><label id="st-theme-w"><span data-i18n="themeLbl">الطابع</span> <select id="st-theme" class="mini"><option value="auto">auto</option><option value="forest">forest</option><option value="river">river</option><option value="fields">fields</option><option value="ocean">ocean</option><option value="desert">desert</option><option value="ice">ice</option><option value="war">war</option><option value="city">city</option><option value="cosmos">cosmos</option><option value="lab">lab</option></select></label><label id="st-style-w"><span data-i18n="styleLbl">الأسلوب</span> <select id="st-style" class="mini"><option value="pro">pro</option><option value="glass">glass</option><option value="classic">classic</option></select></label><label id="st-tone-w"><span data-i18n="toneLbl">الخلفية</span> <select id="st-tone" class="mini"><option value="auto">auto</option><option value="dark">dark</option><option value="light">light</option><option value="color">color</option></select></label><label id="st-res-w"><span data-i18n="res">الدقة</span> <select id="st-res" class="mini"><option value="2">×2</option><option value="1">×1</option><option value="3">×3</option></select></label><label id="st-audio-w" hidden><span data-i18n="music">الموسيقى</span> <select id="st-music" class="mini"></select></label><label id="st-amb-w" hidden><span data-i18n="ambLbl">أصوات الخلفية</span> <select id="st-amb" class="mini"></select><button class="btn" type="button" id="st-mprev" data-i18n="listen">استمع</button></label><label id="st-motion-w" hidden><span data-i18n="motionLbl">حركة الصور</span> <select id="st-motion" class="mini"></select></label><label id="st-dur-w" hidden><span data-i18n="durLbl">المدة</span> <select id="st-dur" class="mini"><option value="0">auto</option><option value="45">45</option><option value="60">60</option><option value="90">90</option><option value="120">120</option></select></label></div>
+    <div class="st-opts"><label id="st-size-w"><span data-i18n="size">المقاس</span> <select id="st-size" class="mini"></select></label><label id="st-theme-w"><span data-i18n="themeLbl">الطابع</span> <select id="st-theme" class="mini"><option value="auto">auto</option><option value="forest">forest</option><option value="river">river</option><option value="fields">fields</option><option value="ocean">ocean</option><option value="desert">desert</option><option value="ice">ice</option><option value="war">war</option><option value="city">city</option><option value="cosmos">cosmos</option><option value="lab">lab</option></select></label><label id="st-style-w"><span data-i18n="styleLbl">الأسلوب</span> <select id="st-style" class="mini"><option value="pro">pro</option><option value="glass">glass</option><option value="classic">classic</option></select></label><label id="st-tone-w"><span data-i18n="toneLbl">الخلفية</span> <select id="st-tone" class="mini"><option value="auto">auto</option><option value="dark">dark</option><option value="light">light</option><option value="color">color</option></select></label><label id="st-res-w"><span data-i18n="res">الدقة</span> <select id="st-res" class="mini"><option value="2">×2</option><option value="1">×1</option><option value="3">×3</option></select></label><label id="st-audio-w" hidden><span data-i18n="music">الموسيقى</span> <select id="st-music" class="mini"></select><span class="mp-wrap"><button class="btn" type="button" id="st-mlist">🎧</button><div id="st-mpop" role="listbox" hidden></div></span></label><label id="st-amb-w" hidden><span data-i18n="ambLbl">أصوات الخلفية</span> <select id="st-amb" class="mini"></select><button class="btn" type="button" id="st-mprev" data-i18n="listen">استمع</button></label><label id="st-motion-w" hidden><span data-i18n="motionLbl">حركة الصور</span> <select id="st-motion" class="mini"></select></label><label id="st-dur-w" hidden><span data-i18n="durLbl">المدة</span> <select id="st-dur" class="mini"><option value="0">auto</option><option value="45">45</option><option value="60">60</option><option value="90">90</option><option value="120">120</option></select></label></div>
     <div class="st-photo" id="st-photo"></div>
     <div id="st-body"></div>
     <div class="st-actions" id="st-actions"></div>
@@ -1013,8 +1017,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>window.SHUHUD_BUILD="1796106943"</script>
-<script src="local.js?v=1796106943"></script>
+<script>window.SHUHUD_BUILD="1796107188"</script>
+<script src="local.js?v=1796107188"></script>
 <script>
 const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -2909,7 +2913,7 @@ async function saveBlob(blob,filename){
 const toBlob=cv=>new Promise(r=>cv.toBlob(r,"image/png"));
 function clearUrls(){stUrls.forEach(u=>URL.revokeObjectURL(u));stUrls=[]}
 function openStudio(raw){if(typeof stopNarration==="function")stopNarration();stItem=raw;$("#st-theme").value="auto";if($("#st-style"))$("#st-style").value="pro";if($("#st-tone"))$("#st-tone").value="auto";stPhoto=null;stPhotoLocal=false;$("#studio").hidden=false;document.body.style.overflow="hidden";setMode(stMode);setTimeout(()=>$("#st-close").focus(),30)}
-function closeStudio(){if(stAbort)stAbort();if(typeof mPrev==="function"&&mPrev)mPrev();clearUrls();$("#studio").hidden=true;document.body.style.overflow=""}
+function closeStudio(){if(stAbort)stAbort();try{mpClose()}catch(e){}if(typeof mPrev==="function"&&mPrev)mPrev();clearUrls();$("#studio").hidden=true;document.body.style.overflow=""}
 const ST_SIZE={};
 $("#st-size").addEventListener("change",e=>{ST_SIZE[stMode]=e.target.value});
 function setMode(m){
@@ -3004,6 +3008,22 @@ $("#studio").addEventListener("click",e=>{if(e.target.id==="studio")closeStudio(
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#studio").hidden)closeStudio()});
 document.querySelectorAll("#studio .st-tabs button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 $("#st-size").onchange=renderStudio;$("#st-res").onchange=renderStudio;
+/* hover to hear (1 Dec 2026, Kamal): a list of the tracks; resting the pointer on one plays a few seconds of it, a click chooses it.
+   The list is opened by a click, which lets the browser start sound. On touch screens ▶ plays and the name chooses */
+let MP={ac:null,stop:null,row:null,tm:0};
+function mpStop(){clearTimeout(MP.tm);if(MP.stop){try{MP.stop()}catch(e){}MP.stop=null}if(MP.row){MP.row.classList.remove("on");MP.row=null}}
+function mpPlay(row){if(MP.row===row)return;mpStop();const k=row.dataset.k,name=k==="auto"?autoTrack(stItem):k;if(name==="none")return;
+  try{if(!MP.ac)MP.ac=new (window.AudioContext||window.webkitAudioContext)();MP.ac.resume&&MP.ac.resume();MP.stop=startMusic(MP.ac,[MP.ac.destination],name,9,"none");MP.row=row;row.classList.add("on");MP.tm=setTimeout(mpStop,9200)}catch(e){}}
+function mpClose(){mpStop();$("#st-mpop").hidden=true}
+$("#st-mlist").onclick=e=>{e.stopPropagation();const pop=$("#st-mpop");if(!pop.hidden){mpClose();return}if(typeof mPrev==="function"&&mPrev)mPrev();
+  try{if(!MP.ac)MP.ac=new (window.AudioContext||window.webkitAudioContext)();MP.ac.resume&&MP.ac.resume()}catch(e){}
+  const cur=$("#st-music").value,M=T("mtracks");pop.innerHTML=`<div class="hint">${isEn()?"Rest the pointer on a track to hear it · click to choose":"ضع المؤشر على اللحن لتسمعه · اضغط لتختاره"}</div>`+TRACK_ORDER.map(k=>`<div class="mp${k===cur?" sel":""}" role="option" data-k="${k}"><span>${esc(k==="auto"?M.auto+" ("+M[autoTrack(stItem)]+")":M[k])}</span>${k!=="none"?`<i data-play>▶</i>`:""}</div>`).join("");pop.hidden=false};
+$("#st-mpop").addEventListener("mouseover",e=>{const r=e.target.closest(".mp");if(r&&matchMedia("(hover:hover)").matches)mpPlay(r)});
+$("#st-mpop").addEventListener("mouseleave",mpStop);
+$("#st-mpop").addEventListener("click",e=>{e.stopPropagation();const r=e.target.closest(".mp");if(!r)return;if(e.target.closest("[data-play]")){if(MP.row===r)mpStop();else mpPlay(r);return}
+  const s=$("#st-music");s.value=r.dataset.k;s.dispatchEvent(new Event("change"));mpClose()});
+document.addEventListener("click",e=>{const p=$("#st-mpop");if(p&&!p.hidden&&!e.target.closest(".mp-wrap"))mpClose()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const p=$("#st-mpop");if(p&&!p.hidden)mpClose()}});
 let mPrev=null;$("#st-mprev").onclick=()=>{const b=$("#st-mprev");if(mPrev){mPrev();mPrev=null;b.textContent=T("listen");return}const name=trackFor(stItem);if(name==="none"&&$("#st-amb").value==="none")return;try{const ac=new (window.AudioContext||window.webkitAudioContext)();const stop=startMusic(ac,[ac.destination],name==="none"?"silence":name,20,$("#st-amb").value);const tm=setTimeout(()=>{mPrev&&mPrev()},20500);mPrev=()=>{clearTimeout(tm);stop();setTimeout(()=>ac.close(),500);mPrev=null;b.textContent=T("listen")};b.textContent=T("mstop")}catch(e){}};
 $("#st-music").onchange=()=>{if(mPrev)mPrev()};$("#st-amb").onchange=()=>{if(mPrev)mPrev()};$("#st-dur").onchange=renderStudio;$("#st-motion").onchange=()=>{};$("#st-style").onchange=renderStudio;$("#st-theme").onchange=renderStudio;$("#st-tone").onchange=renderStudio;
 
