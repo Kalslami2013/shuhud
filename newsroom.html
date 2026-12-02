@@ -1024,8 +1024,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796184659"</script>
-<script src="local.js?v=1796184659"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796184915"</script>
+<script src="local.js?v=1796184915"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -3083,11 +3083,12 @@ function capTexts(raw,lg){const en=lg==="en"&&raw.en,i=en?{...raw,...raw.en}:raw
   const L3=[ang];
   if(f)L3.push("",`📊 ${f.value}${f.label?": "+f.label:""}${f.source?` (${f.source})`:""}`);
   if(nar)L3.push("",en?`🐾 Told by: ${nar}`:`🐾 الراوي: ${nar}`);
-  L3.push("",en?`📖 Full testimony: ${link}`:`📖 الشهادة كاملة: ${link}`);
+  L3.push("",en?`📖 Full testimony, with all sources: ${link}`:`📖 الشهادة كاملة بمصادرها: ${link}`);
   if(i.question)L3.push("",`❓ ${i.question}`);
-  let sn="";try{sn=srcNames(i)||""}catch(_){}
-  if(sn)L3.push("",(en?"Sources: ":"المصادر: ")+sn);
-  let cr=String((en&&raw.en&&raw.en.imageCredit)||raw.imageCredit||"").trim();if(en&&/[\u0600-\u06FF]/.test(cr))cr=cr.replace(/،/g,",").split("·").map(x=>x.trim()).filter(x=>!/[\u0600-\u06FF]/.test(x)).join(" · ")+(/أرشيفية/.test(cr)?" · Archive photo":"");if(cr)L3.push(en?`Photo: ${cr}`:`الصورة: ${cr}`);
+  /* sources live on the piece page (link above); the photos keep a short credit only: author and licence, as the licences ask (Kamal, 2 Dec 2026) */
+  const shortCr=c=>{c=String(c||"").replace(/،/g,",").trim();if(!c)return"";const seg=c.split("·").map(x=>x.trim()).filter(Boolean),hit=seg.find(x=>/\bCC\b|public domain|\bPD\b|NASA|NOAA|USGS|ESA|©/i.test(x))||seg.filter(x=>/[A-Za-z]/.test(x)&&!/[\u0600-\u06FF]/.test(x))[0]||"";return hit.replace(/,?\s*(via\s+)?Wikimedia Commons/i,"").replace(/\s+,/g,",").trim()};
+  const crs=[...new Set([shortCr(raw.__narrCredit),shortCr((en&&raw.en&&raw.en.imageCredit)||raw.imageCredit)].filter(Boolean))];
+  if(crs.length)L3.push("",(en?"📷 Photos: ":"📷 الصور: ")+crs.join(" · "));
   L3.push("",en?"Shuhud: human crises, as the other species live them":"«شهود»: أزمات البشر كما تعيشها الكائنات الأخرى","🌐 alshuhud.org",en?"📬 alshuhud.substack.com":"📬 النشرة الأسبوعية: alshuhud.substack.com","",tg+" #Shorts");
   return {short:shortT,long:L2.join("\n"),link,ytTitle:ytT,ytDesc:L3.join("\n")}}
 function renderCap(){const box=document.getElementById("st-cap");if(!box)return;if(!stItem||stItem.id==="draft"){box.innerHTML="";return}
