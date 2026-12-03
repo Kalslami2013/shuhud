@@ -1029,8 +1029,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796210172"</script>
-<script src="local.js?v=1796210172"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796300505"</script>
+<script src="local.js?v=1796300505"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -2138,7 +2138,7 @@ function cineSlides(i,W,H,target,forCover=false){const u=W/1080,r=whoC(i),en=CL=
     fade(ctx,p,0,.3,()=>{const keep={parch:XC.parch,dim:XC.dim,amber:XC.amber};XC.parch="#FFFCF0";XC.dim="rgba(255,255,255,.75)";XC.amber="#f2b84b";signoff(ctx,W/2,mid-230*u,2*u);Object.assign(XC,keep)});
     fade(ctx,p,.2,.5,()=>{ctx.textAlign="center";ctx.direction=DIR();ctx.font=`${en?700:800} ${54*u}px ${FDf()}`;ctx.fillStyle="#FFFCF0";if(cta)ctx.fillText(cta,W/2,mid+130*u);
       ctx.font=proFont(700,34*u);ctx.fillStyle=PP.acc;ctx.direction="ltr";ctx.fillText(link,W/2,mid+200*u)})}});
-  S.forEach(x=>x.sz=sz);
+  S.forEach(x=>{x.sz=sz;/* a photo Kamal added to a scene wins over the automatic one */if(x.key&&x.key!=="cover"&&sceneImgs[x.key])x.photo=sceneImgs[x.key]});
   if(target){const tot=S.reduce((a,x)=>a+x.d,0),k=Math.min(1.6,Math.max(.85,target/tot));S.forEach(x=>x.d*=k)}
   return S}
 function slidesFor(i,W,H,forVideo,target=0){
