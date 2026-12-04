@@ -868,8 +868,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
 <button type="button" class="narr-stop" id="narr-stop" hidden>■ <span data-i18n="nStopAll">إيقاف القراءة</span></button>
 
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796401397"</script>
-<script src="local.js?v=1796401397"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796403036"</script>
+<script src="local.js?v=1796403036"></script>
 <script>
 window.__m="start";const __nil=new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>"":k==="then"?undefined:k==="length"?0:(k==="hidden"||k==="disabled")?true:["value","textContent","innerHTML","innerText","src","href","className"].includes(k)?"":["files","options","children"].includes(k)?[]:__nil,set:()=>true,apply:()=>__nil});
 const __CUT=new Set(["az-key", "az-note", "az-region", "az-save", "b-clip", "b-copy", "b-open", "b-paste", "b-use", "d-adv", "d-angle", "d-az-box", "d-bridge", "d-bridge-box", "d-file", "d-go", "d-key-box", "d-len", "d-manual", "d-manual-box", "d-narr", "d-note", "d-out", "d-src", "d-text", "d-tone", "d-url", "drop", "files", "gh-box", "gh-link", "gh-save", "gh-tok", "gh-unlink", "k-key", "k-save", "m-angle", "m-caption", "m-cat", "m-crisis", "m-dispatch", "m-emoji", "m-fact", "m-figures", "m-files", "m-hab", "m-headline", "m-impacts", "m-name", "m-place", "m-preview", "m-question", "m-save", "m-title", "m-type", "media-add", "media-add-btn", "p-add-btn", "p-form", "p-logo", "p-name", "p-name-en", "p-save", "p-type", "p-url", "photo-in", "picks", "run-live", "run-pick", "run-track", "s-add-btn", "s-form", "s-plat", "s-save", "s-url", "scene-in", "st-actions", "st-amb", "st-amb-w", "st-audio-w", "st-body", "st-cap", "st-close", "st-dur", "st-dur-w", "st-mlist", "st-motion", "st-motion-w", "st-mpop", "st-mprev", "st-music", "st-note", "st-photo", "st-res", "st-res-w", "st-size", "st-size-w", "st-style", "st-style-w", "st-theme", "st-theme-w", "st-title", "st-tone", "st-tone-w", "studio", "tr-all", "tr-order", "tr-status", "track", "v-desk", "v-guide", "v-track"]);
@@ -2109,7 +2109,7 @@ function slidesFor(i,W,H,forVideo,target=0){
   }
   S.push({d:4.5,outro:true,draw:(ctx,p)=>{
     const mid=H*(ratio>1.5?.3:.27);
-    fade(ctx,p,0,.3,()=>{signoff(ctx,W/2,mid-130*u,2*u)});
+    fade(ctx,p,0,.3,()=>{signoff(ctx,W/2,mid-130*u,2*u,pLink(i))});
     fade(ctx,p,.25,.6,()=>{let y=mid+300*u;
       if(i.fact){const fo={x:W-pad-30*u,y:y+76*u,maxW:cw-60*u,font:`400 ${28*u}px ${FB}`,color:XC.parch,lh:44*u,maxLines:ratio>1.5?7:4};const h=txt(ctx,i.fact,{...fo,measure:true})-y+20*u;
         RR(ctx,pad,y,cw,h,18*u);ctx.fillStyle="rgba(156,199,122,.1)";ctx.fill();ctx.fillStyle=XC.leaf;FR(ctx,W-pad-6*u,y,6*u,h);
@@ -2228,7 +2228,9 @@ function drawSceneBg(ctx,W,H,img,alpha=1,zoom=1,pp=.5,key=""){
   ctx.restore();
 }
 /* the closing mark used by every export: paw, the name under it, the tagline */
-function signoff(ctx,cx,top,s){paw(ctx,cx,top,70*s,XC.amber);ctx.font=`700 ${(CL==="en"?36:40)*s}px ${FLf()}`;ctx.fillStyle=XC.parch;ctx.textAlign="center";ctx.direction=DIR();ctx.fillText(CT("brand"),cx,top+(CL==="en"?108:100)*s);ctx.font=`400 ${22*s}px ${FBf()}`;ctx.fillStyle=XC.dim;ctx.fillText(CT("eyebrow"),cx,top+140*s)}
+/* the piece's own short link on every export's closing frame (Kamal, 4 Dec 2026): alshuhud.org/p/<short>, or the site if none yet */
+function pLink(i){const id=(i&&i.id)||(stItem&&stItem.id)||"",sid=(typeof SHORTID==="object"&&SHORTID[id])||"";return "alshuhud.org"+(sid?(CL==="en"?"/en/p/":"/p/")+sid:"")}
+function signoff(ctx,cx,top,s,lnk){paw(ctx,cx,top,70*s,XC.amber);ctx.font=`700 ${(CL==="en"?36:40)*s}px ${FLf()}`;ctx.fillStyle=XC.parch;ctx.textAlign="center";ctx.direction=DIR();ctx.fillText(CT("brand"),cx,top+(CL==="en"?108:100)*s);ctx.font=`400 ${22*s}px ${FBf()}`;ctx.fillStyle=XC.dim;ctx.fillText(CT("eyebrow"),cx,top+140*s);if(lnk){ctx.font=`600 ${26*s}px ${FBf()}`;ctx.fillStyle=XC.amber;ctx.direction="ltr";ctx.fillText(lnk,cx,top+176*s)}}
 /* infographic: any size. Sections are laid out at a font scale k; fixed sizes search for the largest k that fits. */
 function infographic(i,W=1080,Hfix=0,res=1){
   brand.total=0;const pad=72,r=whoC(i),FD=FDf(),FB=FBf(),en=CL==="en",landscape=Hfix&&W/Hfix>=.95;
@@ -2291,7 +2293,7 @@ function infographic(i,W=1080,Hfix=0,res=1){
   if(plan.sp){run(ctx,true,plan.list.slice(0,plan.sp),W-pad,colW,top,k);run(ctx,true,plan.list.slice(plan.sp),colW+pad,colW,top,k);
     ctx.fillStyle="rgba(200,210,200,.14)";ctx.fillRect(W/2-1,top,2,H-footH-top-24)}
   else end=run(ctx,true,plan.list,W-pad,W-2*pad,top,k);
-  signoff(ctx,W/2,Hfix?H-190:end+30,Hfix?.9:1);
+  signoff(ctx,W/2,Hfix?H-190:end+30,Hfix?.9:1,pLink(i));
   return cv;
 }
 
@@ -2754,7 +2756,7 @@ function proSlides(i,W,H,forVideo,target=0){
   S.push({d:4.5,outro:true,draw:(ctx,p)=>{const mid=H*.4;
     fade(ctx,p,0,.3,()=>{const keep={parch:XC.parch,dim:XC.dim,amber:XC.amber};XC.parch=PP.ink;XC.dim=PP.dim;XC.amber=PP.color?"#FFFFFF":"#f2b84b";
       signoff(ctx,W/2,mid-260*u,2.2*u);Object.assign(XC,keep);
-      ctx.font=proFont(700,36*u);ctx.fillStyle=PP.acc;ctx.textAlign="center";ctx.direction="ltr";ctx.fillText("alshuhud.org",W/2,mid+120*u)});
+      ctx.font=proFont(700,36*u);ctx.fillStyle=PP.acc;ctx.textAlign="center";ctx.direction="ltr";ctx.fillText(pLink(i),W/2,mid+120*u)});
     const names=srcNames(i);
     if(names)fade(ctx,p,.3,.6,()=>txt(ctx,(en?"Sources: ":"المصادر: ")+names,{x:sz?(MX(W-sz.s)+MX(sz.e))/2:W/2,y:sz?H-sz.b-40*u:H-170*u,maxW:cw,font:proFont(400,22*u),color:PP.faint,lh:32*u,align:"center",maxLines:3}));
   }});
@@ -3422,7 +3424,7 @@ function clipOutro(ctx,W,H,q){const Ly=clipLay(W,H,CLIP.shots[CLIP.shots.length-
   ctx.save();ctx.fillStyle="#0f1d16";ctx.fillRect(0,0,W,H);const g=ctx.createRadialGradient(W/2,cy,0,W/2,cy,Math.max(W,H)*.6);g.addColorStop(0,hexA(acc,.16));g.addColorStop(1,hexA(acc,0));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   paw(ctx,W/2,cy-250*U,84*U,"#f2b84b");ctx.textAlign="center";ctx.direction=DIR();ctx.fillStyle="#efe6cf";ctx.font=`700 ${(CL==="en"?96:120)*U}px ${FLf()}`;ctx.fillText(CT("brand"),W/2,cy-20*U);
   ctx.font=`500 ${30*U}px ${FBf()}`;ctx.fillStyle="rgba(239,230,207,.78)";ctx.fillText(DICT[CL].eyebrow,W/2,cy+44*U);
-  ctx.font=proFont(500,34*U);ctx.fillStyle="#FFFFFF";ctx.fillText(CXc("outro1"),W/2,cy+140*U);ctx.direction="ltr";ctx.font=`700 ${62*U}px ${FBf()}`;ctx.fillStyle="#f2b84b";ctx.fillText("alshuhud.org",W/2,cy+220*U);
+  ctx.font=proFont(500,34*U);ctx.fillStyle="#FFFFFF";ctx.fillText(CXc("outro1"),W/2,cy+140*U);ctx.direction="ltr";ctx.font=`700 ${62*U}px ${FBf()}`;ctx.fillStyle="#f2b84b";const lk=pLink(stItem);ctx.font=`700 ${(lk.length>22?46:62)*U}px ${FBf()}`;ctx.fillText(lk,W/2,cy+220*U);
   const cr=[...new Set(CLIP.shots.map(clipCredit).filter(Boolean))];if(cr.length){ctx.direction=DIR();ctx.font=`400 ${20*U}px ${FBf()}`;ctx.fillStyle="rgba(239,230,207,.6)";
     const T=wrap(ctx,cr.join(" · "),W-160*U).slice(0,3);T.forEach((l,j)=>ctx.fillText(l,W/2,cy+300*U+j*30*U))}
   if(CLIP.last&&q<1){ctx.globalAlpha=1-q;ctx.drawImage(CLIP.last,0,0,W,H)}ctx.restore()}
