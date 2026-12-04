@@ -162,7 +162,7 @@ nav.main [role=tab][aria-selected="true"]{background:var(--moss);color:var(--par
 @media (min-width:760px){.feed{grid-template-columns:repeat(2,minmax(0,1fr))}.feed>.card,.feed>.lead,.feed>.more,.feed>.empty{grid-column:1/-1}}
 .tz{background:var(--bark);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:start;color:inherit;font:inherit;padding:0;backdrop-filter:blur(8px);transition:border-color .15s,transform .15s;min-width:0}
 .tz:hover,.tz:focus-visible{border-color:var(--th,var(--leaf));transform:translateY(-2px)}
-.tz{position:relative}.tz-link{position:absolute;inset:0;z-index:3;border-radius:inherit}
+.tz{position:relative}.tz-link{position:absolute;inset:0;z-index:3;border-radius:inherit}.tz-lt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tz-img{width:100%;background:#0d1a14;position:relative;overflow:hidden;display:grid;place-items:center;font-size:54px}
 .tz-img.noimg{aspect-ratio:16/9}.tz-img:not(.noimg)>span{display:none}
 .tz-img{aspect-ratio:16/9}.tz-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
@@ -485,6 +485,7 @@ body:not(.en) .sp .sci{text-align:right}
 .sc-row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}.sc{position:relative;display:inline-flex}.sc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bark);border:1px solid var(--line);color:var(--ink,#e8efe9);transition:transform .15s,border-color .15s}.sc a:hover{transform:translateY(-2px);border-color:var(--leaf)}.sc svg{width:20px;height:20px;fill:currentColor}
 .sc-del{position:absolute;top:-8px;inset-inline-end:-10px;padding:0 6px;font-size:10px;line-height:18px}
 .foot-rights{display:table;margin:14px auto 0;text-align:center;color:#efe6cf;font-size:13px;background:rgba(10,20,15,.62);padding:5px 14px;border-radius:999px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.foot-arch{text-align:center;margin:18px 0 0;font-size:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.foot-arch a{color:#f3ead6;text-decoration:none;background:rgba(10,20,15,.62);padding:6px 14px;border-radius:999px;text-shadow:0 1px 2px rgba(0,0,0,.5)}.foot-arch a:hover{color:var(--amber)}
 .foot-mail{text-align:center;margin:18px 0 0;font-size:14px}.foot-mail a{display:inline-block;color:#f3ead6;text-decoration:none;background:rgba(10,20,15,.62);padding:6px 16px;border-radius:999px;text-shadow:0 1px 2px rgba(0,0,0,.5)}.foot-mail a:hover{color:var(--amber)}
 .md-media img[data-lb]{cursor:zoom-in}
 .md-arw{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55);color:#fff;font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
@@ -814,6 +815,7 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
       
       <div class="pt-grid" id="partners"></div>
     </div>
+    <p class="foot-arch"><a id="foot-arch" href="https://alshuhud.org/p/" data-i18n="footArch">📚 أرشيف الشهادات</a><a id="foot-arch-r" href="https://alshuhud.org/r/" data-i18n="footArchR">🏞️ المحميات</a></p>
     <p class="foot-mail"><a href="mailto:contact@alshuhud.org" dir="ltr">✉️ contact@alshuhud.org</a></p>
     <p class="foot-rights" data-i18n="footRights">© 2026 شهود</p>
   </footer>
@@ -822,8 +824,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
 <button type="button" class="narr-stop" id="narr-stop" hidden>■ <span data-i18n="nStopAll">إيقاف القراءة</span></button>
 
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796302016"</script>
-<script src="local.js?v=1796302016"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796362287"</script>
+<script src="local.js?v=1796362287"></script>
 <script>
 window.__m="start";const __nil=new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>"":k==="then"?undefined:k==="length"?0:(k==="hidden"||k==="disabled")?true:["value","textContent","innerHTML","innerText","src","href","className"].includes(k)?"":["files","options","children"].includes(k)?[]:__nil,set:()=>true,apply:()=>__nil});
 const __CUT=new Set(["az-key", "az-note", "az-region", "az-save", "b-clip", "b-copy", "b-open", "b-paste", "b-use", "d-adv", "d-angle", "d-az-box", "d-bridge", "d-bridge-box", "d-file", "d-go", "d-key-box", "d-len", "d-manual", "d-manual-box", "d-narr", "d-note", "d-out", "d-src", "d-text", "d-tone", "d-url", "drop", "files", "gh-box", "gh-link", "gh-save", "gh-tok", "gh-unlink", "k-key", "k-save", "m-angle", "m-caption", "m-cat", "m-crisis", "m-dispatch", "m-emoji", "m-fact", "m-figures", "m-files", "m-hab", "m-headline", "m-impacts", "m-name", "m-place", "m-preview", "m-question", "m-save", "m-title", "m-type", "media-add", "media-add-btn", "p-add-btn", "p-form", "p-logo", "p-name", "p-name-en", "p-save", "p-type", "p-url", "photo-in", "picks", "run-live", "run-pick", "run-track", "s-add-btn", "s-form", "s-plat", "s-save", "s-url", "scene-in", "st-actions", "st-amb", "st-amb-w", "st-audio-w", "st-body", "st-cap", "st-close", "st-dur", "st-dur-w", "st-mlist", "st-motion", "st-motion-w", "st-mpop", "st-mprev", "st-music", "st-note", "st-photo", "st-res", "st-res-w", "st-size", "st-size-w", "st-style", "st-style-w", "st-theme", "st-theme-w", "st-title", "st-tone", "st-tone-w", "studio", "tr-all", "tr-order", "tr-status", "track", "v-desk", "v-guide", "v-track"]);
@@ -973,6 +975,7 @@ const isEn=()=>lang==="en";
 /* the item as shown in the current language */
 window.__m=1;function L(i){if(!isEn()||!i)return i;return i.en?{...i,...i.en,_tr:true}:{...i,_missing:true}}
 function applyStatic(){
+  try{const e=isEn()?"en/":"";$("#foot-arch").href="https://alshuhud.org/"+e+"p/";$("#foot-arch-r").href="https://alshuhud.org/"+e+"r/"}catch(e){}
   document.documentElement.lang=lang;document.documentElement.dir=isEn()?"ltr":"rtl";document.body.classList.toggle("en",isEn());
   document.title=window.SHUHUD_READER?(isEn()?"Shuhud | The world's crises, told by the species living them":"شهود | أزمات العالم بلسان الكائنات التي تعيشها"):(isEn()?"Shuhud":"شهود");
   document.querySelectorAll("[data-i18n]").forEach(el=>{const v=T(el.dataset.i18n);if(typeof v==="string")el.innerHTML=v});
@@ -1274,7 +1277,7 @@ function narrFit(el){const r=(el.naturalWidth||1)/(el.naturalHeight||1);el.class
 function narrHTML(u,name){return u?`<img class="narr" onload="narrFit(this)" data-full="${esc(bigImg(u))}" src="${esc(bigImg(u).replace("/960px-","/330px-"))}" alt="${esc(name||"")}" title="${esc(name||"")}" loading="lazy" onerror="const o=wikiOrig(this.src);if(o&&!this.dataset.orig){this.dataset.orig=1;this.src=o}else this.remove()">`:""}
 function teaserHTML(raw,lead){
   const i=L(raw),r=who(i);const sh=shownImg(raw),img=sh.img;
-  return `<article class="tz${lead?" lead":""}" style="--th:${THEMES[themeOf(raw)].ui}" data-open="${esc(raw.id)}" tabindex="0" role="link" aria-label="${esc(i.headline)}"><a class="tz-link" href="${esc(pieceHref(raw.id))}" tabindex="-1" aria-hidden="true"></a>
+  return `<article class="tz${lead?" lead":""}" style="--th:${THEMES[themeOf(raw)].ui}" data-open="${esc(raw.id)}" tabindex="0" role="link" aria-label="${esc(i.headline)}"><a class="tz-link" href="${esc(pieceHref(raw.id))}" tabindex="-1" aria-hidden="true"><span class="tz-lt">${esc(i.headline)}</span></a>
     <div class="tz-img${img?"":" noimg"}">${img?`<img src="${esc(bigImg(img))}" data-fb="${esc(img)}" alt="" loading="${lead?"eager":"lazy"}" onerror="imgFail(this)">${narrHTML(sh.narr,r.n)}`:""}<span aria-hidden="true">${r.e}</span></div>
     <div class="tz-b"><div class="tz-meta"><span class="tag">${esc(catName(raw.category||""))}</span><span>${fmtDate(i.createdAt||i.eventDate)}</span></div>
       <h3>${esc(i.headline)}</h3>${i.angle?`<p>${esc(i.angle)}</p>`:""}
@@ -4152,10 +4155,10 @@ $("#gh-save").onclick=async()=>{const t=$("#gh-tok").value.trim();if(!t)return;t
 /* ---------- partners: a logo band at the foot of every page ---------- */
 Object.assign(DICT.ar,{pTitle:"شركاؤنا",pSub:"جهات تدعم «شهود» بالتمويل أو المعرفة أو النشر.",pAdd:"➕ أضف شريكاً",pName:"اسم الجهة",pNameEn:"الاسم بالإنجليزية (اختياري)",pType:"نوع الشراكة",pLink:"رابط موقعها",pLogo:"الشعار (صورة)",
   pTypes:{funding:"شريك تمويل",knowledge:"شريك معرفة",media:"شريك إعلامي",tech:"شريك تقني"},pVisit:"زيارة الموقع",pSave:"أضف الشريك",pSaved:"أُضيف الشريك",pNeed:"اكتب اسم الجهة واختر شعارها",pEmpty:"لا شركاء بعد. أضف أول شريك.",pDel:"حذف",pDelConfirm:"تأكيد الحذف",pDeleted:"حُذف الشريك",
-  footRights:"© 2026 شهود · أزمات البشر كما تعيشها الكائنات الأخرى"});
+  footRights:"© 2026 شهود · أزمات البشر كما تعيشها الكائنات الأخرى",footArch:"📚 أرشيف الشهادات",footArchR:"🏞️ المحميات"});
 Object.assign(DICT.en,{pTitle:"Our partners",pSub:"Organisations supporting Shuhud with funding, knowledge or distribution.",pAdd:"➕ Add a partner",pName:"Organisation name",pNameEn:"Name in English (optional)",pType:"Partnership type",pLink:"Website link",pLogo:"Logo (image)",
   pTypes:{funding:"Funding partner",knowledge:"Knowledge partner",media:"Media partner",tech:"Technology partner"},pVisit:"Visit website",pSave:"Add partner",pSaved:"Partner added",pNeed:"Enter the name and pick a logo",pEmpty:"No partners yet. Add the first one.",pDel:"Delete",pDelConfirm:"Confirm delete",pDeleted:"Partner removed",
-  footRights:"© 2026 Shuhud · Human crises, as the other species live them"});
+  footRights:"© 2026 Shuhud · Human crises, as the other species live them",footArch:"📚 Testimony archive",footArchR:"🏞️ Reserves"});
 let partners=[],pArmed=null,pBusy=false;
 const P_TYPES=["funding","knowledge","media","tech"];
 const canEditPartners=()=>typeof canAddMedia==="function"&&canAddMedia();
