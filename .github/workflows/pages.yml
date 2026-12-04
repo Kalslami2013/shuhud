@@ -39,6 +39,8 @@ jobs:
           for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
           exit 1
       - name: Tell Bing (IndexNow)
+        # a hiccup here (Bing busy, a push race) must not mark the pages run as failed: the next run sends what was missed
+        continue-on-error: true
         run: |
           sleep 120
           python3 scripts/indexnow.py
@@ -47,3 +49,4 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "IndexNow: record sent URLs"
           for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          echo "IndexNow record not pushed this time; the next run will send again"
