@@ -382,7 +382,8 @@ input.secret{-webkit-text-security:disc;text-security:disc;font-family:monospace
 .radar li{flex:0 0 78%;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:rgba(0,0,0,.18)}
 .radar .rd-meta{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--faint,#8a9a8a);margin-bottom:3px}
 .radar .rd-meta b{color:var(--amber);font-weight:600}
-.radar .rd-lg{font-size:9.5px;letter-spacing:.5px;padding:0 5px;border:1px solid rgba(156,199,122,.45);color:#9cc77a;border-radius:4px;line-height:15px;margin-inline-start:2px}
+.radar .rd-also{font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:8px;padding:0 6px;line-height:1.6;cursor:help}
+.rd-lg{font-size:9.5px;letter-spacing:.5px;padding:0 5px;border:1px solid rgba(156,199,122,.45);color:#9cc77a;border-radius:4px;line-height:15px;margin-inline-start:2px}
 .radar a.rd-t{color:var(--parchment);text-decoration:none;font-size:14.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .radar a.rd-t:hover{color:#fff;text-decoration:underline}
 .radar .rd-mk{display:inline-block;margin-top:6px;font-size:11.5px;color:var(--amber,#f2b84b);background:rgba(242,184,75,.08);border:1px solid rgba(242,184,75,.35);border-radius:999px;padding:3px 10px;font-family:inherit;cursor:pointer}.radar .rd-mk:hover{background:rgba(242,184,75,.18)}.radar .rd-wait{display:inline-block;margin-top:6px;font-size:11.5px;opacity:.75}.radar .mk-menu .btn{font-size:11.5px;padding:4px 9px}
@@ -861,8 +862,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
 <button type="button" class="narr-stop" id="narr-stop" hidden>■ <span data-i18n="nStopAll">إيقاف القراءة</span></button>
 
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796373855"</script>
-<script src="local.js?v=1796373855"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796374258"</script>
+<script src="local.js?v=1796374258"></script>
 <script>
 window.__m="start";const __nil=new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>"":k==="then"?undefined:k==="length"?0:(k==="hidden"||k==="disabled")?true:["value","textContent","innerHTML","innerText","src","href","className"].includes(k)?"":["files","options","children"].includes(k)?[]:__nil,set:()=>true,apply:()=>__nil});
 const __CUT=new Set(["az-key", "az-note", "az-region", "az-save", "b-clip", "b-copy", "b-open", "b-paste", "b-use", "d-adv", "d-angle", "d-az-box", "d-bridge", "d-bridge-box", "d-file", "d-go", "d-key-box", "d-len", "d-manual", "d-manual-box", "d-narr", "d-note", "d-out", "d-src", "d-text", "d-tone", "d-url", "drop", "files", "gh-box", "gh-link", "gh-save", "gh-tok", "gh-unlink", "k-key", "k-save", "m-angle", "m-caption", "m-cat", "m-crisis", "m-dispatch", "m-emoji", "m-fact", "m-figures", "m-files", "m-hab", "m-headline", "m-impacts", "m-name", "m-place", "m-preview", "m-question", "m-save", "m-title", "m-type", "media-add", "media-add-btn", "p-add-btn", "p-form", "p-logo", "p-name", "p-name-en", "p-save", "p-type", "p-url", "photo-in", "picks", "run-live", "run-pick", "run-track", "s-add-btn", "s-form", "s-plat", "s-save", "s-url", "scene-in", "st-actions", "st-amb", "st-amb-w", "st-audio-w", "st-body", "st-cap", "st-close", "st-dur", "st-dur-w", "st-mlist", "st-motion", "st-motion-w", "st-mpop", "st-mprev", "st-music", "st-note", "st-photo", "st-res", "st-res-w", "st-size", "st-size-w", "st-style", "st-style-w", "st-theme", "st-theme-w", "st-title", "st-tone", "st-tone-w", "studio", "tr-all", "tr-order", "tr-status", "track", "v-desk", "v-guide", "v-track"]);
@@ -927,7 +928,7 @@ ar:{
   music:"الموسيقى",mtracks:{auto:"تلقائي حسب المادة",forest:"غابة الفجر",deep:"أعماق البحر",desert:"رمال الحجاز",ice:"الجليد الصامت",ash:"رماد الحرب",city:"نبض المدينة",nebula:"سديم",lab:"المختبر",rain:"مطر",elegy:"مرثية",hope:"أمل",tension:"توتر",tide:"المدّ",caravan:"قافلة",bayati:"ليل البياتي",rast:"صباح الراست",dusk:"غسق",docu:"وثائقي",report:"نشرة",drive:"اندفاع (إيقاع)",pulse2:"نبض سينمائي (إيقاع)",maqsum:"مقسوم (إيقاع شرقي)",nature:"أصوات الطبيعة فقط",none:"بلا صوت"},mstop:"أوقف",
   toneLbl:"الخلفية",tones2:{auto:"تلقائي (داكنة موحدة)",dark:"داكنة",light:"فاتحة",color:"لون الموضوع"},styleLbl:"الأسلوب",styles:{cine:"مشاهد قصيرة (سينمائي، للفيديو)",pro:"صحفي حديث",glass:"زجاجي (تجريبي)",classic:"كلاسيكي (رسوم)"},
   themeLbl:"الطابع",themes:{auto:"تلقائي حسب الموضوع",river:"نهر وأراضٍ رطبة",fields:"حقول وزراعة",forest:"غابة",ocean:"بحر",desert:"صحراء",ice:"جليد",war:"حرب ونار",city:"مدينة",cosmos:"فضاء",lab:"مختبر"},
-  manualBtn:"✍️ اكتب يدوياً",qBtn:"📨 أرسلها إلى Claude ليكتبها",qSaved:"حُفظت. يكتبها Claude أولاً حين تضغط «اكتب قطع اليوم» في نسخة Claude، ثم «زامن».",qNeedText:"الصق الخبر أولاً في خانة المادة الخام.",qBridgeHint:"أو اكتبها الآن: اضغط «١» فيُنسخ الطلب ويفتح Claude، الصق (Ctrl+V) وأرسل، ثم انسخ رده كاملاً وارجع واضغط «٢».",bridgeOpen:"١ · افتح Claude (الطلب منسوخ)",bridgeClip:"٢ · الصق رد Claude",advBtn:"⚙️ إعدادات متقدمة",clipFail:"لم أستطع قراءة الحافظة. الصق الرد في الخانة بنفسك (Ctrl+V) ثم «استعمل الرد».",bridgeBtn:"📋 عبر محادثة Claude",bridgeHelp:"انسخ الطلب، والصقه في أي محادثة مع Claude، ثم الصق رده هنا.",bridgeCopy:"انسخ الطلب",bridgePastePh:"الصق رد Claude هنا…",bridgeUse:"استعمل الرد",bridgeBad:"لم أجد في الرد مادة صالحة. الصق الرد كاملاً.",manualHelp:"اكتب المادة بنفسك. الحقول الفارغة لا تظهر في المادة.",mName:"اسم الكائن الراوي",mEmoji:"رمزه (إيموجي)",mHab:"موطنه",mHeadline:"العنوان",mPlace:"المكان",mCat:"الباب",mDispatch:"الرواية بلسان الكائن (افصل الفقرات بسطر فارغ)",mImpacts:"سلسلة الأثر (حلقة في كل سطر)",mFigures:"الأرقام (في كل سطر: الرقم | ماذا يقيس | المصدر)",mPreview:"اعرض المسودة",keyLbl:"",keySave:"",keyHelp:"",needKey:"الكتابة الآلية هنا تحتاج مفتاح API (بالأسفل). أو اكتب يدوياً، أو استعمل «عبر محادثة Claude».",
+  manualBtn:"✍️ اكتب يدوياً",qBtn:"📨 أرسلها إلى Claude ليكتبها",qSaved:"حُفظت. يكتبها Claude أولاً حين تضغط «اكتب قطع اليوم» في نسخة Claude، ثم «زامن».",qNeedText:"الصق الخبر في خانة المادة الخام، أو رابطه في «رابط المصدر».",qBridgeHint:"أو اكتبها الآن: اضغط «١» فيُنسخ الطلب ويفتح Claude، الصق (Ctrl+V) وأرسل، ثم انسخ رده كاملاً وارجع واضغط «٢».",bridgeOpen:"١ · افتح Claude (الطلب منسوخ)",bridgeClip:"٢ · الصق رد Claude",advBtn:"⚙️ إعدادات متقدمة",clipFail:"لم أستطع قراءة الحافظة. الصق الرد في الخانة بنفسك (Ctrl+V) ثم «استعمل الرد».",bridgeBtn:"📋 عبر محادثة Claude",bridgeHelp:"انسخ الطلب، والصقه في أي محادثة مع Claude، ثم الصق رده هنا.",bridgeCopy:"انسخ الطلب",bridgePastePh:"الصق رد Claude هنا…",bridgeUse:"استعمل الرد",bridgeBad:"لم أجد في الرد مادة صالحة. الصق الرد كاملاً.",manualHelp:"اكتب المادة بنفسك. الحقول الفارغة لا تظهر في المادة.",mName:"اسم الكائن الراوي",mEmoji:"رمزه (إيموجي)",mHab:"موطنه",mHeadline:"العنوان",mPlace:"المكان",mCat:"الباب",mDispatch:"الرواية بلسان الكائن (افصل الفقرات بسطر فارغ)",mImpacts:"سلسلة الأثر (حلقة في كل سطر)",mFigures:"الأرقام (في كل سطر: الرقم | ماذا يقيس | المصدر)",mPreview:"اعرض المسودة",keyLbl:"",keySave:"",keyHelp:"",needKey:"الكتابة الآلية هنا تحتاج مفتاح API (بالأسفل). أو اكتب يدوياً، أو استعمل «عبر محادثة Claude».",
   azLbl:"الأصوات الطبيعية (Azure Speech)",azSave:"احفظ وجرّب",azHelp:"المفتاح (Key 1) والمنطقة (Location/Region) من صفحة «Keys and Endpoint» في خدمة Speech على Azure. يُحفظان في هذا المتصفح فقط.",azTesting:"نجرّب الصوت…",azOk:"✓ تعمل. ستُقرأ المواد الآن بأصوات طبيعية.",azFail:"تعذّر الاتصال بـ Azure. تحقق من المفتاح والمنطقة.",azOff:"أُلغيت الأصوات الطبيعية، وعادت أصوات الجهاز.",
   nNoFemale:"لا يوجد على جهازك صوت عربي نسائي. على الآيفون يمكنك تحميل صوت آخر من إعدادات المحتوى المنطوق.",nNoMale:"لا يوجد على جهازك صوت عربي رجالي.",nStopAll:"إيقاف القراءة",nStop:"إيقاف",nMale:"صوت رجل",nFemale:"صوت امرأة",nVoice:"الصوت",nRate:"السرعة",nSlow:"أبطأ",nNormal:"عادية",nFast:"أسرع",nTip:"لصوت أكثر طبيعية على الآيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية، وحمّل صوتاً بنسخته «المحسّنة». وعلى الحاسوب يعطي متصفح Edge أصواتاً عربية طبيعية.",
   readThem:"اقرأها",writeAs:"اكتب بلسانه",piecesBy:n=>"قطع بلسان "+n,showAll:"عرض الكل",writeFirst:n=>"لا قطع بلسان "+n+" بعد. اكتب أولها من هنا.",
@@ -992,7 +993,7 @@ en:{
   music:"Music",mtracks:{auto:"Auto, by piece",forest:"Forest dawn",deep:"The deep",desert:"Hijaz sands",ice:"Silent ice",ash:"Ashes of war",city:"City pulse",nebula:"Nebula",lab:"The lab",rain:"Rain",elegy:"Elegy",hope:"Hope",tension:"Tension",tide:"The tide",caravan:"Caravan",bayati:"Bayati night",rast:"Rast morning",dusk:"Dusk",docu:"Documentary",report:"Bulletin",drive:"Drive (rhythm)",pulse2:"Cinematic pulse (rhythm)",maqsum:"Maqsum (Arabic rhythm)",nature:"Nature sounds only",none:"Silent"},mstop:"Stop",
   toneLbl:"Background",tones2:{auto:"Auto (one dark tone)",dark:"Dark",light:"Light",color:"Subject colour"},styleLbl:"Style",styles:{cine:"Short scenes (cinematic, video)",pro:"Modern editorial",glass:"Glass (trial)",classic:"Classic (illustrated)"},
   themeLbl:"Theme",themes:{auto:"Auto, by subject",river:"River & wetland",fields:"Fields & farming",forest:"Forest",ocean:"Sea",desert:"Desert",ice:"Ice",war:"War & fire",city:"City",cosmos:"Space",lab:"Lab"},
-  manualBtn:"✍️ Write it myself",qBtn:"📨 Send it to Claude to write",qSaved:"Saved. Claude writes it first when you press “Write today's pieces” in the Claude copy, then “Sync”.",qNeedText:"Paste the news into the raw material box first.",qBridgeHint:"Or write it now: press “1” to copy the request and open Claude, paste (Ctrl+V) and send, then copy the whole reply, come back and press “2”.",bridgeOpen:"1 · Open Claude (request copied)",bridgeClip:"2 · Paste Claude's reply",advBtn:"⚙️ Advanced settings",clipFail:"Couldn't read the clipboard. Paste the reply into the box yourself (Ctrl+V), then “Use the reply”.",bridgeBtn:"📋 Via a Claude chat",bridgeHelp:"Copy the request, paste it into any Claude chat, then paste the reply here.",bridgeCopy:"Copy the request",bridgePastePh:"Paste Claude's reply here…",bridgeUse:"Use the reply",bridgeBad:"No usable piece found in the reply. Paste the whole reply.",manualHelp:"Write the piece yourself. Empty fields are left out.",mName:"Narrator species",mEmoji:"Its emoji",mHab:"Its habitat",mHeadline:"Headline",mPlace:"Place",mCat:"Section",mDispatch:"The story in the creature's voice (blank line between paragraphs)",mImpacts:"Chain of impact (one link per line)",mFigures:"Figures (each line: number | what it measures | source)",mPreview:"Show the draft",keyLbl:"",keySave:"",keyHelp:"",needKey:"Automatic writing here needs an API key (below). Or write it yourself, or use “Via a Claude chat”.",
+  manualBtn:"✍️ Write it myself",qBtn:"📨 Send it to Claude to write",qSaved:"Saved. Claude writes it first when you press “Write today's pieces” in the Claude copy, then “Sync”.",qNeedText:"Paste the news into the raw material box, or its link under «Source link».",qBridgeHint:"Or write it now: press “1” to copy the request and open Claude, paste (Ctrl+V) and send, then copy the whole reply, come back and press “2”.",bridgeOpen:"1 · Open Claude (request copied)",bridgeClip:"2 · Paste Claude's reply",advBtn:"⚙️ Advanced settings",clipFail:"Couldn't read the clipboard. Paste the reply into the box yourself (Ctrl+V), then “Use the reply”.",bridgeBtn:"📋 Via a Claude chat",bridgeHelp:"Copy the request, paste it into any Claude chat, then paste the reply here.",bridgeCopy:"Copy the request",bridgePastePh:"Paste Claude's reply here…",bridgeUse:"Use the reply",bridgeBad:"No usable piece found in the reply. Paste the whole reply.",manualHelp:"Write the piece yourself. Empty fields are left out.",mName:"Narrator species",mEmoji:"Its emoji",mHab:"Its habitat",mHeadline:"Headline",mPlace:"Place",mCat:"Section",mDispatch:"The story in the creature's voice (blank line between paragraphs)",mImpacts:"Chain of impact (one link per line)",mFigures:"Figures (each line: number | what it measures | source)",mPreview:"Show the draft",keyLbl:"",keySave:"",keyHelp:"",needKey:"Automatic writing here needs an API key (below). Or write it yourself, or use “Via a Claude chat”.",
   azLbl:"Natural voices (Azure Speech)",azSave:"Save and test",azHelp:"Key 1 and Location/Region from the “Keys and Endpoint” page of your Speech resource on Azure. Stored in this browser only.",azTesting:"Testing the voice…",azOk:"✓ Working. Pieces will now be read with natural voices.",azFail:"Couldn't reach Azure. Check the key and region.",azOff:"Natural voices turned off; back to device voices.",
   nNoFemale:"There is no female voice for this language on your device.",nNoMale:"There is no male voice for this language on your device.",nStopAll:"Stop reading",nStop:"Stop",nMale:"Male voice",nFemale:"Female voice",nVoice:"Voice",nRate:"Speed",nSlow:"Slower",nNormal:"Normal",nFast:"Faster",nTip:"For a more natural voice on iPhone: Settings → Accessibility → Spoken Content → Voices, and download an “Enhanced” voice. On a computer, Microsoft Edge offers natural voices.",
   readThem:"read them",writeAs:"Write in its voice",piecesBy:n=>"Pieces told by the "+n,showAll:"Show all",writeFirst:n=>"No pieces by the "+n+" yet. Write the first one here.",
@@ -1336,15 +1337,26 @@ window.__m=3;function agoTxt(iso){const m=Math.max(1,Math.round((Date.now()-Date
 function radarText(x){return isEn()?(x.lang==="en"?x.text:x.trEn||""):(x.lang==="ar"?x.text:x.trAr||"")}
 /* newest first, strictly by time (18 Nov 2026, Kamal); the only exception: in the first twelve, no source appears more than twice
    (its later items wait further down). Good news keeps its 🌱 mark but is no longer lifted above newer items */
+/* one story, one line (4 Dec 2026, Kamal): the same event from several outlets within three days (shared key words, weighted) shows once, the newest, with «+N» naming the other outlets */
+const RD_STOP=new Set("في من على إلى الى عن مع بعد قبل بين حول عبر ضد هذا هذه ذلك التي الذي الذين وسط خلال منذ حتى قد لا لم لن أن إن كان كانت يقول تقول قال قالت أكثر أول عام العام اليوم جديد جديدة دراسة the a an of in on to for and or with as by at from is are be after over new says said جنوب شمال شرق غرب جنوبي شمالي شرقي غربي بقوة درجة درجات قرب قبالة يهز يضرب ضرب كم north south east west".split(" "));
+const rdNorm=w=>{w=w.replace(/[^\p{L}\p{N}]/gu,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة$/,"ه");if(/^[a-z]/i.test(w))return w.toLowerCase().replace(/s$/,"");
+  w=w.replace(/^(وال|بال|فال|كال|لل|ال)/,"");if(w.length>4)w=w.replace(/^[وبلف](?=..)/,"");return w.replace(/(ات|ان|ين|ون|ها|هم)$/,"")};
+function rdDedupe(pool){const STOPN=new Set([...RD_STOP].map(rdNorm)),keys=x=>new Set(radarText(x).split(/\s+/).map(rdNorm).filter(w=>w.length>=3&&!STOPN.has(w))),K=pool.map(keys),df={};
+  K.forEach(k=>k.forEach(w=>df[w]=(df[w]||0)+1));const wt=w=>/^\d/.test(w)?.5:df[w]<=8?1:df[w]<=20?.6:.3,kept=[];
+  /* words found in many headlines that week (El Niño, floods) weigh less, so two different stories on one theme stay apart */
+  pool.forEach((x,j)=>{const k=K[j],t=Date.parse(x.at);let dup=null;
+    for(const y of kept){if(Math.abs(y.t-t)>72*36e5)continue;let s=0,c=0;for(const w of k)if(y.k.has(w)){s+=wt(w);c++}if(s>=2.5||(s>=2&&c/Math.min(k.size,y.k.size)>=.5)){dup=y;break}}
+    if(dup){if(dup.x.source!==x.source&&!dup.also.includes(x.source))dup.also.push(x.source)}else kept.push({x,k,t,also:[]})});
+  return kept.map(y=>(y.x._also=y.also,y.x))}
 function radarList(){const ok=new Set([...RADAR_SRC.ar,...RADAR_SRC.en,...RADAR_SRC.fr]),cut=Date.now()-7*864e5,per={},first=[],rest=[];
-  const pool=radarAll.filter(x=>x&&ok.has(x.source)&&x.url&&Date.parse(x.at)>=cut&&radarText(x)).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
+  const pool=rdDedupe(radarAll.filter(x=>x&&ok.has(x.source)&&x.url&&Date.parse(x.at)>=cut&&radarText(x)).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)));
   for(const x of pool){per[x.source]=(per[x.source]||0)+1;(first.length<12&&per[x.source]<=2?first:rest).push(x)}
   return [...first,...rest]}
 /* a radar headline is linked to the piece written from it: by request id, or because the piece cites the same article */
 const rdUrl=u=>String(u||"").split(/[?#]/)[0].replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"").toLowerCase();
 function radarPiece(x){const u=rdUrl(x.url);return items.find(p=>p.fromRequest===x.id||(u&&(p.sources||[]).some(s=>rdUrl(s&&s.url)===u)))}
 function radarLi(x){const pc=radarPiece(x);
-  return `<li><div class="rd-meta"><b>${esc(x.source)}</b><span>·</span><time datetime="${esc(x.at)}">${agoTxt(x.at)}</time>${x.good?`<span class="rd-good" title="${esc(T("navHeal"))}">🌱</span>`:""}${radarText(x)!==x.text?`<span class="rd-lg" title="${esc(T("radarTr"))}">${esc(String(x.lang||"").toUpperCase())}</span>`:""}</div><a class="rd-t" href="${esc(x.url)}" target="_blank" rel="noopener nofollow" dir="auto" title="${esc(x.text)}">${esc(radarText(x))}</a>${pc?`<button class="rd-go" type="button" data-rdopen="${esc(pc.id)}">🐾 ${T("radarRead")}</button>`:READER?"":reqIds.has(x.id)?`<span class="rd-wait">${T("mkWaiting")}</span>`:`<button class="rd-mk" type="button" data-rdmk="${esc(x.id)}">${T("radarMk")}</button>`}</li>`}
+  return `<li><div class="rd-meta"><b>${esc(x.source)}</b><span>·</span><time datetime="${esc(x.at)}">${agoTxt(x.at)}</time>${x._also&&x._also.length?`<span class="rd-also" title="${esc(x._also.join(isEn()?", ":"، "))}">+${x._also.length}</span>`:""}${x.good?`<span class="rd-good" title="${esc(T("navHeal"))}">🌱</span>`:""}${radarText(x)!==x.text?`<span class="rd-lg" title="${esc(T("radarTr"))}">${esc(String(x.lang||"").toUpperCase())}</span>`:""}</div><a class="rd-t" href="${esc(x.url)}" target="_blank" rel="noopener nofollow" dir="auto" title="${esc(x.text)}">${esc(radarText(x))}</a>${pc?`<button class="rd-go" type="button" data-rdopen="${esc(pc.id)}">🐾 ${T("radarRead")}</button>`:READER?"":reqIds.has(x.id)?`<span class="rd-wait">${T("mkWaiting")}</span>`:`<button class="rd-mk" type="button" data-rdmk="${esc(x.id)}">${T("radarMk")}</button>`}</li>`}
 /* internal copies only: a radar headline can be turned into a piece, the same way as from the tracker */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rdmk]");if(!b||READER)return;e.preventDefault();const t=radarAll.find(x=>x.id===b.dataset.rdmk);if(!t)return;
   if(!t.date)t.date=String(t.at||"").slice(0,10);
@@ -1472,7 +1484,7 @@ async function copy(t){try{await navigator.clipboard.writeText(t);toast(T("copie
 
 /* ---------- tracker ---------- */
 let track=[],trackOld=false,fromTrack=null;
-function fmtDay(d){try{return new Date(d+"T12:00:00").toLocaleDateString(isEn()?"en-GB":"ar",{day:"numeric",month:"long"})}catch(e){return d}}
+window.__m=4;function fmtDay(d){try{return new Date(d+"T12:00:00").toLocaleDateString(isEn()?"en-GB":"ar",{day:"numeric",month:"long"})}catch(e){return d}}
 function renderTrack(){
   $("#tr-order").textContent=trackOld?T("newestFirst"):T("oldestFirst");
   const list=trackOld?[...track].reverse():track;
@@ -1514,7 +1526,7 @@ $("#track").addEventListener("click",e=>{const b=e.target.closest("[data-tk]");i
   if(window.SHUHUD_STANDALONE&&!READER){const li=b.closest("li");const open=li.querySelector(".mk-menu");document.querySelectorAll("#track .mk-menu").forEach(m=>m.remove());if(open)return;
     li.insertAdjacentHTML("beforeend",`<div class="mk-menu"><button class="btn" type="button" data-mko="manual" data-id="${esc(t.id)}">${T("mkManual")}</button><button class="btn" type="button" data-mko="bridge" data-id="${esc(t.id)}">${T("mkBridge")}</button><button class="btn export" type="button" data-mko="queue" data-id="${esc(t.id)}">${T("mkQueue")}</button></div>`);return}
   trackToDesk(t,sample?"auto":"bridge")});
-window.__m=4;function trackToDesk(t,how){
+function trackToDesk(t,how){
   const ta=$("#d-text");ta.value=`${t.trAr?t.trAr+"\n\n":""}${t.text}${t.en&&t.en.text&&t.en.text!==t.text?"\n\n"+t.en.text:""}\n\n(${t.date})`;ta.dataset.touched="1";$("#d-src").value=t.source||"";$("#d-url").value=t.url||"";$("#d-angle").value="";
   fromTrack=t.id;chosen="auto";renderRoster();
   location.hash="desk";show("desk");
@@ -1632,7 +1644,7 @@ function playNarration(i,lang,bar){
   /* tell the reader when the chosen kind of voice does not exist on this device */
   if(bar&&!azOn()){const want=NARR.gender,has=voicesFor(lang).some(x=>voiceGender(x)===want);const n=bar.querySelector(".narr-miss");if(n)n.textContent=has||NARR.voice?"":(want==="f"?T("nNoFemale"):T("nNoMale"))}
 }
-function narrBar(card,i,lang){
+window.__m=5;function narrBar(card,i,lang){
   document.querySelectorAll(".narr").forEach(n=>n.remove());
   const az=azOn(),list=az?AZ_VOICES[lang].map(v=>({name:v[0],label:v[2],g:v[1]})):voicesFor(lang),bar=document.createElement("div");bar.className="narr";
   const opts=list.map(v=>`<option value="${esc(v.name)}">${esc(az?v.label:v.name.replace(/\s*\(.*?\)\s*/g," ").replace(/Microsoft|Google/g,"").trim())}${!az&&/natural|neural|online|enhanced|premium/i.test(v.name)?" ★":""}</option>`).join("");
@@ -1694,7 +1706,7 @@ async function translateItem(raw){
 }
 
 /* ---------- roster ---------- */
-window.__m=5;function renderRoster(){
+function renderRoster(){
   const counts={};items.forEach(i=>counts[i.animal]=(counts[i.animal]||0)+1);
   const rg=k=>isEn()?REGIONS.find(x=>x.k===k).en:REGIONS.find(x=>x.k===k).ar;
   $("#roster").innerHTML=REGIONS.map(R=>{const list=Object.entries(ROSTER).filter(([k,r])=>r.r===R.k);return `<h3 class="region">${esc(rg(R.k))}</h3><div class="roster-grid">${list.map(([k,r])=>`<button type="button" class="rc" data-rk="${k}"><div class="ava">${r.e}</div><div><b>${esc(rName(k))}</b><small>${esc(rBio(k))}</small><div class="cnt">${counts[k]?T("stories")(counts[k])+" · "+T("readThem"):READER?"":T("writeAs")}</div></div></button>`).join("")}</div>`}).join("");
@@ -1774,18 +1786,19 @@ if(window.SHUHUD_STANDALONE){$("#d-az-box").hidden=false;{const c=azCfg()||{};$(
   $("#k-key").value=window.shuhudKey.get();
   $("#d-adv").hidden=false;$("#d-adv").onclick=()=>{const h=!$("#d-az-box").hidden;$("#d-az-box").hidden=h;$("#d-key-box").hidden=h};$("#d-az-box").hidden=true;
   if(!window.shuhudKey.get()){const g=$("#d-go");g.dataset.i18n="qBtn";g.textContent=T("qBtn");$("#d-note").textContent=T("qBridgeHint");
-    window.__qSend=async()=>{const text=$("#d-text").value.trim();if(!text){toast(T("qNeedText"));return}
+    window.__qSend=async()=>{const u0=$("#d-url").value.trim();/* a link alone is enough (4 Dec 2026, Kamal): Claude reads the article and writes from it */
+      const text=$("#d-text").value.trim()||(/^https?:\/\//.test(u0)?(isEn()?"Write a piece from the article at this link: ":"اكتب قطعة من الخبر في هذا الرابط: ")+u0:"");if(!text){toast(T("qNeedText"));return}
       if(!ghTok()){toast(T("ghFirstKey"));return}
       const ang=$("#d-angle").value.trim(),src=$("#d-src").value.trim(),url=$("#d-url").value.trim();
       const nar=chosen&&chosen!=="auto"&&ROSTER[chosen]?ROSTER[chosen].n:"";
       const full=[text,ang?"الزاوية البيئية التي يريدها كمال: "+ang:"",nar?"الراوي الذي اختاره كمال: "+nar+" (المفتاح: "+chosen+")":""].filter(Boolean).join("\n\n");
       const id="d-"+Date.now().toString(36);
       g.disabled=true;try{await ghSaveList(l=>[...l,{trackId:id,text:full,trAr:"",en:"",source:src,url,date:new Date().toISOString().slice(0,10),at:new Date().toISOString(),fromDesk:true}],"Request for Claude (newsroom): "+text.slice(0,60),REQ_PATH);
-        toast(T("qSaved"));$("#d-out").innerHTML=`<p class="note">✅ ${T("qSaved")}</p>`;$("#d-text").value="";$("#d-angle").value=""}
+        toast(T("qSaved"));$("#d-out").innerHTML=`<p class="note">✅ ${T("qSaved")}</p>`;$("#d-text").value="";$("#d-angle").value="";$("#d-url").value="";$("#d-src").value=""}
       catch(e){toast(e&&e.code===401?T("ghBad"):T("pubFail"))}finally{g.disabled=false}}}$("#k-save").onclick=()=>{window.shuhudKey.set($("#k-key").value.trim());location.reload()}}
 
 /* ---------- generation (both languages at once) ---------- */
-function buildPrompt(){
+window.__m=6;function buildPrompt(){
   const roster=REGIONS.map(R=>`[${R.en}]\n`+Object.entries(ROSTER).filter(([k,r])=>r.r===R.k).map(([k,r])=>`${k}: ${r.n} / ${ROSTER_EN[k][0]} (${r.b})`).join("\n")).join("\n");
   const docs=att.filter(a=>a.kind==="doc"&&a.text).map(a=>`--- Document: ${a.file.name} ---\n${a.text}`).join("\n\n");
   const audio=att.filter(a=>a.kind==="audio"&&a.transcript).map(a=>`--- Audio recording (${a.file.name}) ---\n${a.transcript}`).join("\n\n");
@@ -1902,7 +1915,7 @@ const MX=x=>CL==="en"?CWd-x:x;                       /* positions are written ri
 const AL=a=>CL==="en"?(a==="right"?"left":a==="left"?"right":a):a;
 const DIR=()=>CL==="en"?"ltr":"rtl";
 const FR=(ctx,x,y,w,h)=>ctx.fillRect(CL==="en"?CWd-x-w:x,y,w,h);
-window.__m=6;function setCanvasLang(i,W){CWd=W;CL=isEn()&&i.en?"en":"ar"}
+function setCanvasLang(i,W){CWd=W;CL=isEn()&&i.en?"en":"ar"}
 let downloads=null,stItem=null,stMode="cards",stUrls=[],stAbort=null;
 const SIZES={info:[["long",1080,0],["4x5",1080,1350],["1x1",1080,1080],["9x16",1080,1920],["16x9",1920,1080],["a4",1240,1754]],cards:[["4x5",1080,1350],["3x4",1080,1440],["1x1",1080,1080],["9x16",1080,1920]],video:[["9x16",1080,1920],["16x9v",1920,1080],["4x5",1080,1350],["1x1",1080,1080]],nl:[["16x9",1600,900]]};
 
@@ -1937,7 +1950,7 @@ function cCap(t,n=CL==="en"?15:12){t=stripMd(String(t||"")).trim();if(cWords(t)<
 function cWitness(i){const p=stripMd(String(i.dispatch||"")).split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
   const pool=[];p.slice(0,3).forEach((par,pi)=>par.split(/(?<=[.!؟?])\s+/).forEach(sen=>sen.split(/[،؛;]\s*|,\s+/).forEach(c=>{c=c.replace(/^(ثم|and|but)\s+/i,"").replace(/^و(?=ال)/,"").replace(/[.!؟?]+$/,"").trim();const w=cWords(c);if(w>=5&&w<=(CL==="en"?15:12))pool.push({c,pi,fp:/(^|\s)(أنا|نحن|أعيش|أسبح|أطير|أزحف)|[^\s]+(تُ|ت|نا)(\s|$)|\b(I|we|my|our)\b/i.test(c)})})));
   const f=pool.find(x=>x.fp)||pool[0];return f?f.c:cCap(proQuote(i))}
-function cNum(f){const v=String(f.value||""),m=v.match(/(نحو\s+|حتى\s+|أكثر من\s+|أقل من\s+|(?:fewer|less|more) than\s+|(?:over|about|nearly|almost|around|up to)\s+|~|\+|−|-)?[$€£]?[\d٠-٩][\d٠-٩,.٫]*(\s*(%|٪)|\s+(?:trillion|billion|million|تريليونات|تريليون|مليارات|مليار|ملايين|مليون|آلاف|ألف)(?=[\s،,.]|$))?/i);
+window.__m=7;function cNum(f){const v=String(f.value||""),m=v.match(/(نحو\s+|حتى\s+|أكثر من\s+|أقل من\s+|(?:fewer|less|more) than\s+|(?:over|about|nearly|almost|around|up to)\s+|~|\+|−|-)?[$€£]?[\d٠-٩][\d٠-٩,.٫]*(\s*(%|٪)|\s+(?:trillion|billion|million|تريليونات|تريليون|مليارات|مليار|ملايين|مليون|آلاف|ألف)(?=[\s،,.]|$))?/i);
   if(!m)return{big:"",rest:cCap(v+(f.label?" "+f.label:""))};const big=m[0].trim(),rest=(v.slice(0,m.index)+v.slice(m.index+m[0].length)).replace(/\s+/g," ").trim();return{big,rest:cCap(rest||f.label||"")}}
 /* scene texts the editor changed, per piece and language; a missing key keeps the automatic text, an empty one drops the scene */
 let CINE_AUTO={};const cLang=()=>CL==="en"?"en":"ar";
@@ -2095,7 +2108,7 @@ function slidesFor(i,W,H,forVideo,target=0){
   if(forVideo&&target){const tot=S.reduce((a,x)=>a+x.d,0),f=Math.min(2.2,Math.max(.7,target/tot));S.forEach(x=>x.d*=f)}
   return S;
 }
-window.__m=7;function drawStill(i,W,H,slide,idx,total,t=0,res=1){
+window.__m=8;function drawStill(i,W,H,slide,idx,total,t=0,res=1){
   const cv=document.createElement("canvas");cv.width=Math.round(W*res);cv.height=Math.round(H*res);const ctx=cv.getContext("2d"),u=W/1080;ctx.scale(res,res);
   if(PRO())return proStill(i,W,H,slide,idx,total,res);
   xbg(ctx,W,H,t);if(slide.key&&sceneImgs[slide.key])drawSceneBg(ctx,W,H,sceneImgs[slide.key]);brand.total=0;if(!slide.outro)brand(ctx,W,u,idx,total);slide.draw(ctx,1);if(!slide.outro)foot(ctx,W,H,u,i);return cv;
@@ -2310,7 +2323,7 @@ const THEME_KW=[
   ["city",/مدينة|مدن|حضري|مركز بيانات|مراكز البيانات|city|urban|data cent/i]
 ];
 const CAT_THEME={"البحار والمحيطات":"ocean","المياه":"river","الغابات":"forest","الانقراض":"forest","الكون":"cosmos","المدن":"city","الميكروبات والأوبئة":"lab","الهجرة والنزوح":"desert","الطبيعة تتعافى":"forest","الغذاء والزراعة":"fields","الحروب والبيئة":"war","كوارث بشرية":"war","التقنية والذكاء الاصطناعي":"city","التلوث":"city","الطاقة":"city","المناخ":"ice","كوارث طبيعية":"desert"};
-window.__m=8;function themeOf(raw){
+window.__m=9;function themeOf(raw){
   if(raw.theme&&THEMES[raw.theme])return raw.theme;
   const txt=[raw.animalHabitat,raw.crisis,raw.angle,raw.headline,raw.place,raw.en&&raw.en.animalHabitat,raw.en&&raw.en.angle].filter(Boolean).join(" ");
   /* the narrator's habitat says the most about where the story lives */
@@ -2528,7 +2541,7 @@ function startMusic(ac,outs,name,total,extra){
   tick();const iv=setInterval(tick,100);stops.push(()=>clearInterval(iv));
   return()=>{stops.forEach(f=>f());try{master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(master.gain.value,ac.currentTime);master.gain.linearRampToValueAtTime(0,ac.currentTime+.4)}catch(e){}};
 }
-window.__m=9;function trackFor(raw){const v=$("#st-music")?$("#st-music").value:"auto";return v==="auto"?autoTrack(raw):v}
+window.__m=10;function trackFor(raw){const v=$("#st-music")?$("#st-music").value:"auto";return v==="auto"?autoTrack(raw):v}
 
 /* ---------- video ---------- */
 function pickMime(){if(!window.MediaRecorder)return null;return["video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}})||null}
@@ -2736,7 +2749,7 @@ function proSlides(i,W,H,forVideo,target=0){
   return S;
 }
 /* one still card in the editorial style */
-window.__m=10;function proStill(i,W,H,slide,idx,total,res){const cv=document.createElement("canvas");cv.width=Math.round(W*res);cv.height=Math.round(H*res);const ctx=cv.getContext("2d"),u=W/1080;ctx.scale(res,res);
+window.__m=11;function proStill(i,W,H,slide,idx,total,res){const cv=document.createElement("canvas");cv.width=Math.round(W*res);cv.height=Math.round(H*res);const ctx=cv.getContext("2d"),u=W/1080;ctx.scale(res,res);
   proFrame(ctx,i,W,H,slide,idx,total,1,1,.5);return cv}
 function proFrame(ctx,i,W,H,s,idx,total,alpha,cp,pp){const u=W/1080;PRO_U=u;SZ=s.sz||null;const img=s.photo||(s.key&&sceneImgs[s.key]);
   const keep0=PP;if(s.ground==="color"&&!img)PP=proPal("color",PP.base||PP.acc);
@@ -2887,7 +2900,7 @@ async function cePersist(){const m=stItem.cineText||{};try{localStorage.setItem(
   if(db&&stItem.id&&stItem.id!=="draft"){try{await db.collection("dispatches").doc(stItem.id).update({cineText:m})}catch(e){}}}
 function ceSet(k,val){const lg=cLang(),all={...(stItem.cineText||{})},m={...(all[lg]||{})};val=String(val).replace(/\s+/g," ").trim();
   if(val===String(CINE_AUTO[k]||"").trim())delete m[k];else m[k]=val;all[lg]=m;stItem={...stItem,cineText:all}}
-window.__m=11;function ceHTML(){const O=cineOv(),lim=isEn()?15:12;
+window.__m=12;function ceHTML(){const O=cineOv(),lim=isEn()?15:12;
   return `<details class="cine-ed" open><summary>${CE("t")}</summary><p class="ce-note">${CE("note")}</p>${CE_KEYS.map(k=>{const v=k in O?O[k]:(CINE_AUTO[k]||""),n=cWords(v);
     return `<div class="ce-row${v.trim()?"":" off"}"><label for="ce-${k}">${CE(k)}</label><textarea id="ce-${k}" data-ce="${k}" rows="${["hook","witness","cause","mean","rest"].includes(k)?2:1}" dir="auto">${esc(v)}</textarea><span class="ce-n${n>lim?" over":""}">${n} ${CE("w")}</span></div>`}).join("")}
     <div class="ce-act"><button class="btn" type="button" id="ce-reset">${CE("reset")}</button></div></details>`}
@@ -2986,7 +2999,8 @@ async function nlRender(i,body,act,note,tag){setCanvasLang(stItem,1600);
   const jpg=c=>new Promise(r=>c.toBlob(r,"image/jpeg",.92));
   const paint=async()=>{setCanvasLang(stItem,1600);const im=nlImg(),h=NL.mode!=="text"&&im?nlClean(1600,900,rs,im):nlDraw(1600,900,rs),o=nlDraw(1200,630,rs);blobs={h:await jpg(h),o:await jpg(o)};
     ["h","o"].forEach(k=>{const el=$("#nl-"+k);if(!el)return;const u=URL.createObjectURL(blobs[k]);stUrls.push(u);el.src=u})};
-  await paint();let t=null;const later=()=>{clearTimeout(t);t=setTimeout(paint,250)};
+  await paint();if(!document.getElementById("nl-src")||!body.contains(document.getElementById("nl-src")))return;/* another tab was opened while it painted */
+  let t=null;const later=()=>{clearTimeout(t);t=setTimeout(paint,250)};
   $("#nl-src").onchange=e=>{NL.src=e.target.value;NL.credit=null;const c=body.querySelector('[data-nl="credit"]');if(c)c.value=nlCredit();paint()};
   $("#nl-pos").oninput=e=>{NL.pos=+e.target.value;later()};
   $("#nl-mode").onchange=e=>{NL.mode=e.target.value;paint()};
@@ -3056,7 +3070,7 @@ function capTexts(raw,lg){const en=lg==="en"&&raw.en,i=en?{...raw,...raw.en}:raw
   if(crs.length)L4.push("",(en?"📷 Photos: ":"📷 الصور: ")+crs.join(" · "));
   L4.push("",en?"Shuhud: human crises, as the other species live them. alshuhud.org":"«شهود»: أزمات البشر كما تعيشها الكائنات الأخرى. alshuhud.org");
   return {short:shortT,long:L2.join("\n"),link,ytTitle:ytT,ytDesc:L3.join("\n"),ssTitle:ssT,ssSub:ssS,ssBody:L4.join("\n")}}
-window.__m=12;function renderCap(){const box=document.getElementById("st-cap");if(!box)return;if(!stItem||stItem.id==="draft"){box.innerHTML="";return}
+window.__m=13;function renderCap(){const box=document.getElementById("st-cap");if(!box)return;if(!stItem||stItem.id==="draft"){box.innerHTML="";return}
   const lg=capLang||(isEn()&&stItem.en?"en":"ar"),t=capTexts(stItem,lg),en=isEn();
   box.innerHTML=`<div class="cap-box"><div class="cap-h"><b>${T("capH")}</b><span class="cap-lg"><button type="button" class="chip" data-caplg="ar" aria-pressed="${lg==="ar"}">عربي</button>${stItem.en?`<button type="button" class="chip" data-caplg="en" aria-pressed="${lg==="en"}">English</button>`:""}</span></div>
     <div class="cap-row"><div class="cap-l">${T("capShort")} <span class="cap-n">${t.short.length-t.link.length+23}/280</span></div><textarea readonly dir="${lg==="en"?"ltr":"rtl"}" rows="5">${esc(t.short)}</textarea><button type="button" class="btn" data-capcp="short">${T("capCopy")}</button></div>
@@ -3209,7 +3223,7 @@ const CX=k=>CLX[isEn()?"en":"ar"][k],CXc=k=>CLX[CL==="en"?"en":"ar"][k];
 const clipLen=s=>Math.max(0,s.b-s.a);
 const clipTotal=()=>CLIP.shots.reduce((t,s)=>t+clipLen(s),0);
 const clipOff=k=>CLIP.shots.slice(0,k).reduce((t,s)=>t+clipLen(s),0);
-window.__m=13;function clipAt(T){const sh=CLIP.shots;let o=0;for(let k=0;k<sh.length;k++){const l=clipLen(sh[k]);if(T<o+l||k===sh.length-1)return{k,lt:Math.max(0,Math.min(l,T-o))};o+=l}return{k:0,lt:0}}
+window.__m=14;function clipAt(T){const sh=CLIP.shots;let o=0;for(let k=0;k<sh.length;k++){const l=clipLen(sh[k]);if(T<o+l||k===sh.length-1)return{k,lt:Math.max(0,Math.min(l,T-o))};o+=l}return{k:0,lt:0}}
 /* the short fade (dip through black) near each join between shots */
 function clipDip(T){if(!CLIP.xf||CLIP.shots.length<2)return 0;const d=.3;let o=0,m=1e9;for(let k=0;k<CLIP.shots.length-1;k++){o+=clipLen(CLIP.shots[k]);m=Math.min(m,Math.abs(T-o))}return m<d?1-m/d:0}
 /* the texts, from the piece itself; times scale down for short videos */
@@ -3360,7 +3374,7 @@ function clipPlay(fromStart){if(CLIP.playing){clipPause();return}const sh=CLIP.s
         const ol=()=>{if(!CLIP.playing||!cv.isConnected)return;const q=(performance.now()-t0)/1000;setCanvasLang(stItem,W);clipOutro(cv.getContext("2d"),W,H,Math.min(1,q/.6));if(q<3)requestAnimationFrame(ol);else clipStopEnd()};ol()}
       else clipStopEnd();return}
     const T=clipOff(k)+Math.max(0,v.currentTime-s.a);clipPaint(T,k);clipTimeUI(T);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
-window.__m=14;function clipStopEnd(){clipPause();const s=clipSel();if(s){s.vid.currentTime=s.a}}
+window.__m=15;function clipStopEnd(){clipPause();const s=clipSel();if(s){s.vid.currentTime=s.a}}
 
 /* ---------- export: every video frame is drawn and encoded as it plays (WebCodecs H.264), the sound is mixed offline ---------- */
 const clipSeek=(v,t)=>new Promise(r=>{let ok=false;const f=()=>{if(!ok){ok=true;r()}};v.addEventListener("seeked",f,{once:true});setTimeout(f,4000);v.currentTime=t});
@@ -3574,7 +3588,7 @@ $("#st-size").onchange=renderStudio;$("#st-res").onchange=renderStudio;
 /* hover to hear (1 Dec 2026, Kamal): a list of the tracks; resting the pointer on one plays a few seconds of it, a click chooses it.
    The list is opened by a click, which lets the browser start sound. On touch screens ▶ plays and the name chooses */
 let MP={ac:null,stop:null,row:null,tm:0};
-window.__m=15;function mpStop(){clearTimeout(MP.tm);if(MP.stop){try{MP.stop()}catch(e){}MP.stop=null;/* each preview gets its own audio context, closed after its fade, so nothing piles up */const old=MP.ac;MP.ac=null;if(old&&old.close)setTimeout(()=>{try{old.close()}catch(e){}},500)}if(MP.row){MP.row.classList.remove("on");MP.row=null}}
+window.__m=16;function mpStop(){clearTimeout(MP.tm);if(MP.stop){try{MP.stop()}catch(e){}MP.stop=null;/* each preview gets its own audio context, closed after its fade, so nothing piles up */const old=MP.ac;MP.ac=null;if(old&&old.close)setTimeout(()=>{try{old.close()}catch(e){}},500)}if(MP.row){MP.row.classList.remove("on");MP.row=null}}
 function mpPlay(row){if(MP.row===row)return;mpStop();const k=row.dataset.k,name=k==="auto"?autoTrack(stItem):k;if(name==="none")return;
   try{if(MP.ac&&MP.ac.close)try{MP.ac.close()}catch(e){}MP.ac=new (window.AudioContext||window.webkitAudioContext)();MP.ac.resume&&MP.ac.resume();MP.stop=startMusic(MP.ac,[MP.ac.destination],name,9,"none");MP.row=row;row.classList.add("on");MP.tm=setTimeout(mpStop,9200)}catch(e){}}
 function mpClose(){mpStop();$("#st-mpop").hidden=true}
@@ -3730,7 +3744,7 @@ const spKey0=i=>{const n=String(i.animalName||"").trim();
 const spDocId=k=>k.startsWith("n:")?"c_"+spHash(k):k;
 let SPI=null,SPI_SRC=null;
 const spItems=k=>{if(SPI_SRC!==items||!SPI){SPI_SRC=items;SPI=new Map();for(const i of items){const kk=spKey(i);if(!SPI.has(kk))SPI.set(kk,[]);SPI.get(kk).push(i)}}return (SPI.get(k)||[]).slice()};
-window.__m=16;function spInfo(k){
+window.__m=17;function spInfo(k){
   let b;
   if(ROSTER[k]){const x=SPX[k]||[];b={e:ROSTER[k].e,name:rName(k),bio:rBio(k),sci:x[0],st:x[1],roster:true,r:ROSTER[k].r}}
   else if(EXTRA[k]){const x=EXTRA[k];b={e:x[0],name:isEn()?x[2]:x[1],bio:isEn()?x[4]:x[3],sci:x[5],st:x[6],r:x[7],threat:isEn()?x[9]:x[8]}}
@@ -3883,7 +3897,7 @@ function extMassHTML(x0){const x=extGet(x0);if(extEditId===x.id&&canEditCards())
     ${(y.gone||[]).length?`<div class="rs-lbl">${T("exGone")}</div><div class="rs-chips">${y.gone.map(n=>`<span>${esc(n)}</span>`).join("")}</div>`:""}
     ${y.survived?`<p class="ex-surv">🌱 ${esc(y.survived)}</p>`:""}${y.more?`<div class="voice rt">${richText(y.more)}</div>`:""}
     <div class="ex-ft">${extSrc(x)}${extEdBtn(x)}</div></div></li>`}
-window.__m=17;function extHumanHTML(x0){const x=extGet(x0);if(extEditId===x.id&&canEditCards())return `<article class="ex-h" id="ex-${x.id}">${extEditHTML(x)}</article>`;
+window.__m=18;function extHumanHTML(x0){const x=extGet(x0);if(extEditId===x.id&&canEditCards())return `<article class="ex-h" id="ex-${x.id}">${extEditHTML(x)}</article>`;
   const y=isEn()?x.en:x.ar;
   return `<article class="ex-h" id="ex-${x.id}">${x.img?`<figure class="ex-ph"><img src="${esc(x.img)}" alt="${esc(y.name)}" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;const i=this,u=i.src;setTimeout(()=>{i.src=u+(u.includes('?')?'&':'?')+'r=1'},2500)}else this.closest('figure').remove()"><figcaption>📷 ${esc(y.credit||"")}</figcaption></figure>`:""}<div class="ex-yr"><span>${x.emoji}</span><b>${esc(x.year)}</b></div>
     <h3>${esc(y.name)}</h3><div class="ex-where">📍 ${esc(y.where)}</div><p class="ex-wh">${esc(y.when)}</p>
@@ -4047,7 +4061,7 @@ const CONF=[
  src:[["CNN, 23 Oct 2026", "https://edition.cnn.com/2026/10/23/climate/iran-war-persian-gulf-oil-spills-pollution"], ["Scientific American", "https://www.scientificamerican.com/article/the-war-in-iran-is-supercharging-an-ecological-crisis-in-the-persian-gulf/"], ["The National, 3 Oct 2026", "https://www.thenationalnews.com/news/uae/2026/10/03/gulf-nations-urged-to-form-ecological-union-as-study-suggest-iran-war-caused-unprecedented-damage/"], ["Al Jazeera, 9 Sep 2026", "https://www.aljazeera.com/news/2026/9/9/why-us-iran-war-over-hormuz-is-threatening-the-gulfs-waters"], ["Arab News: oil spills and Gulf marine life", "https://www.arabnews.com/middle-east/how-iran-war-oil-spills-are-threatening-gulf-marine-life-tourism-and-coastal-communities-3011394"], ["MEED: US–Iran deal", "https://www.meed.com/us-iran-deal-sets-hormuz-road-map"]]}
 ];
 const WAR_CAT="الحروب والبيئة";
-window.__m=18;function atWar(){return CONF.map(c=>({k:"w",id:c.id,lat:c.ll[0],lon:c.ll[1],c}))}
+window.__m=19;function atWar(){return CONF.map(c=>({k:"w",id:c.id,lat:c.ll[0],lon:c.ll[1],c}))}
 function atWarCard(id){const c=CONF.find(x=>x.id===id);if(!c)return "";const en=isEn(),x=en?c.en:c.ar,near=atPieces().filter(p=>d3.geoDistance([c.ll[1],c.ll[0]],[p.lon,p.lat])*180/Math.PI<=c.r+1.5).sort((a,b)=>String(b.raw.createdAt).localeCompare(String(a.raw.createdAt))).slice(0,4);
   return `<div class="at-k">⚔️ ${T("atWarK")}</div><h3>${esc(x.name)}</h3><div class="at-meta">${esc(x.st)}</div>${c.img?`<figure class="at-wimg"><img src="${esc(c.img)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${c.credit?`<figcaption>📷 ${esc(c.credit)}</figcaption>`:""}</figure>`:""}<p class="at-wenv">${esc(x.env)}</p>
   ${x.ax?`<div class="at-ax"><b class="at-axh">${T("atWarAx")}</b>${x.ax.map(a=>`<div class="at-axi"><span class="at-axe">${a[0]}</span><div><b>${esc(a[1])}</b><p>${esc(a[2])}</p></div></div>`).join("")}</div>`:""}
@@ -4257,7 +4271,7 @@ const MIGR=[
 ];
 let MG_M=new Date().getMonth();
 const mgMonth=i=>{try{return new Intl.DateTimeFormat(isEn()?"en":"ar",{month:"long"}).format(new Date(2026,i,1))}catch(e){return String(i+1)}};
-window.__m=19;function mgStage(m,mo){let s=m.st[0];for(const x of m.st)if(x[0]<=mo)s=x;return s}
+window.__m=20;function mgStage(m,mo){let s=m.st[0];for(const x of m.st)if(x[0]<=mo)s=x;return s}
 function mgPos(m,mo){return m.at?m.path[m.at[mo]]:null}
 function mgPieces(m){const keys=m.match.map(k=>/[a-z]/i.test(k)?new RegExp("\\b"+k,"i"):rsNorm(k));
   return (items||[]).filter(raw=>{if(!raw||!raw.headline||raw._draft)return false;const t=[raw.headline,raw.angle,raw.dispatch,raw.en&&raw.en.headline,raw.en&&raw.en.angle].join(" "),n=rsNorm(t);return keys.some(k=>typeof k==="string"?n.includes(k):k.test(t))})}
@@ -4511,7 +4525,7 @@ if(!window.SHUHUD_STANDALONE){const SIC=new Map(),sfx=u=>{if(!SIC.has(u))SIC.set
     nodes.forEach(n=>{const u=n.getAttribute(attr)||"";if(!u.startsWith("https://alshuhud.org/"))return;n.dataset.site=u;n.removeAttribute(attr);sfx(u).then(d=>{if(d&&n.dataset.site===u)n.setAttribute(attr,d)})})}};
   new MutationObserver(ms=>ms.forEach(m=>{m.addedNodes.forEach(n=>{if(n.nodeType===1)fix(n)});if(m.type==="attributes")fix(m.target)})).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","poster"]})}
 const vidTag=(m,f)=>m.poster?`<video src="${esc(mSrc(f))}" poster="${esc(/^media\/g_/.test(m.poster.url||"")&&Date.now()-Date.parse(m.createdAt||0)<9e5?"https://raw.githubusercontent.com/Kalslami2013/shuhud/main/"+m.poster.url:mView(m.poster))}" controls playsinline preload="none"></video>`:(()=>{const mm=/\/media\/([^/?#]+)\.(mp4|webm)$/i.exec(mSrc(f));return mm&&THUMBS.has(mm[1]+"."+mm[2])?`<video src="${esc(mSrc(f))}" poster="/media/t/${esc(mm[1])}.webp" controls playsinline preload="none"></video>`:`<video src="${esc(mSrc(f))}#t=2" controls playsinline preload="metadata"></video>`})();
-window.__m=20;function mediaHTML(m){
+window.__m=21;function mediaHTML(m){
   const files=Array.isArray(m.files)?m.files:[];const isVid=f=>String(f.mime||"").startsWith("video/");
   let body="";
   const mdir=m.lang==="en"?"ltr":m.lang==="ar"?"rtl":(isEn()?"ltr":"rtl");
@@ -4674,7 +4688,7 @@ let partners=[],pArmed=null,pBusy=false;
 const P_TYPES=["funding","knowledge","media","tech"];
 const canEditPartners=()=>typeof canAddMedia==="function"&&canAddMedia();
 const canDelPartner=p=>(!!assets&&!!db&&!READER&&!window.SHUHUD_STANDALONE)||(typeof ghMode==="function"&&ghMode()&&!!ghTok()&&String(p.id).startsWith("g_"));
-window.__m=21;function renderPartners(){
+window.__m=22;function renderPartners(){
   if(typeof renderSocials==="function")renderSocials();
   const box=$("#partners");if(!box)return;const pOnly=partners.filter(p=>!isSocial(p));const edit=canEditPartners();
   $("#p-add-btn").hidden=!edit;if(!edit)$("#p-form").hidden=true;

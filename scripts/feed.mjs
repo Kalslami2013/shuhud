@@ -62,13 +62,15 @@ const OFFTOPIC = /لوبان|\blunar\b|on the moon|على القمر|المري�
 // a general-news headline must itself name the environmental subject: words in the summary alone let politics through
 // headlines the general filter must still refuse (29 Nov 2026, Kamal): US immigration agency "ICE" (not ice), submarines, metaphorical floods, AI lawsuits
 const OFFTOPIC_CS = /\bICE\b/;
+// 4 Dec 2026 (Kamal): sport (a team named Nahdat Berkane matched «بركان», volcano), Christmas and church news, company acquisitions
+const OFFTOPIC3 = /دوري أبطال|(?:^|\s)دوري\s|مباراة|مباريات|بطولة|الزمالك|الترجي|مولودية|نهضة بركان|champions league|premier league|عيد الميلاد|شجرة الميلاد|christmas|كنيسة|\bchurch\b|استحواذ|تستحوذ على \d|\bacquires?\b|acquisition|stake in/i;
 const OFFTOPIC2 = /(?:nuclear|nuclear-powered|missile|navy|naval|yasen|borei|perm)\S*\s+(?:\S+\s+){0,3}submarines?|submarines?.{0,40}(?:navy|missile|putin)|غواصة (?:نووية|حربية)|subpoena|lawsuits? flood|flood(s|ed|ing)? (?:the )?(?:\w+ )?courts?|abort(ed)? landing|lighthouse|منارة|reconnaissance|استطلاع/i;
 // earthquakes are news for Shuhud only when strong (M6.5+) or when they hit nature: tsunami, oil, refinery, spill, landslide, dam, nuclear, chemical, fire
 export const QUAKE = /earthquake|\bquakes?\b|tremor|séisme|زلزال|زلازل|هزة أرضية|هزات أرضية/i;
 const QUAKE_ENV = /carbon|storage|fracking|injection|wells?\b|mining|\bgas\b|غاز|تعدين|tsunami|تسونامي|\boil\b|refiner|مصفاة|نفط|spill|تسرب|landslide|انهيار|\bdams?\b|\bسد\b|nuclear|نووي|chemical|كيميائ|wildfire|\bfires?\b|حريق|حرائق|ألسنة اللهب|wildlife|species|كائنات/i;
 export const quakeMag = (t) => { const m = String(t).match(/(?:\bM|magnitude(?: of)?|بقوة|قوة|exceeds|يتجاوز|تتجاوز)\s*(\d+(?:[.,]\d+)?)/i); return m ? parseFloat(m[1].replace(",", ".")) : 0; };
 export const quakeOK = (t) => !QUAKE.test(t) || quakeMag(t) >= 6.5 || QUAKE_ENV.test(t);
-export const keepGeneral = (title) => (KW.test(title) || WILD.test(title) || isGood(title)) && !OFFTOPIC.test(title) && !OFFTOPIC_CS.test(title) && !OFFTOPIC2.test(title) && quakeOK(title) && !(MARKET.test(title) && !STRONG.test(title));
+export const keepGeneral = (title) => (KW.test(title) || WILD.test(title) || isGood(title)) && !OFFTOPIC.test(title) && !OFFTOPIC_CS.test(title) && !OFFTOPIC2.test(title) && !OFFTOPIC3.test(title) && quakeOK(title) && !(MARKET.test(title) && !STRONG.test(title));
 // trusted monitors pass as they are, except small earthquakes (USGS lists every M4+)
 export const keepTrusted = (title, source) => source === "USGS" ? quakeMag(title) >= 6.5 || QUAKE_ENV.test(title) : quakeOK(title);
 
