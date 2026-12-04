@@ -15,6 +15,7 @@ on:
       - data/partners-gh.json
       - scripts/social_icons.json
       - scripts/pages.py
+      - scripts/indexnow.py
   workflow_dispatch:
 permissions:
   contents: write
@@ -37,3 +38,11 @@ jobs:
           git commit -m "Piece pages: rebuild"
           for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
           exit 1
+      - name: Tell Bing (IndexNow)
+        run: |
+          sleep 120
+          python3 scripts/indexnow.py
+          git add data/indexnow-sent.json
+          git diff --cached --quiet && exit 0
+          git commit -m "IndexNow: record sent URLs"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
