@@ -42,6 +42,7 @@ jobs:
         run: |
           sleep 120
           python3 scripts/indexnow.py
+          [ -f data/indexnow-sent.json ] || exit 0
           git add data/indexnow-sent.json
           git diff --cached --quiet && exit 0
           git commit -m "IndexNow: record sent URLs"
