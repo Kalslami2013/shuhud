@@ -927,7 +927,7 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
 
       <details><summary>٢. دورة العمل العادية خطوة بخطوة</summary>
         <ol>
-          <li>في نسخة Claude، في «الرئيسية»: اضغط <b>«✨ اكتب قطع اليوم الآن»</b>. يكتب Claude ثلاث قطع (طلباتك أولاً).</li>
+          <li>في نسخة Claude، في «الرئيسية»: اضغط <b>«✨ اكتب قطع اليوم الآن»</b>. يكتب Claude طلباتك المنتظرة في «الرصد» ← «في انتظار الكتابة» وحدها، ولا يختار قصصاً من عنده. إن خلت القائمة لا يكتب شيئاً.</li>
           <li>تظهر رسالة «⏳ Claude يعمل الآن»، ولا تضغط مرة أخرى. حين تصل القطع تتغير تلقائياً إلى «✅ انتهى Claude» (عادةً خلال 10 إلى 15 دقيقة)، وبعدها يمكنك التصدير أو المزامنة.</li>
           <li>حدّث الصفحة: تظهر القطع الجديدة في أعلى «الرئيسية». راجعها، وعدّل ما تريد بزر «✏️ تعديل».</li>
           <li>(اختياري) اكتب لي في محادثة Claude: <b>«صور القطع الجديدة»</b> لأبحث عن صور حرة للأحداث.</li>
@@ -939,7 +939,7 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
       <details><summary>٣. ما يستهلك رصيد Claude وما لا يستهلك</summary>
         <table class="g-t"><tr><th>يستهلك من رصيدك</th><th>مجاني تماماً</th></tr>
           <tr><td>«✨ اكتب قطع اليوم» (الأكبر)<br>«🔍 ارصد الآن»<br>«↻ زامن النسخة المستقلة»<br>الحديث معي في المحادثة (ومنه البحث عن الصور)<br>«✨ أكمل البطاقة» و«✍️ اكتب بلسانه» في بطاقات الكائنات</td>
-              <td>زيارة الموقع وتصفحه<br>كل ما تفعله في غرفة التحرير المستقلة (نشر يدوي، صور، ميديا، تعديل، حذف)<br>الرصد التلقائي من الوكالات كل ساعة (برنامج GitHub)<br>بناء صفحات القطع والروابط القصيرة وخريطة Google<br>تصدير البطاقات والفيديو من الاستوديو</td></tr>
+              <td>زيارة الموقع وتصفحه<br>كل ما تفعله في غرفة التحرير المستقلة (نشر يدوي، صور، ميديا، تعديل، حذف)<br>الرصد التلقائي من الوكالات كل ساعة (برنامج GitHub)<br>بناء صفحات القطع والروابط القصيرة وخريطة Google<br>تصدير البطاقات والفيديو من الاستوديو، ومنه «🎬 مقطع حي»<br>تجميع الرادار وتنقيته</td></tr>
         </table>
         <p>القاعدة المتفق عليها: لا شيء يعمل بـClaude تلقائياً. كل تشغيل بضغطة منك فقط.</p>
       </details>
@@ -949,6 +949,7 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
           <li><b>من Claude إلى الموقع:</b> زر «زامن» ينسخ القطع والكائنات والصور والشركاء من نسخة Claude إلى الموقع. لا تصل قطع Claude إلى الموقع بدون هذه الضغطة.</li>
           <li><b>من غرفة التحرير المستقلة:</b> ما تنشره أو تعدّله أو تضيفه هناك يُحفظ في الموقع مباشرة، ولا يرجع إلى نسخة Claude (إلا الميديا: نسخة Claude تعرض مواد الموقع للقراءة فقط).</li>
           <li><b>الرصد:</b> برنامج مجاني يجمع كل ساعة أخبار البيئة من الوكالات والهيئات الأممية. يظهر في «الرصد» في النسختين. في المستقلة يمكنك تحويل أي خبر إلى مادة: يدوياً، أو بنسخه إلى محادثة Claude، أو بزر «أرسلها إلى Claude» فيُكتب في جولة «اكتب قطع اليوم» التالية.</li>
+          <li><b>رادار شهود:</b> يعرض الأحدث أولاً. الخبر الذي نشرته عدة وسائل يظهر مرة واحدة، وبجانبه علامة مثل «+2»: قف عليها بالمؤشر لترى أسماء الوسائل الأخرى. أخبار الرياضة والأعياد واستحواذ الشركات تُستبعد تلقائياً. إن رأيت خبراً لا علاقة له بالبيئة أو تكراراً واضحاً فصوّره وأرسله لي.</li>
           <li><b>تعديل قطعة نشرها Claude:</b> عدّلها في نسخة Claude ثم زامن. إن عدّلتها في المستقلة فالتعديل يبقى في الموقع فقط.</li>
         </ul>
       </details>
@@ -957,6 +958,9 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
         <table class="g-t"><tr><th>أريد أن…</th><th>أين</th><th>كيف</th></tr>
           <tr><td>أحوّل خبراً عندي إلى قطعة</td><td>نسخة Claude ← غرفة التحرير</td><td>الصق الخبر والمصدر ← «اقرأ الأزمة بعين الكائن» ← راجع وعدّل ← «انشر في النشرة» ← «زامن»</td></tr>
           <tr><td>نفس الشيء من الموقع (المستقلة)</td><td>alshuhud.org/newsroom.html ← غرفة التحرير</td><td>الصق الخبر والمصدر ← «📨 أرسلها إلى Claude ليكتبها» فتُكتب أولاً في جولة «اكتب قطع اليوم» التالية. أو «📋 عبر محادثة Claude»: زر ١ ثم الصق وأرسل في Claude، وانسخ الرد، ثم زر ٢</td></tr>
+          <tr><td>أرسل خبراً برابطه فقط</td><td>المستقلة ← غرفة التحرير</td><td>الصق الرابط في «رابط المصدر» (لا حاجة لنسخ النص) ← اختر الزاوية والراوي إن شئت ← «📨 أرسلها إلى Claude ليكتبها» ← ثم «اكتب قطع اليوم الآن». فضّل رابط وكالة أو صحيفة كبرى على المواقع الشعبية</td></tr>
+          <tr><td>أحوّل خبراً من الرادار</td><td>الرئيسية ← رادار شهود</td><td>«✍️ حوّله إلى قطعة» تحت الخبر ← «أرسلها إلى Claude»، فيظهر في «في انتظار الكتابة»</td></tr>
+          <tr><td>أصنع فيديو من لقطات حقيقية</td><td>افتح القطعة ← «تصدير» ← «🎬 مقطع حي»</td><td>انظر القسم ١٠ أدناه</td></tr>
           <tr><td>أنشر قطعة كتبتها بنفسي</td><td>غرفة التحرير</td><td>«✍️ اكتب يدوياً»، املأ الحقول ثم «انشر في النشرة» (مجاني)</td></tr>
           <tr><td>أضيف صورة لقطعة</td><td>أي نسخة داخلية</td><td>افتح القطعة ← «📷 صورة». صورة الحدث تملأ الإطار، والراوي يظهر في الدائرة</td></tr>
           <tr><td>أصحّح نصاً أو رقماً</td><td>أي نسخة داخلية</td><td>افتح القطعة ← «✏️ تعديل» ← «حفظ»</td></tr>
@@ -1004,6 +1008,40 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
         </ul>
         <p>تذكير: المحادثة تستهلك من رصيدك، فاجمع طلباتك في رسالة واحدة حين تستطيع.</p>
       </details>
+
+      <details><summary>١٠. «🎬 مقطع حي»: فيديو من لقطات حقيقية</summary>
+        <p>يوتيوب والمنصات تفضّل المشاهد الحية على الفيديو المولّد كلياً. هذا التبويب يصنع فيديو من لقطاتك مع نصوص القطعة وشعار «شهود». يعمل في المتصفح بلا رصيد، والأفضل على الكمبيوتر (Chrome أو Edge)، ولا يُرفع شيء إلى الموقع: الفيديو للتصدير إلى يوتيوب والمنصات فقط. وهو في نسخة Claude وفي المستقلة.</p>
+        <ol>
+          <li>افتح القطعة ← زر «تصدير» ← في «استوديو التصدير» تبويب <b>«🎬 مقطع حي»</b>.</li>
+          <li><b>اختر المقاس أولاً</b> من «المقاس» (انظر الجدول).</li>
+          <li><b>① اللقطات:</b> «📂 اختر لقطة أو أكثر» (حتى 10). رتّبها بالسهمين ↑↓، واحذف بـ ✕. بجانب كل لقطة علامة: 🟢 جاهزة، 🟡 ينقصها مصدر أو تأكيد، 🔴 مصدرها ممنوع.</li>
+          <li>اختر الانتقال بين اللقطات: «قطع مباشر» (كالأخبار) أو «تلاشٍ قصير».</li>
+          <li><b>② المصدر:</b> اضغط اسم كل لقطة، وضع رابط الصفحة التي نزّلتها منها، أو علّم «تصويري أنا».</li>
+          <li><b>③ القص والإطار:</b> شغّل المعاينة، واضغط «⟦ البداية هنا» و«النهاية هنا ⟧»، وحرّك الإطار أو كبّره حتى يظهر المهم. يمكنك كتم صوت لقطة وحدها.</li>
+          <li><b>④ الإطار:</b> نظيف، أو شريط سفلي بلون التصنيف، أو إطار «شهود» كامل (الأنسب حين تكون اللقطة أفقية والفيديو عمودياً، فلا يُقص منها شيء).</li>
+          <li><b>⑤ النصوص:</b> العنوان والرقم واقتباس الراوي ومصدر المعلومة تأتي من القطعة. عدّلها، وحدد وقت ظهور كل منها بالثواني من بداية الفيديو كله، أو بزر «⏱ يبدأ هنا».</li>
+          <li><b>⑥ الصوت:</b> الصوت الأصلي ومستواه، والموسيقى: المولّدة في الاستوديو (بلا حقوق، وهي الأسلم)، أو مقطع ترفعه من مكتبة يوتيوب الصوتية أو Pixabay مع رابط مصدره.</li>
+          <li>«⏮ من البداية» لمعاينة الفيديو كله، ثم <b>«🎬 صدّر الفيديو»</b>. ابقِ الصفحة ظاهرة حتى ينتهي (يأخذ مدة الفيديو تقريباً)، ثم «💾 احفظ الفيديو». انسخ «سطر المصادر» وضعه في وصف المنشور.</li>
+        </ol>
+        <table class="g-t"><tr><th>المقاس</th><th>لمن</th></tr>
+          <tr><td>عمودي 9:16</td><td>يوتيوب Shorts، ريلز إنستغرام وفيسبوك، تيك توك، الستوري</td></tr>
+          <tr><td>أفقي 16:9</td><td>فيديو يوتيوب العادي، ولينكدإن وإكس</td></tr>
+          <tr><td>4:5</td><td>منشور إنستغرام وفيسبوك العادي (يأخذ مساحة أكبر في الصفحة)</td></tr>
+          <tr><td>مربع 1:1</td><td>إكس وتيليغرام وواتساب</td></tr>
+        </table>
+        <p>لكل منصة مادتها: صدّر الفيديو مرة لكل مقاس تحتاجه، فاللقطة الأفقية في فيديو عمودي تُقص أطرافها (إلا في «إطار شهود كامل»).</p>
+        <table class="g-t"><tr><th>المصدر</th><th>الحكم</th></tr>
+          <tr><td>🟢 NASA، NOAA، USGS، Copernicus، ويكيميديا كومنز، Pexels، Pixabay، مكتبة يوتيوب الصوتية، تصويرك</td><td>مسموح، ويُكتب المصدر على الشاشة تلقائياً. في ويكيميديا اكتب اسم المصوّر والرخصة كما في صفحة الملف</td></tr>
+          <tr><td>🔴 الوكالات والقنوات: رويترز، فرانس برس، AP، الجزيرة، BBC، CNN، Getty وأمثالها</td><td>ممنوع: لا يُصدَّر الفيديو وفيه هذه اللقطة. ابحث عن المشهد نفسه في المصادر المفتوحة</td></tr>
+          <tr><td>🟡 غير معروف، أو منصات المشاركة (يوتيوب، تيك توك، فيسبوك…)</td><td>فقط إن كانت الرخصة تسمح (مثل CC BY) أو معك إذن مكتوب: علّم التأكيد واكتب اسم صاحبها</td></tr>
+        </table>
+        <ul>
+          <li>«🔎 بيانات الملف المخفية» تنبيه فقط: إن ظهر فيها اسم وكالة أو «copyright» فتحقق من صاحب الحقوق. الكشف الآلي الكامل عن الحقوق غير ممكن.</li>
+          <li><b>قبل النشر في يوتيوب:</b> ارفع الفيديو «خاص» (Private) أولاً، وانتظر خطوة Checks (فحص Content ID). إن ظهر «No issues found» غيّره إلى «عام» (Public).</li>
+          <li>إن تعذّر التصدير أو ظهر تقطيع: جرّب Chrome على الكمبيوتر، وأغلق التبويبات الأخرى، وأخبرني.</li>
+        </ul>
+      </details>
+
     </div>
   </section>
   <section id="v-about" hidden>
@@ -1069,8 +1107,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796374258"</script>
-<script src="local.js?v=1796374258"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796374610"</script>
+<script src="local.js?v=1796374610"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
