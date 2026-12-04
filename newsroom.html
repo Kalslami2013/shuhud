@@ -104,6 +104,7 @@ button{font-family:inherit;cursor:pointer}
 .pc-plats{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}.pc-plats .chip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;padding:6px 12px}.pc-plats svg{flex:none}
 .pc-ig img,.pc-li img{max-width:430px}.pc-yt img{max-width:330px}
 .ss-h{margin-top:8px;font-size:14.5px}.ss-h svg{vertical-align:-2px}.ss-sub{display:grid;gap:2px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}.ss-sub b{font-size:14px;color:var(--parchment)}.ss-sub span{font-size:12.5px;color:var(--dim)}
+#st-cap .ss-h{scroll-margin-top:12px}.cap-box.ss-flash{animation:ssFlash 1.6s ease-out}@keyframes ssFlash{0%{box-shadow:0 0 0 3px rgba(242,184,75,.75)}100%{box-shadow:0 0 0 3px rgba(242,184,75,0)}}
 .ss-imgs{display:flex;flex-wrap:wrap;gap:12px}.ss-imgs figure{margin:0;display:grid;gap:6px;flex:1 1 240px;max-width:420px}.ss-imgs img{width:100%;border-radius:8px;display:block;background:#0d1712;min-height:60px}.ss-imgs figcaption{font-size:12.5px;color:var(--dim);display:flex;align-items:center;gap:8px}
 .mp-wrap{position:relative;display:inline-block}#st-mlist{padding:4px 10px}
 #st-mpop{position:absolute;z-index:40;top:calc(100% + 6px);inset-inline-start:0;width:270px;max-height:min(420px,60vh);overflow:auto;background:#121a16;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
@@ -1112,8 +1113,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796401261"</script>
-<script src="local.js?v=1796401261"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796401397"</script>
+<script src="local.js?v=1796401397"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -3183,7 +3184,7 @@ const PCT=k=>(isEn()?{ig:"Instagram · 4:5 Arabic",li:"LinkedIn & Substack Notes
   h_ig:"First slide of the Instagram carousel, in place of the cards' cover; the other slides come from «Social cards». Move the photo until the animal fills the frame.",
   h_li:"LinkedIn: upload it as an image and put the link in the text («Post text»). The same image goes with a Substack Note.",
   h_yt:"YouTube Studio: the video → Thumbnail → «Upload file». The words stay clear of the bottom of the screen, where YouTube puts its buttons.",
-  h_ss:"The clean cover goes at the very top of the article: Substack crops it on its home page, so the brand and credit sit in the middle and Substack prints the title. The social preview (with the title) goes in Settings → Social preview. The texts are in «Post text» → Substack."}
+  goTxt:"📝 Substack texts",h_ss:"The clean cover goes at the very top of the article: Substack crops it on its home page, so the brand and credit sit in the middle and Substack prints the title. The social preview (with the title) goes in Settings → Social preview. The texts are in «Post text» → Substack."}
  :{ig:"إنستغرام · 4:5 بالعربية",li:"لينكدإن وSubstack Notes · 4:5 بالإنجليزية",yt:"يوتيوب Shorts · 9:16",ss:"Substack · غلاف 16:9 ومعاينة (بالإنجليزية)",
   src:"الصورة",narr:"صورة الراوي (الكائن)",piece:"صورة القطعة",pos:"حرّك الصورة",lang:"اللغة",kick:"الشارة",title:"العنوان",who:"سطر الراوي",where:"المكان",credit:"حقوق الصورة",
   save:"⬇ احفظ الغلاف (JPG)",hero:"غلاف العدد · 1600×900",og:"صورة المعاينة · 1200×630",saveH:"⬇ احفظ غلاف العدد (JPG)",saveO:"⬇ احفظ صورة المعاينة (JPG)",
@@ -3191,7 +3192,7 @@ const PCT=k=>(isEn()?{ig:"Instagram · 4:5 Arabic",li:"LinkedIn & Substack Notes
   h_ig:"أول شريحة في كاروسيل إنستغرام بدل غلاف البطاقات، وباقي الشرائح من «بطاقات سوشيال». حرّك الصورة حتى يملأ الكائن الإطار.",
   h_li:"لينكدإن: ارفعه صورةً والرابط في النص (من «نص المنشور»). والصورة نفسها تُرفق مع Substack Note.",
   h_yt:"يوتيوب ستوديو: الفيديو ← الصورة المصغّرة ← «تحميل ملف». الكتابة بعيدة عن أسفل الشاشة حيث أزرار يوتيوب.",
-  h_ss:"الغلاف النظيف في أول المقالة: Substack يقصّه في واجهته، لذلك الشعار والحقوق في الوسط والعنوان يكتبه Substack. صورة المعاينة (بالعنوان) في Settings ← Social preview. والنصوص في «نص المنشور» ← Substack."})[k];
+  goTxt:"📝 نصوص Substack",h_ss:"الغلاف النظيف في أول المقالة: Substack يقصّه في واجهته، لذلك الشعار والحقوق في الوسط والعنوان يكتبه Substack. صورة المعاينة (بالعنوان) في Settings ← Social preview. والنصوص في «نص المنشور» ← Substack."})[k];
 function pcItem(lg){return lg==="en"&&stItem.en?{...stItem,...stItem.en}:stItem}
 function pcDef(lg){const i=pcItem(lg),en=lg==="en",nm=String(i.animalName||"").trim().replace(/(\w)'(\w)/g,"$1’$2"),cr=String(i.crisis||"").trim();
   return {lg,src:stNarr?"narr":"piece",pos:50,kick:cr.length<=46?cr:"",title:String(i.headline||"").trim(),who:nm?(en?`Witness: ${nm}`:`شهادة: ${nm}`):"",where:String(i.place||i.animalHabitat||"").trim(),credit:null}}
@@ -3277,7 +3278,11 @@ async function pcRender(body,act,note){
   $("#pc-pos").oninput=e=>{s.pos=+e.target.value;later()};
   if($("#pc-lg"))$("#pc-lg").onchange=e=>{PC.s.yt=pcDef(e.target.value);renderStudio()};
   body.querySelectorAll("[data-pcf]").forEach(f=>f.oninput=()=>{s[f.dataset.pcf]=f.value;later()});
-  if(downloads){act.innerHTML=p==="ss"?`<button class="btn primary" id="pc-sh" type="button">${PCT("saveH")}</button><button class="btn" id="pc-so" type="button">${PCT("saveO")}</button>`:`<button class="btn primary" id="pc-so" type="button">${PCT("save")}</button>`;
+  /* «📝 نصوص Substack» (4 Dec 2026, Kamal): straight down to the Note and article in «Post text», marked for a moment so the eye finds them */
+  const goTxt=p==="ss"?`<button class="btn" id="pc-txt" type="button">${PCT("goTxt")}</button>`:"";
+  const wireTxt=()=>{const b=$("#pc-txt");if(b)b.onclick=()=>{const h=document.querySelector("#st-cap .ss-h");if(!h)return;h.scrollIntoView({behavior:"instant",block:"start"});const box=h.closest(".cap-box");if(box){box.classList.remove("ss-flash");void box.offsetWidth;box.classList.add("ss-flash")}}};
+  if(!downloads){act.innerHTML=goTxt;wireTxt()}
+  if(downloads){act.innerHTML=(p==="ss"?`<button class="btn primary" id="pc-sh" type="button">${PCT("saveH")}</button><button class="btn" id="pc-so" type="button">${PCT("saveO")}</button>`:`<button class="btn primary" id="pc-so" type="button">${PCT("save")}</button>`)+goTxt;wireTxt();
     if($("#pc-sh"))$("#pc-sh").onclick=()=>saveBlob(blobs.h,`${base}-substack-cover.jpg`);
     $("#pc-so").onclick=()=>saveBlob(blobs.o,p==="ss"?`${base}-substack-preview.jpg`:`${base}-${P.n}-${s.lg}-cover.jpg`)}}
 
@@ -3306,8 +3311,8 @@ function curSize(){const L=SIZES[stMode];const s=L.find(x=>x[0]===$("#st-size").
 const curRes=()=>+$("#st-res").value||1;
 /* «نص المنشور»: ready-to-paste post text for each platform, built from the piece itself (no AI, no credit) */
 let capLang=null;
-function capTag(t){return "#"+String(t||"").replace(/&/g,"و").replace(/[^\p{L}\p{N}]+/gu,"_").replace(/^_+|_+$/g,"")}
-window.__m=13;function capTexts(raw,lg){const en=lg==="en"&&raw.en,i=en?{...raw,...raw.en}:raw,sid=(typeof SHORTID==="object"&&SHORTID[raw.id])||"";
+window.__m=13;function capTag(t){return "#"+String(t||"").replace(/&/g,"و").replace(/[^\p{L}\p{N}]+/gu,"_").replace(/^_+|_+$/g,"")}
+function capTexts(raw,lg){const en=lg==="en"&&raw.en,i=en?{...raw,...raw.en}:raw,sid=(typeof SHORTID==="object"&&SHORTID[raw.id])||"";
   const link=en?(sid?`https://alshuhud.org/en/p/${sid}`:`https://alshuhud.org/?p=${encodeURIComponent(raw.id)}&lang=en`):(sid?`https://alshuhud.org/p/${sid}`:`https://alshuhud.org/?p=${encodeURIComponent(raw.id)}`);
   const cat=raw.category||"",catEn=(typeof CAT_EN==="object"&&CAT_EN[cat])||"";
   const tags=en?["#Shuhud",catEn?capTag(catEn.replace(/&/g,"and").replace(/\b\w/g,c=>c.toUpperCase()).replace(/\s+/g,"")):""]:["#شهود",cat?capTag(cat):""];const tg=tags.filter(Boolean).join(" ");
