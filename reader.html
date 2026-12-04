@@ -837,8 +837,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
 <button type="button" class="narr-stop" id="narr-stop" hidden>■ <span data-i18n="nStopAll">إيقاف القراءة</span></button>
 
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796364693"</script>
-<script src="local.js?v=1796364693"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796365429"</script>
+<script src="local.js?v=1796365429"></script>
 <script>
 window.__m="start";const __nil=new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>"":k==="then"?undefined:k==="length"?0:(k==="hidden"||k==="disabled")?true:["value","textContent","innerHTML","innerText","src","href","className"].includes(k)?"":["files","options","children"].includes(k)?[]:__nil,set:()=>true,apply:()=>__nil});
 const __CUT=new Set(["az-key", "az-note", "az-region", "az-save", "b-clip", "b-copy", "b-open", "b-paste", "b-use", "d-adv", "d-angle", "d-az-box", "d-bridge", "d-bridge-box", "d-file", "d-go", "d-key-box", "d-len", "d-manual", "d-manual-box", "d-narr", "d-note", "d-out", "d-src", "d-text", "d-tone", "d-url", "drop", "files", "gh-box", "gh-link", "gh-save", "gh-tok", "gh-unlink", "k-key", "k-save", "m-angle", "m-caption", "m-cat", "m-crisis", "m-dispatch", "m-emoji", "m-fact", "m-figures", "m-files", "m-hab", "m-headline", "m-impacts", "m-name", "m-place", "m-preview", "m-question", "m-save", "m-title", "m-type", "media-add", "media-add-btn", "p-add-btn", "p-form", "p-logo", "p-name", "p-name-en", "p-save", "p-type", "p-url", "photo-in", "picks", "run-live", "run-pick", "run-track", "s-add-btn", "s-form", "s-plat", "s-save", "s-url", "scene-in", "st-actions", "st-amb", "st-amb-w", "st-audio-w", "st-body", "st-cap", "st-close", "st-dur", "st-dur-w", "st-mlist", "st-motion", "st-motion-w", "st-mpop", "st-mprev", "st-music", "st-note", "st-photo", "st-res", "st-res-w", "st-size", "st-size-w", "st-style", "st-style-w", "st-theme", "st-theme-w", "st-title", "st-tone", "st-tone-w", "studio", "tr-all", "tr-order", "tr-status", "track", "v-desk", "v-guide", "v-track"]);
@@ -2882,13 +2882,15 @@ async function ceRefresh(){clearTimeout(ceT);cePersist();const a=document.active
 let NL=null;
 const NLT=k=>(isEn()?{src:"Photo",narr:"Narrator (the animal)",piece:"Piece photo",pos:"Move the photo",kick:"Top line",name:"Witness",place:"Place",quote:"Quote or question",date:"Date",credit:"Photo credit",
   hero:"Issue cover · 1600×900",og:"Social preview · 1200×630",saveH:"⬇ Save cover (JPG)",saveO:"⬇ Save social preview (JPG)",noImg:"No photo yet: add one with the button above, or pick the other source.",
-  hint:"Keep the animal fully inside the photo side: move the photo with the slider. In Substack, put the cover at the top of the issue, and the social preview in Settings → Social preview."}
+  mode:"Issue cover style",clean:"Clean photo (recommended)",text:"Photo with text",
+  hint:"Substack crops the cover on its home page (wider than square, and square in lists), so the clean cover keeps the brand and credit in the middle and leaves the title to Substack. Move the photo with the slider to keep the animal in the centre. Put the cover at the top of the issue; the social preview (with the title) goes in Settings → Social preview."}
  :{src:"الصورة",narr:"صورة الراوي (الكائن)",piece:"صورة القطعة",pos:"حرّك الصورة",kick:"السطر العلوي",name:"الشاهد",place:"المكان",quote:"اقتباس أو سؤال",date:"التاريخ",credit:"حقوق الصورة",
   hero:"غلاف العدد · 1600×900",og:"صورة المشاركة · 1200×630",saveH:"⬇ احفظ الغلاف (JPG)",saveO:"⬇ احفظ صورة المشاركة (JPG)",noImg:"لا صورة بعد: أضف صورة من الزر أعلاه، أو اختر المصدر الآخر.",
-  hint:"اجعل الحيوان كاملاً داخل جهة الصورة: حرّكها بالمنزلق. في Substack ضع الغلاف في أول العدد، وصورة المشاركة في Settings ← Social preview."})[k];
+  mode:"شكل غلاف العدد",clean:"صورة نظيفة (موصى به)",text:"صورة مع النص",
+  hint:"Substack يقصّ الغلاف في واجهته (أعرض من المربع، ومربعاً في القوائم)، لذلك يضع الغلاف النظيف الشعار والحقوق في الوسط ويترك العنوان لـ Substack. حرّك الصورة بالمنزلق حتى يكون الكائن في الوسط. ضع الغلاف في أول العدد، وصورة المشاركة (بالعنوان) في Settings ← Social preview."})[k];
 function nlDefaults(i){const en=CL==="en",d=new Date(),M=en?["January","February","March","April","May","June","July","August","September","October","November","December"]:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
   return {id:stItem.id,lg:CL,src:stNarr?"narr":"piece",pos:50,kick:en?"WITNESS OF THE WEEK":"شاهد الأسبوع",name:String(i.animalName||"").trim().replace(/(\w)'(\w)/g,"$1’$2"),place:String(i.place||i.animalHabitat||"").trim(),
-    quote:String(i.question||"").trim(),date:`${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`,credit:null}}
+    quote:String(i.question||"").trim(),date:`${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`,credit:null,mode:"clean"}}
 function nlImg(){return NL.src==="narr"?(stNarr||stPhoto):(stPhoto||stNarr)}
 function nlCredit(){if(NL.credit!==null)return NL.credit;const img=nlImg();if(!img)return"";const en=CL==="en";
   let c=img===stNarr?(stItem.__narrCredit||""):String((en&&stItem.en&&stItem.en.imageCredit)||stItem.imageCredit||"");
@@ -2896,6 +2898,19 @@ function nlCredit(){if(NL.credit!==null)return NL.credit;const img=nlImg();if(!i
   if(en&&/[\u0600-\u06FF]/.test(c)){const arch=/أرشيفية/.test(c);c=c.replace(/،/g,",").split("·").map(x=>x.trim()).filter(x=>x&&!/[\u0600-\u06FF]/.test(x)).join(" · ");if(arch)c+=(c?" · ":"")+"Archive photo"}return c}
 function nlFit(ctx,text,font,size,minSize,maxW,maxLines){let s=size,lines;for(;;){ctx.font=font(s);lines=wrap(ctx,text,maxW);if(lines.length<=maxLines||s<=minSize)break;s-=2}
   if(lines.length>maxLines){lines=lines.slice(0,maxLines);lines[maxLines-1]=lines[maxLines-1].replace(/\s*\S*$/,"")+"…"}return{s,lines}}
+/* clean issue cover (4 Dec 2026, Kamal: Substack cropped the words off the sides): the photo fills the frame, no title (Substack prints it),
+   and only a small brand mark and the credit, centred, inside the part that survives Substack's 3:2 and square crops */
+function nlClean(W,H,res,img){const cv=document.createElement("canvas");cv.width=Math.round(W*res);cv.height=Math.round(H*res);const ctx=cv.getContext("2d");ctx.scale(res,res);
+  const u=W/1600,rtl=CL!=="en",ir=img.width/img.height,r=W/H,p=NL.pos/100;let sw,sh,sx,sy;if(ir>r){sh=img.height;sw=sh*r;sx=(img.width-sw)*p;sy=0}else{sw=img.width;sh=sw/r;sx=0;sy=(img.height-sh)*p}
+  ctx.fillStyle="#121a16";ctx.fillRect(0,0,W,H);ctx.drawImage(img,sx,sy,sw,sh,0,0,W,H);
+  const g=ctx.createLinearGradient(0,H*.72,0,H);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.62)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  /* brand: paw + «شهود», centred */
+  const ls=40*u;ctx.font=`700 ${34*u}px "Aref Ruqaa", "Amiri", serif`;ctx.direction="rtl";const lw=ctx.measureText("شهود").width,gap=12*u,tot=ls+gap+lw,x0=W/2-tot/2,by=H-78*u;
+  ctx.shadowColor="rgba(0,0,0,.5)";ctx.shadowBlur=8*u;paw(ctx,x0+tot-ls/2,by-ls*.86,ls,"#F2B84B");ctx.fillStyle="#fff";ctx.textAlign="right";ctx.fillText("شهود",x0+lw,by);
+  /* credit, small and centred, cut to the safe middle */
+  const cr=nlCredit();if(cr){ctx.font=`400 ${14*u}px ${FBf()}`;ctx.fillStyle="rgba(255,255,255,.86)";ctx.direction=rtl?"rtl":"ltr";ctx.textAlign="center";
+    let t="📷 "+cr;const mw=W*.52;while(ctx.measureText(t).width>mw&&t.length>8)t=t.slice(0,-2);ctx.fillText(t===("📷 "+cr)?t:t+"…",W/2,H-30*u)}
+  ctx.shadowBlur=0;ctx.shadowColor="transparent";return cv}
 function nlDraw(W,H,res){const cv=document.createElement("canvas");cv.width=Math.round(W*res);cv.height=Math.round(H*res);const ctx=cv.getContext("2d");ctx.scale(res,res);
   const u=W/1600,en=CL==="en",rtl=!en,acc=(typeof PRO_ACC==="object"&&PRO_ACC[stItem.category])||"#9cc77a",img=nlImg();
   const pw=Math.round(W*.625),px=rtl?W-pw:0,qx=rtl?0:pw,qw=W-pw,pad=56*u;
@@ -2937,7 +2952,7 @@ async function nlRender(i,body,act,note,tag){setCanvasLang(stItem,1600);
   if(!stNarr&&NL.src==="narr"&&stPhoto)NL.src="piece";
   const opt=(v,t)=>`<option value="${v}"${NL.src===v?" selected":""}>${t}</option>`,dir=CL==="en"?"ltr":"rtl";
   const fld=(k,lbl,rows)=>`<label class="nl-f"><span>${lbl}</span>${rows?`<textarea data-nl="${k}" rows="${rows}" dir="${dir}">${esc(NL[k]||"")}</textarea>`:`<input type="text" data-nl="${k}" dir="${dir}" value="${esc(NL[k]===null?nlCredit():NL[k]||"")}">`}</label>`;
-  body.innerHTML=`<div class="nl-ed"><label class="nl-f"><span>${NLT("src")}</span><select class="mini" id="nl-src">${stNarr?opt("narr",NLT("narr")):""}${stPhoto?opt("piece",NLT("piece")):""}</select></label>
+  body.innerHTML=`<div class="nl-ed"><label class="nl-f"><span>${NLT("mode")}</span><select class="mini" id="nl-mode"><option value="clean"${NL.mode!=="text"?" selected":""}>${NLT("clean")}</option><option value="text"${NL.mode==="text"?" selected":""}>${NLT("text")}</option></select></label><label class="nl-f"><span>${NLT("src")}</span><select class="mini" id="nl-src">${stNarr?opt("narr",NLT("narr")):""}${stPhoto?opt("piece",NLT("piece")):""}</select></label>
     <label class="nl-f"><span>${NLT("pos")}</span><input type="range" id="nl-pos" min="0" max="100" value="${NL.pos}"></label>
     ${fld("kick",NLT("kick"))}${fld("name",NLT("name"))}${fld("place",NLT("place"))}${fld("quote",NLT("quote"),2)}${fld("date",NLT("date"))}${fld("credit",NLT("credit"))}</div>
     ${nlImg()?"":`<p class="note">${NLT("noImg")}</p>`}
@@ -2945,11 +2960,12 @@ async function nlRender(i,body,act,note,tag){setCanvasLang(stItem,1600);
     <figure class="nl-pv nl-og"><figcaption>${NLT("og")}</figcaption><img id="nl-o" alt="${NLT("og")}"></figure><p class="note">${NLT("hint")}</p>`;
   const rs=curRes(),fname=k=>`shuhud-${slugOf(stItem)}${tag}-newsletter-${k}.jpg`;let blobs={};
   const jpg=c=>new Promise(r=>c.toBlob(r,"image/jpeg",.92));
-  const paint=async()=>{setCanvasLang(stItem,1600);const h=nlDraw(1600,900,rs),o=nlDraw(1200,630,rs);blobs={h:await jpg(h),o:await jpg(o)};
+  const paint=async()=>{setCanvasLang(stItem,1600);const im=nlImg(),h=NL.mode!=="text"&&im?nlClean(1600,900,rs,im):nlDraw(1600,900,rs),o=nlDraw(1200,630,rs);blobs={h:await jpg(h),o:await jpg(o)};
     ["h","o"].forEach(k=>{const u=URL.createObjectURL(blobs[k]);stUrls.push(u);$("#nl-"+k).src=u})};
   await paint();let t=null;const later=()=>{clearTimeout(t);t=setTimeout(paint,250)};
   $("#nl-src").onchange=e=>{NL.src=e.target.value;NL.credit=null;const c=body.querySelector('[data-nl="credit"]');if(c)c.value=nlCredit();paint()};
   $("#nl-pos").oninput=e=>{NL.pos=+e.target.value;later()};
+  $("#nl-mode").onchange=e=>{NL.mode=e.target.value;paint()};
   body.querySelectorAll("[data-nl]").forEach(f=>f.oninput=()=>{NL[f.dataset.nl]=f.value;later()});
   if(downloads){act.innerHTML=`<button class="btn primary" id="nl-sh" type="button">${NLT("saveH")}</button><button class="btn" id="nl-so" type="button">${NLT("saveO")}</button>`;
     $("#nl-sh").onclick=()=>saveBlob(blobs.h,fname("cover"));$("#nl-so").onclick=()=>saveBlob(blobs.o,fname("social"))}}
