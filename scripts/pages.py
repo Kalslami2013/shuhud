@@ -134,6 +134,7 @@ html[lang=en] body{font-family:Georgia,"Segoe UI",system-ui,serif}.en{direction:
 .cta{display:inline-block;background:var(--acc);color:var(--bg);text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:700;margin:20px 0}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:18px 0 40px;margin-top:30px}
 .list{list-style:none;padding:0}.list li{border-bottom:1px solid var(--line);padding:14px 0}.list a{text-decoration:none;color:var(--ink);font-weight:700;font-size:19px}.list small{display:block;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 4px}.tags a{font-size:14px;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;color:var(--ink)}.tags a:hover{border-color:var(--acc);color:var(--acc)}.tags b{width:100%;font-size:14px;color:var(--mute);font-weight:600}
 .sc{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}.sc a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--ink)}.sc svg{width:19px;height:19px;fill:currentColor}"""
 
 def head(title, desc, url, img, extra="", lang="ar", alt=None):
@@ -146,7 +147,7 @@ def head(title, desc, url, img, extra="", lang="ar", alt=None):
 <meta property="og:site_name" content="{'Shuhud · شهود' if en else 'شهود · Shuhud'}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(url)}"><meta property="og:image" content="{e(img)}">{'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if '/og/' in img else ''}<meta property="og:locale" content="{'en_GB' if en else 'ar_AR'}"><meta property="og:locale:alternate" content="{'ar_AR' if en else 'en_GB'}">{hl}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{e(img)}">
 {extra}{CFWA}<style>{CSS}</style></head><body>
-<header class="top"><div class="wrap">{(f'<a class="brand" href="{BASE}?lang=en"><img src="{BASE}icon-192.png" alt="">Shuhud</a><nav><a href="{BASE}en/p/">All pieces</a><a href="{BASE}en/r/">Reserves</a><a href="{BASE}?lang=en#about">About</a></nav>') if en else (f'<a class="brand" href="{BASE}"><img src="{BASE}icon-192.png" alt="">شهود</a><nav><a href="{BASE}p/">كل القطع</a><a href="{BASE}r/">المحميات</a><a href="{BASE}#about">من نحن</a></nav>')}</div></header>
+<header class="top"><div class="wrap">{(f'<a class="brand" href="{BASE}?lang=en"><img src="{BASE}icon-192.png" alt="">Shuhud</a><nav><a href="{BASE}en/p/">All pieces</a><a href="{BASE}en/tag/">Topics</a><a href="{BASE}en/r/">Reserves</a><a href="{BASE}?lang=en#about">About</a></nav>') if en else (f'<a class="brand" href="{BASE}"><img src="{BASE}icon-192.png" alt="">شهود</a><nav><a href="{BASE}p/">كل القطع</a><a href="{BASE}tag/">المواضيع</a><a href="{BASE}r/">المحميات</a><a href="{BASE}#about">من نحن</a></nav>')}</div></header>
 """
 
 SC = ('<div class="sc">' + "".join(f'<a href="{e(href(x))}" target="_blank" rel="noopener me" title="{e(x.get("name") or x.get("platform"))}" aria-label="{e(x.get("name") or x.get("platform"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS.get(x.get("platform"), ICONS["web"])}"/></svg></a>' for x in socials) + "</div>") if socials else ""
@@ -293,6 +294,24 @@ def go_script(pid, lang="ar"):
             'document.documentElement.style.background="#0b1712";document.write("<style>body{visibility:hidden}</style>");'
             f'location.replace("/?p={pid}{"&lang=en" if lang == "en" else ""}"+location.hash)}}</script>\n')
 
+# topic tags (scripts/tags.py): only tags that MIN pieces share get a page and a link
+from tags import tags_of, KIND_AR, KIND_EN, MIN as TAG_MIN
+TAGS = {}
+P_TAGS = {}
+for p in pieces.values():
+    if not SAFE.match(p["id"]): continue
+    P_TAGS[p["id"]] = []
+    for kind, slug, ar, en_n in tags_of(p):
+        t = TAGS.setdefault(slug, {"kind": kind, "ar": ar, "en": en_n, "ids": []})
+        if p["id"] not in t["ids"]:
+            t["ids"].append(p["id"]); P_TAGS[p["id"]].append(slug)
+LIVE = {k for k, v in TAGS.items() if len(v["ids"]) >= TAG_MIN}
+def tag_links(pid, ar=True):
+    ts = [k for k in P_TAGS.get(pid, []) if k in LIVE]
+    if not ts: return ""
+    pre = BASE + ("tag/" if ar else "en/tag/")
+    return f'<nav class="tags"><b>{"اقرأ أيضاً عن" if ar else "More on"}</b>' + "".join(f'<a href="{pre}{k}">{e(TAGS[k]["ar" if ar else "en"])}</a>' for k in ts) + "</nav>"
+
 os.makedirs("p", exist_ok=True)
 built = set()
 en_files = set()
@@ -332,6 +351,7 @@ for p in items:
     if en.get("headline"):
         en_full = {**en, "figures": en.get("figures") or [], "sources": en.get("sources") or p.get("sources")}
         body.append(f'<section class="en" lang="en" dir="ltr"><h1>{e(en["headline"])}</h1><div class="meta">{nice(d, False) if d else ""}{" · " if d else ""}{e(en.get("crisis"))}</div>{block(en_full, False)}</section>')
+    body.append(tag_links(pid, True))
     body.append(f'<a class="cta" href="{BASE}">اقرأ المزيد في شهود ←</a></article></main>')
     body.append(FOOT)
     # the short address is the page; the old long address stays for links already shared
@@ -358,6 +378,7 @@ for p in items:
             nr = f'<img class="narr" src="{e(nr)}" alt="{e(en.get("animalName") or p.get("animalName"))}">' if nr and nr != img else ""
             b.append(f'<figure><img src="{e(img)}" alt="{e(en.get("crisis") or en.get("animalName") or "")}" loading="eager">{nr}{f"<figcaption>{e(en.get('imageCredit') or credit.replace('صورة أرشيفية', 'Archive photo'))}</figcaption>" if credit else ""}</figure>')
         b.append(block(en_full, False))
+        b.append(tag_links(pid, False))
         b.append(f'<p class="meta"><a href="{url}" lang="ar">اقرأ بالعربية ←</a></p>')
         b.append(f'<a class="cta" href="{BASE}?lang=en">More on Shuhud →</a></article></main>')
         b.append(FOOT_EN)
@@ -510,6 +531,65 @@ if reserves:
     with open("r/index.html", "w", encoding="utf8") as fh:
         fh.write(rh + f'<main class="wrap"><article><h1>المحميات</h1><div class="meta">{len(rs_rows)} محمية · Nature reserves</div><ul class="list">' + "\n".join(rs_rows) + "</ul></article></main>" + FOOT)
 
+# topic pages: tag/<slug>.html (Arabic) and en/tag/<slug>.html (English), and an index of all topics
+os.makedirs("tag", exist_ok=True)
+tag_files, tag_en_files = set(), set()
+order = {"cat": 0, "place": 1, "group": 2}
+live_sorted = sorted(LIVE, key=lambda k: (order[TAGS[k]["kind"]], -len(TAGS[k]["ids"]), TAGS[k]["ar"]))
+for k in live_sorted:
+    t = TAGS[k]
+    ps = [p for p in items if p["id"] in t["ids"] and p["id"] in built]
+    if len(ps) < TAG_MIN: continue
+    alt = {"ar": f"{BASE}tag/{k}", "en": f"{BASE}en/tag/{k}", "x-default": f"{BASE}tag/{k}"}
+    rows = [f'<li><a href="{BASE}p/{SHORT[p["id"]]}">{e(p["headline"])}</a><small>{p.get("animalEmoji","")} {e(p.get("animalName"))} · {nice(date_of(p)) if date_of(p) else ""}</small></li>' for p in ps]
+    narr = "، ".join(dict.fromkeys(str(p.get("animalName") or "") for p in ps[:4] if p.get("animalName")))
+    desc = short(f'{len(ps)} شهادة من شهود عن {t["ar"]}، بلسان الكائنات التي تعيشها: {narr} وغيرها.')
+    others = "".join(f'<a href="{BASE}tag/{o}">{e(TAGS[o]["ar"])}</a>' for o in live_sorted if o != k and TAGS[o]["kind"] == t["kind"])
+    with open(f"tag/{k}.html", "w", encoding="utf8") as fh:
+        fh.write(head(f'{t["ar"]} | شهود', desc, f"{BASE}tag/{k}", "", "", "ar", alt)
+                 + f'<main class="wrap"><article><div class="kick">{KIND_AR[t["kind"]]}</div><h1>{e(t["ar"])}</h1><div class="meta">{len(ps)} شهادة</div><ul class="list">' + "\n".join(rows)
+                 + f'</ul><nav class="tags"><b>{KIND_AR[t["kind"]]}: مواضيع أخرى</b>{others}</nav><a class="cta" href="{BASE}tag/">كل المواضيع ←</a></article></main>' + FOOT)
+    tag_files.add(k)
+    pe = [p for p in ps if SHORT[p["id"]] in en_files]
+    if len(pe) >= TAG_MIN:
+        rows = [f'<li><a href="{BASE}en/p/{SHORT[p["id"]]}">{e(p["en"]["headline"])}</a><small>{p.get("animalEmoji","")} {e(p["en"].get("animalName") or "")} · {nice(date_of(p), False) if date_of(p) else ""}</small></li>' for p in pe]
+        narr = ", ".join(dict.fromkeys(str(p["en"].get("animalName") or "") for p in pe[:4] if p["en"].get("animalName")))
+        d_en = short(f'{len(pe)} Shuhud testimonies on {t["en"]}, told by the creatures who live them: {narr} and more.')
+        others = "".join(f'<a href="{BASE}en/tag/{o}">{e(TAGS[o]["en"])}</a>' for o in live_sorted if o != k and TAGS[o]["kind"] == t["kind"])
+        os.makedirs("en/tag", exist_ok=True)
+        with open(f"en/tag/{k}.html", "w", encoding="utf8") as fh:
+            fh.write(head(f'{t["en"]} | Shuhud', d_en, f"{BASE}en/tag/{k}", "", "", "en", alt)
+                     + f'<main class="wrap"><article lang="en" dir="ltr" style="text-align:left"><div class="kick">{KIND_EN[t["kind"]]}</div><h1>{e(t["en"])}</h1><div class="meta">{len(pe)} testimonies</div><ul class="list">' + "\n".join(rows)
+                     + f'</ul><nav class="tags"><b>More topics: {KIND_EN[t["kind"]].lower()}</b>{others}</nav><a class="cta" href="{BASE}en/tag/">All topics →</a></article></main>' + FOOT_EN)
+        tag_en_files.add(k)
+for d_, keep in (("tag", tag_files), ("en/tag", tag_en_files)):
+    for f in glob.glob(f"{d_}/*.html"):
+        n = os.path.basename(f)[:-5]
+        if n != "index" and n not in keep:
+            os.remove(f)
+def tag_index(ar):
+    keep = tag_files if ar else tag_en_files
+    out = []
+    for kind in ("cat", "place", "group"):
+        ks = [k for k in live_sorted if k in keep and TAGS[k]["kind"] == kind]
+        if ks:
+            out.append(f'<h2>{(KIND_AR if ar else KIND_EN)[kind]}</h2><nav class="tags">' + "".join(
+                f'<a href="{BASE}{"" if ar else "en/"}tag/{k}">{e(TAGS[k]["ar" if ar else "en"])} ({len(TAGS[k]["ids"])})</a>' for k in ks) + "</nav>")
+    return "".join(out)
+alt_t = {"ar": BASE + "tag/", "en": BASE + "en/tag/", "x-default": BASE + "tag/"}
+with open("tag/index.html", "w", encoding="utf8") as fh:
+    fh.write(head("المواضيع | شهود — الشهادات بحسب الموضوع والمكان والكائن", "شهادات شهود مصنّفة بحسب الموضوع (المناخ، البحار، الحروب والبيئة…) والمكان والكائنات التي ترويها.", BASE + "tag/", "", "", "ar", alt_t)
+             + f'<main class="wrap"><article><h1>المواضيع</h1><div class="meta">الشهادات بحسب الموضوع والمكان والكائن</div>{tag_index(True)}</article></main>' + FOOT)
+if tag_en_files:
+    os.makedirs("en/tag", exist_ok=True)
+    with open("en/tag/index.html", "w", encoding="utf8") as fh:
+        fh.write(head("Topics | Shuhud: testimonies by topic, place and creature", "Shuhud testimonies grouped by topic (climate, oceans, war and the environment…), by place and by the creatures who tell them.", BASE + "en/tag/", "", "", "en", alt_t)
+                 + f'<main class="wrap"><article lang="en" dir="ltr" style="text-align:left"><h1>Topics</h1><div class="meta">Testimonies by topic, place and creature</div>{tag_index(False)}</article></main>' + FOOT_EN)
+# the same tags for the site itself (piece id -> topic slugs, and the names), for a later use in the reader
+with open("data/tags.json", "w", encoding="utf8") as fh:
+    json.dump({"tags": {k: {"kind": TAGS[k]["kind"], "ar": TAGS[k]["ar"], "en": TAGS[k]["en"], "n": len(TAGS[k]["ids"])} for k in live_sorted if k in tag_files},
+               "pieces": {pid: [k for k in ts if k in tag_files] for pid, ts in P_TAGS.items() if any(k in tag_files for k in ts)}}, fh, ensure_ascii=False, separators=(",", ":"))
+
 # English archive
 if en_files:
     rows_en = []
@@ -588,6 +668,12 @@ if reserves:
             urls.append(f"  <url><loc>{BASE}en/r/{rs_slug(r)}</loc><lastmod>{today}</lastmod><priority>0.7</priority></url>")
     if rs_en_files:
         urls.append(f"  <url><loc>{BASE}en/r/</loc><lastmod>{today}</lastmod><priority>0.7</priority></url>")
+urls.append(f"  <url><loc>{BASE}tag/</loc><lastmod>{today}</lastmod><priority>0.7</priority></url>")
+for k in live_sorted:
+    if k in tag_files: urls.append(f"  <url><loc>{BASE}tag/{k}</loc><lastmod>{today}</lastmod><priority>0.6</priority></url>")
+    if k in tag_en_files: urls.append(f"  <url><loc>{BASE}en/tag/{k}</loc><lastmod>{today}</lastmod><priority>0.6</priority></url>")
+if tag_en_files:
+    urls.append(f"  <url><loc>{BASE}en/tag/</loc><lastmod>{today}</lastmod><priority>0.6</priority></url>")
 if EXT.get("EXT_MASS"):
     urls.append(f"  <url><loc>{BASE}x/</loc><lastmod>{today}</lastmod><priority>0.7</priority></url>")
     urls.append(f"  <url><loc>{BASE}en/x/</loc><lastmod>{today}</lastmod><priority>0.7</priority></url>")
