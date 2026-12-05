@@ -33,6 +33,8 @@ ICONS = json.load(open("scripts/social_icons.json", encoding="utf8"))
 ORDER = ["x","facebook","instagram","youtube","tiktok","telegram","whatsapp","linkedin","threads","bluesky","substack","email","web"]
 socials = [x for f in ("data/partners.json", "data/partners-gh.json") for x in load(f) if isinstance(x, dict) and x.get("type") == "social" and x.get("url")]
 socials.sort(key=lambda x: (ORDER.index(x.get("platform")) if x.get("platform") in ORDER else 99, str(x.get("createdAt") or "")))
+SAME_AS = [href0 for href0 in dict.fromkeys(str(x["url"]).strip() for x in socials if x.get("platform") not in ("email", "web", "whatsapp")) if href0.startswith("http")]
+ORG = {"@type": "NewsMediaOrganization", "name": "شهود", "alternateName": "Shuhud", "url": "https://alshuhud.org/", "logo": {"@type": "ImageObject", "url": "https://alshuhud.org/icon-512.png"}, "email": "contact@alshuhud.org", "sameAs": SAME_AS}
 def href(x):
     u = str(x["url"]).strip()
     if x.get("platform") == "email" and not u.lower().startswith("mailto:"): return "mailto:" + u
@@ -151,10 +153,10 @@ def head(title, desc, url, img, extra="", lang="ar", alt=None):
 """
 
 SC = ('<div class="sc">' + "".join(f'<a href="{e(href(x))}" target="_blank" rel="noopener me" title="{e(x.get("name") or x.get("platform"))}" aria-label="{e(x.get("name") or x.get("platform"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS.get(x.get("platform"), ICONS["web"])}"/></svg></a>' for x in socials) + "</div>") if socials else ""
-FOOT_EN = f"""<footer><div class="wrap">{SC}<a href="https://alshuhud.substack.com/" target="_blank" rel="noopener" style="display:block;margin:0 auto 14px;padding:10px 14px;max-width:560px;border:1px solid #c9921f;border-radius:12px;text-decoration:none;color:inherit;text-align:center">📬 The Shuhud weekly: one story in your inbox every week, free · <b>Subscribe</b></a>Shuhud · شهود: the world's crises told by the creatures who live them. <a href="{BASE}?lang=en">alshuhud.org</a></div></footer>
+FOOT_EN = f"""<footer><div class="wrap">{SC}<a href="https://alshuhud.substack.com/" target="_blank" rel="noopener" style="display:block;margin:0 auto 14px;padding:10px 14px;max-width:560px;border:1px solid #c9921f;border-radius:12px;text-decoration:none;color:inherit;text-align:center">📬 The Shuhud weekly: one story in your inbox every week, free · <b>Subscribe</b></a>Shuhud · شهود: the world's crises told by the creatures who live them. <a href="{BASE}?lang=en">alshuhud.org</a> · <a href="{BASE}en/privacy/">Privacy</a></div></footer>
 </body></html>
 """
-FOOT = f"""<footer><div class="wrap">{SC}<a href="https://alshuhud.substack.com/" target="_blank" rel="noopener" style="display:block;margin:0 auto 14px;padding:10px 14px;max-width:560px;border:1px solid #c9921f;border-radius:12px;text-decoration:none;color:inherit;text-align:center">📬 نشرة شهود الأسبوعية: قصة واحدة كل أسبوع في بريدك، مجاناً · <b>اشترك</b></a>شهود · Shuhud — أزمات العالم بلسان الكائنات التي تعيشها. <a href="{BASE}">alshuhud.org</a></div></footer>
+FOOT = f"""<footer><div class="wrap">{SC}<a href="https://alshuhud.substack.com/" target="_blank" rel="noopener" style="display:block;margin:0 auto 14px;padding:10px 14px;max-width:560px;border:1px solid #c9921f;border-radius:12px;text-decoration:none;color:inherit;text-align:center">📬 نشرة شهود الأسبوعية: قصة واحدة كل أسبوع في بريدك، مجاناً · <b>اشترك</b></a>شهود · Shuhud — أزمات العالم بلسان الكائنات التي تعيشها. <a href="{BASE}">alshuhud.org</a> · <a href="{BASE}privacy/">الخصوصية</a></div></footer>
 </body></html>
 """
 
@@ -331,7 +333,7 @@ for p in items:
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": short(p["headline"], 110),
           "description": desc, "inLanguage": ["ar", "en"] if en else "ar", "mainEntityOfPage": url,
           "author": {"@type": "Organization", "name": "Shuhud", "alternateName": "شهود", "url": BASE},
-          "publisher": {"@type": "NewsMediaOrganization", "name": "شهود", "alternateName": "Shuhud", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "icon-512.png"}}}
+          "publisher": ORG}
     if d: ld["datePublished"] = str(p.get("createdAt") or d)[:25]
     if img: ld["image"] = [img]
     if en.get("headline"): ld["alternativeHeadline"] = short(en["headline"], 110)
@@ -648,6 +650,31 @@ if EXT.get("EXT_MASS"):
         fh.write(head("The great extinctions in Earth's history | Shuhud", "The Big Five mass extinctions in order, their causes and losses, species lost in human times from the dodo to the Yangtze river dolphin, and whether we are living through a sixth extinction.", BASE + "en/x/", "", go_x("?x=1&lang=en"), "en", alt_x)
                  + '<main class="wrap"><article lang="en" dir="ltr" style="text-align:left">' + ext_page("en") + f'<a class="cta" href="{BASE}?x=1&amp;lang=en">Read on Shuhud →</a></article></main>' + FOOT_EN)
 
+# privacy pages (static, honest: no accounts, no ads, no tracking cookies)
+PRIV_AR = """<h1>سياسة الخصوصية</h1><p class="meta">آخر تحديث: 5 ديسمبر 2026</p>
+<p>«شهود» منصة صحفية مستقلة للقراءة. لا نطلب منك إنشاء حساب، ولا نجمع اسمك أو بريدك أو أي بيانات شخصية عنك، ولا نعرض إعلانات، ولا نبيع أي بيانات أو نشاركها.</p>
+<h2>الإحصاءات</h2><p>نستعمل Cloudflare Web Analytics لمعرفة أعداد الزيارات إجمالاً (كم زائراً، وأي الصفحات تُقرأ). هذه الخدمة لا تضع ملفات تعريف ارتباط (cookies) ولا تتتبع الزائر بين المواقع أو تحدد هويته.</p>
+<h2>ما يُحفظ في متصفحك</h2><p>يحفظ الموقع في متصفحك وحده تفضيلات بسيطة، مثل لغة العرض وإعدادات القراءة الصوتية، حتى لا تختارها كل مرة. لا تصل إلينا، ويمكنك مسحها من إعدادات المتصفح.</p>
+<h2>خدمات خارجية</h2><p>يحمّل الموقع الخطوط من Google Fonts وبعض المكتبات والصور من خدمات عامة (مثل jsDelivr وويكيميديا)، وتستقبل هذه الخدمات، كأي طلب على الإنترنت، عنوان جهازك التقني. والروابط إلى المصادر والمنصات الأخرى (يوتيوب، فيسبوك، إكس، Substack…) تخضع لسياسات تلك المواقع.</p>
+<h2>النشرة البريدية</h2><p>الاشتراك في نشرتنا الأسبوعية يتم على منصة Substack وتخضع بياناته لسياستها، ويمكنك إلغاؤه في أي وقت من رابط أسفل كل رسالة.</p>
+<h2>تواصل معنا</h2><p>لأي سؤال عن الخصوصية: <a href="mailto:contact@alshuhud.org">contact@alshuhud.org</a></p>"""
+PRIV_EN = """<h1>Privacy policy</h1><p class="meta">Last updated: 5 December 2026</p>
+<p>Shuhud is an independent journalism platform for reading. We do not ask you to create an account, we do not collect your name, email or any personal data, we show no ads, and we never sell or share data.</p>
+<h2>Statistics</h2><p>We use Cloudflare Web Analytics to count visits in aggregate (how many visitors, which pages are read). It sets no cookies and does not track or identify visitors across sites.</p>
+<h2>What is kept in your browser</h2><p>The site keeps simple preferences, such as the display language and read-aloud settings, in your browser only, so you need not choose them each time. They never reach us, and you can clear them in your browser settings.</p>
+<h2>Outside services</h2><p>The site loads fonts from Google Fonts and some libraries and images from public services (such as jsDelivr and Wikimedia); like any web request, these services receive your device's network address. Links to sources and other platforms (YouTube, Facebook, X, Substack…) are subject to those sites' policies.</p>
+<h2>Newsletter</h2><p>Our weekly newsletter runs on Substack and its subscriber data follows Substack's policy; you can unsubscribe at any time from the link in every email.</p>
+<h2>Contact</h2><p>For any privacy question: <a href="mailto:contact@alshuhud.org">contact@alshuhud.org</a></p>"""
+os.makedirs("privacy", exist_ok=True); os.makedirs("en/privacy", exist_ok=True)
+_palt = {"ar": BASE + "privacy/", "en": BASE + "en/privacy/", "x-default": BASE + "privacy/"}
+_pld = lambda u: '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebPage", "url": u, "publisher": ORG}, ensure_ascii=False) + '</script>'
+with open("privacy/index.html", "w", encoding="utf8") as fh:
+    fh.write(head("سياسة الخصوصية | شهود", "شهود لا تجمع بيانات شخصية عن القرّاء: لا حسابات ولا إعلانات ولا ملفات تعريف ارتباط للتتبع.", BASE + "privacy/", None, _pld(BASE + "privacy/"), alt=_palt)
+             + '<main class="wrap"><article>' + PRIV_AR + '</article></main>' + FOOT)
+with open("en/privacy/index.html", "w", encoding="utf8") as fh:
+    fh.write(head("Privacy policy | Shuhud", "Shuhud collects no personal data from readers: no accounts, no ads, no tracking cookies.", BASE + "en/privacy/", None, _pld(BASE + "en/privacy/"), lang="en", alt=_palt)
+             + '<main class="wrap"><article lang="en" dir="ltr" style="text-align:left">' + PRIV_EN + '</article></main>' + FOOT_EN)
+
 # sitemap
 today = datetime.date.today().isoformat()
 urls = [f"  <url><loc>{BASE}</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>",
@@ -677,6 +704,8 @@ if tag_en_files:
 if EXT.get("EXT_MASS"):
     urls.append(f"  <url><loc>{BASE}x/</loc><lastmod>{today}</lastmod><priority>0.7</priority></url>")
     urls.append(f"  <url><loc>{BASE}en/x/</loc><lastmod>{today}</lastmod><priority>0.7</priority></url>")
+urls.append(f"  <url><loc>{BASE}privacy/</loc><lastmod>2026-12-05</lastmod><priority>0.3</priority></url>")
+urls.append(f"  <url><loc>{BASE}en/privacy/</loc><lastmod>2026-12-05</lastmod><priority>0.3</priority></url>")
 with open("sitemap.xml", "w", encoding="utf8") as fh:
     fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
 print(len(built), "piece pages,", len(en_files), "English,", len(reserves), "reserve pages,", len(rs_en_files), "English")

@@ -1094,7 +1094,7 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
       </div>
       <div class="pt-grid" id="partners"></div>
     </div>
-    <p class="foot-arch"><a id="foot-arch" href="https://alshuhud.org/p/" data-i18n="footArch">📚 أرشيف الشهادات</a><a id="foot-arch-r" href="https://alshuhud.org/r/" data-i18n="footArchR">🏞️ المحميات</a></p>
+    <p class="foot-arch"><a id="foot-arch" href="https://alshuhud.org/p/" data-i18n="footArch">📚 أرشيف الشهادات</a><a id="foot-arch-r" href="https://alshuhud.org/r/" data-i18n="footArchR">🏞️ المحميات</a><a id="foot-priv" href="https://alshuhud.org/privacy/" data-i18n="footPriv">🔒 الخصوصية</a></p>
     <p class="foot-mail"><a href="mailto:contact@alshuhud.org" dir="ltr">✉️ contact@alshuhud.org</a></p>
     <p class="foot-rights" data-i18n="footRights">© 2026 شهود</p>
   </footer>
@@ -1114,8 +1114,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
   </div>
 </div>
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796481884"</script>
-<script src="local.js?v=1796481884"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_BUILD="1796503587"</script>
+<script src="local.js?v=1796503587"></script>
 <script>
 window.__m="start";const $=s=>document.querySelector(s);
 var MEDIA_DIRTY=true;
@@ -1263,7 +1263,7 @@ const isEn=()=>lang==="en";
 /* the item as shown in the current language */
 window.__m=1;function L(i){if(!isEn()||!i)return i;return i.en?{...i,...i.en,_tr:true}:{...i,_missing:true}}
 function applyStatic(){
-  try{const e=isEn()?"en/":"";$("#foot-arch").href="https://alshuhud.org/"+e+"p/";$("#foot-arch-r").href="https://alshuhud.org/"+e+"r/"}catch(e){}
+  try{const e=isEn()?"en/":"";$("#foot-arch").href="https://alshuhud.org/"+e+"p/";$("#foot-arch-r").href="https://alshuhud.org/"+e+"r/";$("#foot-priv").href="https://alshuhud.org/"+e+"privacy/"}catch(e){}
   document.documentElement.lang=lang;document.documentElement.dir=isEn()?"ltr":"rtl";document.body.classList.toggle("en",isEn());
   document.title=window.SHUHUD_READER?(isEn()?"Shuhud | The world's crises, told by the species living them":"شهود | أزمات العالم بلسان الكائنات التي تعيشها"):(isEn()?"Shuhud":"شهود");
   document.querySelectorAll("[data-i18n]").forEach(el=>{const v=T(el.dataset.i18n);if(typeof v==="string")el.innerHTML=v});
@@ -5037,10 +5037,10 @@ $("#gh-save").onclick=async()=>{const t=$("#gh-tok").value.trim();if(!t)return;t
 /* ---------- partners: a logo band at the foot of every page ---------- */
 Object.assign(DICT.ar,{pTitle:"شركاؤنا",pSub:"جهات تدعم «شهود» بالتمويل أو المعرفة أو النشر.",pAdd:"➕ أضف شريكاً",pName:"اسم الجهة",pNameEn:"الاسم بالإنجليزية (اختياري)",pType:"نوع الشراكة",pLink:"رابط موقعها",pLogo:"الشعار (صورة)",
   pTypes:{funding:"شريك تمويل",knowledge:"شريك معرفة",media:"شريك إعلامي",tech:"شريك تقني"},pVisit:"زيارة الموقع",pSave:"أضف الشريك",pSaved:"أُضيف الشريك",pNeed:"اكتب اسم الجهة واختر شعارها",pEmpty:"لا شركاء بعد. أضف أول شريك.",pDel:"حذف",pDelConfirm:"تأكيد الحذف",pDeleted:"حُذف الشريك",
-  footRights:"© 2026 شهود · أزمات البشر كما تعيشها الكائنات الأخرى",footArch:"📚 أرشيف الشهادات",footArchR:"🏞️ المحميات",hMena:"من الشرق الأوسط وشمال أفريقيا",hHeal:"🌱 الطبيعة تتعافى",hMedia:"🎞️ من استوديو شهود",hEarlier:"شهادات سابقة",hAll:"عرض الكل ←",hArch:"📚 كل الشهادات"});
+  footRights:"© 2026 شهود · أزمات البشر كما تعيشها الكائنات الأخرى",footArch:"📚 أرشيف الشهادات",footArchR:"🏞️ المحميات",footPriv:"🔒 الخصوصية",hMena:"من الشرق الأوسط وشمال أفريقيا",hHeal:"🌱 الطبيعة تتعافى",hMedia:"🎞️ من استوديو شهود",hEarlier:"شهادات سابقة",hAll:"عرض الكل ←",hArch:"📚 كل الشهادات"});
 Object.assign(DICT.en,{pTitle:"Our partners",pSub:"Organisations supporting Shuhud with funding, knowledge or distribution.",pAdd:"➕ Add a partner",pName:"Organisation name",pNameEn:"Name in English (optional)",pType:"Partnership type",pLink:"Website link",pLogo:"Logo (image)",
   pTypes:{funding:"Funding partner",knowledge:"Knowledge partner",media:"Media partner",tech:"Technology partner"},pVisit:"Visit website",pSave:"Add partner",pSaved:"Partner added",pNeed:"Enter the name and pick a logo",pEmpty:"No partners yet. Add the first one.",pDel:"Delete",pDelConfirm:"Confirm delete",pDeleted:"Partner removed",
-  footRights:"© 2026 Shuhud · Human crises, as the other species live them",footArch:"📚 Testimony archive",footArchR:"🏞️ Reserves",hMena:"From the Middle East and North Africa",hHeal:"🌱 Nature heals",hMedia:"🎞️ From the Shuhud studio",hEarlier:"Earlier testimonies",hAll:"See all →",hArch:"📚 All testimonies"});
+  footRights:"© 2026 Shuhud · Human crises, as the other species live them",footArch:"📚 Testimony archive",footArchR:"🏞️ Reserves",footPriv:"🔒 Privacy",hMena:"From the Middle East and North Africa",hHeal:"🌱 Nature heals",hMedia:"🎞️ From the Shuhud studio",hEarlier:"Earlier testimonies",hAll:"See all →",hArch:"📚 All testimonies"});
 let partners=[],pArmed=null,pBusy=false;
 const P_TYPES=["funding","knowledge","media","tech"];
 const canEditPartners=()=>typeof canAddMedia==="function"&&canAddMedia();

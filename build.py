@@ -21,12 +21,16 @@ open(sys.argv[2],'w',encoding='utf8').write(head.replace('</head>','<meta name="
 # reader page: the same page with no newsroom and no controls, for the public
 BASE="https://alshuhud.org/"
 DESC_AR="شهود: منصة صحفية بالعربية والإنجليزية تروي أزمات العالم من زاويتها البيئية بلسان الكائنات التي تعيشها، من الحروب والتلوث إلى الجفاف والزلازل، مع الأرقام ومصادرها."
+def _ld(f):
+  try: return json.load(open(f,encoding='utf8'))
+  except Exception: return []
+SAME=json.dumps(list(dict.fromkeys(str(x["url"]).strip() for f in ("data/partners.json","data/partners-gh.json") for x in _ld(f) if isinstance(x,dict) and x.get("type")=="social" and x.get("platform") not in ("email","web","whatsapp") and str(x.get("url","")).startswith("http"))))
 DESC_EN="Shuhud (The Witnesses): an Arabic-English journalism platform telling the world's crises from their environmental side, in the voices of the species living them."
 seo=f'''<title>شهود | أزمات العالم بلسان الكائنات التي تعيشها — Shuhud</title>
 <meta name="description" content="{DESC_AR}"><link rel="canonical" href="{BASE}"><meta name="robots" content="index,follow">
 <meta property="og:type" content="website"><meta property="og:site_name" content="شهود · Shuhud"><meta property="og:title" content="شهود — أزمات العالم بلسان الكائنات التي تعيشها"><meta property="og:description" content="{DESC_AR}"><meta property="og:url" content="{BASE}"><meta property="og:image" content="{BASE}og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ar_AR"><meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="شهود · Shuhud"><meta name="twitter:description" content="{DESC_EN}"><meta name="twitter:image" content="{BASE}og.jpg">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"شهود","alternateName":"Shuhud","url":"{BASE}","logo":"{BASE}icon-512.png","description":"{DESC_EN}","inLanguage":["ar","en"]}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"شهود","alternateName":"Shuhud","url":"{BASE}","logo":"{BASE}icon-512.png","description":"{DESC_EN}","inLanguage":["ar","en"],"email":"contact@alshuhud.org","sameAs":{SAME}}}</script>
 '''
 # Cloudflare Web Analytics (free, no cookies): public pages only, not newsroom.html
 CFWA='<!-- Cloudflare Web Analytics --><script type=\'module\' src=\'https://static.cloudflareinsights.com/beacon.min.js\' data-cf-beacon=\'{"token": "729a651c282448f48d9b144cfcefabd8"}\'></script><!-- End Cloudflare Web Analytics -->\n'
