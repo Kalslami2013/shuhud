@@ -1354,7 +1354,7 @@ const pubImg=u=>!u||(window.SHUHUD_STANDALONE&&String(u).startsWith("/_blob/"))?
 /* site photos are addressed from the site root: a piece opened at /p/<name> must still find /media/… */
 const pieceImg=u=>{if(!u)return"";u=String(u);if(window.SHUHUD_STANDALONE){if(u.startsWith("/_blob/"))return "/media/"+u.slice(7).replace(/[^\w-]/g,"")+".jpg";if(/^media\//.test(u))return "/"+u}return u};
 /* tanween al-fath on the alif («صباحاً», not «صباحاً»), Kamal's spelling (19 Nov 2026) */
-const fixTan=t=>String(t??"").replace(/\u064B\u0627/g,"\u0627\u064B");
+const fixTan=t=>String(t??"").replace(/\u0631(?=\u064A\u0627\u0644)/g,"\u0631\u200D").replace(/\u064B\u0627/g,"\u0627\u064B");
 const esc=s=>fixTan(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let byAnimal=null,armedPhoto=null,db=null,sample=null,assets=null,items=[],cat="الكل",chosen="auto",att=[],draft=null,armed=null,dbReady=false,translatingId=null,statusMsg="";
 const isWarn=s=>/تحقق|verif/i.test(s||"");
