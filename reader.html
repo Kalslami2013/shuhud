@@ -108,7 +108,8 @@ button{font-family:inherit;cursor:pointer}
 .pc-plats{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}.pc-plats .chip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;padding:6px 12px}.pc-plats svg{flex:none}
 .pc-ig img,.pc-li img{max-width:430px}.pc-yt img{max-width:330px}
 .ss-h{margin-top:8px;font-size:14.5px}.ss-h svg{vertical-align:-2px}.ss-sub{display:grid;gap:2px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}.ss-sub b{font-size:14px;color:var(--parchment)}.ss-sub span{font-size:12.5px;color:var(--dim)}
-#st-cap .ss-h{scroll-margin-top:12px}.cap-box.ss-flash{animation:ssFlash 1.6s ease-out}@keyframes ssFlash{0%{box-shadow:0 0 0 3px rgba(242,184,75,.75)}100%{box-shadow:0 0 0 3px rgba(242,184,75,0)}}
+#st-cap .ss-h{scroll-margin-top:12px}.posts{margin-top:14px;padding:16px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(0,0,0,.22)}.posts-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.posts-lg{display:flex;gap:6px}.posts .btn.on{outline:2px solid var(--amber)}.posts-g{font-size:13.5px;opacity:.8;margin:8px 0 4px}.posts-row{margin-top:14px;display:grid;gap:6px}.posts-h{display:flex;gap:10px;align-items:baseline}.posts-row textarea{width:100%;box-sizing:border-box;font:14px/1.6 inherit;font-family:inherit;padding:10px;border-radius:10px;background:rgba(255,255,255,.06);color:inherit;border:1px solid rgba(255,255,255,.14);resize:vertical}.posts-row small{opacity:.7;font-size:12.5px}.posts-b{display:flex;gap:8px;flex-wrap:wrap}
+.cap-box.ss-flash{animation:ssFlash 1.6s ease-out}@keyframes ssFlash{0%{box-shadow:0 0 0 3px rgba(242,184,75,.75)}100%{box-shadow:0 0 0 3px rgba(242,184,75,0)}}
 .ss-imgs{display:flex;flex-wrap:wrap;gap:12px}.ss-imgs figure{margin:0;display:grid;gap:6px;flex:1 1 240px;max-width:420px}.ss-imgs img{width:100%;border-radius:8px;display:block;background:#0d1712;min-height:60px}.ss-imgs figcaption{font-size:12.5px;color:var(--dim);display:flex;align-items:center;gap:8px}
 .mp-wrap{position:relative;display:inline-block}#st-mlist{padding:4px 10px}
 #st-mpop{position:absolute;z-index:40;top:calc(100% + 6px);inset-inline-start:0;width:270px;max-height:min(420px,60vh);overflow:auto;background:#121a16;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
@@ -868,8 +869,8 @@ body:not(.en) .radar a.rd-t{font-family:var(--f-display);font-weight:500;font-si
 <button type="button" class="narr-stop" id="narr-stop" hidden>■ <span data-i18n="nStopAll">إيقاف القراءة</span></button>
 
 
-<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796403036"</script>
-<script src="local.js?v=1796403036"></script>
+<script>if(/[?&]dbg/.test(location.search))(function(){var L=[];function sh(m){L.push(m);var b=document.getElementById("dbgbox");if(!b){b=document.createElement("pre");b.id="dbgbox";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:50vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;direction:ltr;text-align:left";(document.body||document.documentElement).appendChild(b)}b.textContent=L.join("\n")}window.addEventListener("error",function(e){sh("ERR: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){sh("REJ: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});setTimeout(function(){sh("t+8s status="+((document.getElementById("status")||{}).textContent||"")+" m="+window.__m+" rs="+document.readyState+" local="+!!window.SHUHUD_STANDALONE+" claude="+!!window.claude+" UA="+navigator.userAgent)},8000)})()</script><script>window.SHUHUD_READER=true;window.SHUHUD_BUILD="1796481884"</script>
+<script src="local.js?v=1796481884"></script>
 <script>
 window.__m="start";const __nil=new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>"":k==="then"?undefined:k==="length"?0:(k==="hidden"||k==="disabled")?true:["value","textContent","innerHTML","innerText","src","href","className"].includes(k)?"":["files","options","children"].includes(k)?[]:__nil,set:()=>true,apply:()=>__nil});
 const __CUT=new Set(["az-key", "az-note", "az-region", "az-save", "b-clip", "b-copy", "b-open", "b-paste", "b-use", "d-adv", "d-angle", "d-az-box", "d-bridge", "d-bridge-box", "d-file", "d-go", "d-key-box", "d-len", "d-manual", "d-manual-box", "d-narr", "d-note", "d-out", "d-src", "d-text", "d-tone", "d-url", "drop", "files", "gh-box", "gh-link", "gh-save", "gh-tok", "gh-unlink", "k-key", "k-save", "m-angle", "m-caption", "m-cat", "m-crisis", "m-dispatch", "m-emoji", "m-fact", "m-figures", "m-files", "m-hab", "m-headline", "m-impacts", "m-name", "m-place", "m-preview", "m-question", "m-save", "m-title", "m-type", "media-add", "media-add-btn", "p-add-btn", "p-form", "p-logo", "p-name", "p-name-en", "p-save", "p-type", "p-url", "photo-in", "picks", "run-live", "run-pick", "run-track", "s-add-btn", "s-form", "s-plat", "s-save", "s-url", "scene-in", "st-actions", "st-amb", "st-amb-w", "st-audio-w", "st-body", "st-cap", "st-close", "st-dur", "st-dur-w", "st-mlist", "st-motion", "st-motion-w", "st-mpop", "st-mprev", "st-music", "st-note", "st-photo", "st-res", "st-res-w", "st-size", "st-size-w", "st-style", "st-style-w", "st-theme", "st-theme-w", "st-title", "st-tone", "st-tone-w", "studio", "tr-all", "tr-order", "tr-status", "track", "v-desk", "v-guide", "v-track"]);
@@ -1268,8 +1269,9 @@ function cardHTML(raw){
       ${raw.imageUrl?`<button class="btn danger" data-act="unphoto">${armedPhoto===raw.id?T("confirmRemovePhoto"):T("removePhotoShort")}</button>`:""}
       <button class="btn export" data-act="export">${T("export")}</button>
       <button class="btn" data-act="share">${T("shareBtn")}</button>
+      ${READER?"":`<button class="btn${postsId===raw.id?" on":""}" data-act="posts">${isEn()?"📣 Platform posts":"📣 منشورات المنصات"}</button>`}
       <button class="btn" data-act="copy">${T("copy")}</button>
-      <button class="btn danger" data-act="del">${armed===raw.id?T("delConfirm"):T("del")}</button></div>
+      <button class="btn danger" data-act="del">${armed===raw.id?T("delConfirm"):T("del")}</button></div>${postsId===raw.id&&!READER?postsHTML(raw):""}
   </article>`;
 }
 function plain(i){
@@ -1284,6 +1286,28 @@ let openId=null,shown=13;
 let WIKIIMG={"Golden mahseer":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Golden_mahseer_%28Tor_putitora%29_Babai_River.jpg/960px-Golden_mahseer_%28Tor_putitora%29_Babai_River.jpg","Japanese flying squid":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Todarodes_pacificus_ruler.jpg/960px-Todarodes_pacificus_ruler.jpg","Osprey":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Osprey_Perched_Snag_Heislerville.jpg/960px-Osprey_Perched_Snag_Heislerville.jpg","Glacier finch":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/White-winged_Diuca-Finch_-_Chile_%2823392277235%29.jpg/960px-White-winged_Diuca-Finch_-_Chile_%2823392277235%29.jpg","American marten":"https://upload.wikimedia.org/wikipedia/commons/8/8e/Newfoundland_Pine_Marten.jpg","Asian golden cat":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Asian_Golden_cat.jpg/960px-Asian_Golden_cat.jpg","White-eared kob":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Male_Ugandan_kob_-_Queen_Elizabeth_National_Park%2C_Uganda_%284%29.jpg/960px-Male_Ugandan_kob_-_Queen_Elizabeth_National_Park%2C_Uganda_%284%29.jpg","Black Sea bottlenose dolphin":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Two_dancing_dolphins_in_Anapa_dolphinarium.jpg/960px-Two_dancing_dolphins_in_Anapa_dolphinarium.jpg","Marine iguana":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Amblyrhynchus_cristatus_%283838137696%29.jpg/960px-Amblyrhynchus_cristatus_%283838137696%29.jpg","Florida manatee":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Manatee_with_calf.PD_-_colour_corrected.jpg/960px-Manatee_with_calf.PD_-_colour_corrected.jpg","Pied tamarin":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Saguinus_bicolor_Parque_do_Mindu.jpg/960px-Saguinus_bicolor_Parque_do_Mindu.jpg","Russian desman":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Desmana_moschata_MHNT.INS.10.jpg/960px-Desmana_moschata_MHNT.INS.10.jpg","Black kite":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Schwarzmilan.jpg/960px-Schwarzmilan.jpg","Greater bilby":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Bilby_at_Sydney_Wildlife_World.jpg/960px-Bilby_at_Sydney_Wildlife_World.jpg","Titicaca water frog":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Vodnice_posv%C3%A1tn%C3%A1_zoo_praha_2.jpg/960px-Vodnice_posv%C3%A1tn%C3%A1_zoo_praha_2.jpg","Persian leopard":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Persian_Leopard_sitting.jpg/960px-Persian_Leopard_sitting.jpg","White-bellied heron":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/White-Bellied_Heron_DSCN1518_06%2C_crop.jpg/960px-White-Bellied_Heron_DSCN1518_06%2C_crop.jpg","Siberian flying squirrel":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Pteromys_volans_292232567.jpg/960px-Pteromys_volans_292232567.jpg","Caspian seal":"https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Caspian_seal_03.jpg/960px-Caspian_seal_03.jpg","Euphrates softshell turtle":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Req%C3%AA_s%C3%AAlane.jpg/960px-Req%C3%AA_s%C3%AAlane.jpg","Fishing cat":"https://upload.wikimedia.org/wikipedia/commons/f/f7/Prionailurus_viverrinus_01.jpg","Cold-water coral":"https://upload.wikimedia.org/wikipedia/commons/1/15/Bubblegum_coral_on_davidson.jpg","Ruddy turnstone":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Ruddy_turnstone_%28Arenaria_interpres%29_Breeding_Plumage_Heislerville_WMA%2C_Cumberland_County%2C_New_Jersey%2C_USA.jpg/960px-Ruddy_turnstone_%28Arenaria_interpres%29_Breeding_Plumage_Heislerville_WMA%2C_Cumberland_County%2C_New_Jersey%2C_USA.jpg","Scarlet macaw":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg/960px-Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg","Sri Lankan tusker elephant":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Tuskers_of_Sri_Lanka.jpg/960px-Tuskers_of_Sri_Lanka.jpg"},SHORTID={"env-20261109-custom-mahseer-tarbela-t5-rockfall":"mahseer-tarbela","env-20261109-custom-flyingsquid-korea-zerocatch":"flyingsquid-korea","env-20261109-custom-osprey-chesapeake-menhaden":"osprey-chesapeake","env-20261109-houbara-syria-badia-hunting":"houbara-syria","env-20261108-cat-gaza-rain-drainage":"cat-gaza","env-20261108-custom-braincoral-cagarras-suncoral":"braincoral-cagarras","env-20261108-custom-riverprawn-senegal-drought-disease":"riverprawn-senegal","env-20261108-turtle-campania-lidi-lights":"turtle-campania","env-20261108-custom-glacierfinch-quelccaya-lithium":"glacierfinch-quelccaya","env-20261108-custom-marten-wildriver-fire":"marten-wildriver","env-20261106-irrawaddy-kohkong-sand-singapore":"irrawaddy-kohkong","env-20261108-custom-goldencat-indonesia-cites-breeding":"goldencat-indonesia","env-20261108-albatross-garbagepatch-ocean-color":"albatross-garbagepatch","env-20261107-bear-karasea-october-record":"bear-karasea","env-20261106-custom-gizzardshad-brucepower-lakehuron":"gizzardshad-brucepower","env-20261106-whaleshark-qatar-tanker-alshaheen":"whaleshark-qatar","env-20261108-coral-redang-microplastics":"coral-redang","env-20261108-custom-kob-southsudan-migration":"kob-southsudan","env-20261107-jaguar-jbs-deforestation-complaints":"jaguar-jbs","env-20261107-custom-bottlenose-chornomorsk-sunfloweroil":"bottlenose-chornomorsk","env-20261106-cow-yakima-h5n1-dairy":"cow-yakima","env-20261106-custom-marineiguana-galapagos-trafficking":"marineiguana-galapagos","env-20261106-custom-manatee-brevard-floods":"manatee-brevard","env-20261106-custom-piedtamarin-manaus-fires":"piedtamarin-manaus","env-20261106-salmon-johnsoncreek-chemical-release":"salmon-johnsoncreek","env-20261102-custom-desman-volga-refineries":"desman-volga","env-20261102-custom-blackkite-delhi-smog":"blackkite-delhi","env-20261102-custom-bilby-project-ares":"bilby-project","env-20261106-custom-titicacafrog-bolivia-elnino":"titicacafrog-bolivia","env-20261108-krill-ccamlr-hobart-nodeal":"krill-ccamlr","env-20261107-custom-coldwatercoral-cabliers-gfcm":"coldwatercoral-cabliers","env-20261031-custom-persianleopard-cop17":"persianleopard-cop17","env-20261101-custom-whitebelliedheron-bhutan-glof":"whitebelliedheron-bhutan","env-20261030-custom-flyingsquirrel-finland":"flyingsquirrel-finland","env-20261030-custom-softshell-euphrates":"softshell-euphrates","env-20261031-gorilla-ebola-virunga":"gorilla-ebola","env-20261030-custom-fishingcat-arnab":"fishingcat-arnab","lemdpl3rlx79csrkxy0k":"lemdpl3r","gm77erihodkhpsq6pns7":"gm77erih","env-20261027-dugong-hormuz":"dugong-hormuz","env-20261102-elephant-hwange-elnino":"elephant-hwange","env-20261101-koala-nsw-elnino-heat":"koala-nsw","env-20261031-orangutan-ketapang-fires":"orangutan-ketapang","env-20261107-rhino-tsavo-thamaniasili":"rhino-tsavo","env-20261101-custom-lakesturgeon-greatlakes-oilspills":"lakesturgeon-greatlakes","env-20261031-octopus-ccz-deepsea-mining":"octopus-ccz","env-20261027-coral-elnino":"coral-elnino","env-20261030-condor-peru-fires":"condor-peru","env-20261101-custom-caspianseal-shrinking-sea":"caspianseal-shrinking","env-20261106-penguin-antarctic-seaice-lows":"penguin-antarctic","env-20261027-warbler-datacenters":"warbler-datacenters","env-20261114-custom-srilankaelephant-tuskers-risk":"srilankaelephant-tuskers","env-20261114-bison-bialowieza-eastshield":"bison-bialowieza","env-20261114-custom-darter-bessemer-datacenter":"darter-bessemer","env-20261114-custom-turnstone-thanet-oil":"turnstone-thanet","env-20261114-custom-scarletmacaw-rioplatano-emergency":"scarletmacaw-rioplatano","env-20261114-shark-pacific-monument-fishing":"shark-pacific"};const SITE_DATA=window.SHUHUD_STANDALONE?"data/":"https://alshuhud.org/data/";
 fetch(SITE_DATA+"wiki-img.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{WIKIIMG={...WIKIIMG,...(j||{})};try{if(!editId)renderFeed()}catch(_){}}).catch(()=>{});
 fetch(SITE_DATA+"short-ids.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{SHORTID={...SHORTID,...(j||{})};if(openId)setPieceUrl(openId,true)}).catch(()=>{});
+/* «📣 منشورات المنصات» (5 Dec 2026, Kamal): a piece as a ready text post for each platform, no image or video.
+   Words from the piece itself (capTexts, as the studio's «نص المنشور»): no AI. X, Threads, Telegram and WhatsApp open with the text filled in;
+   Facebook, LinkedIn and Instagram take no text from a link, so the text is copied and the page opens for pasting. */
+let postsId=null,postsLg=null,POSTS={};
+function postsHTML(raw){const en0=isEn(),lg=postsLg||(en0?"en":"ar"),noEn=lg==="en"&&!raw.en,L=noEn?"ar":lg,t=capTexts(raw,L),i=L==="en"?{...raw,...raw.en}:raw,ar=L==="ar";
+  const head=String(i.headline||"").trim(),ang=String(i.angle||"").trim(),link=t.link,E=encodeURIComponent,msg=`${head}\n\n${ang}`;
+  const bio=ar?"الرابط في الحساب (البايو) ↑":"Link in bio ↑",ig=t.long.split(link).join(bio).replace(/\n*📬[^\n]*\n*/,"\n\n");
+  const P=[
+   ["x","X",t.short,`https://x.com/intent/post?text=${E(t.short)}`,0,""],
+   ["fb",ar?"فيسبوك":"Facebook",t.long,"https://www.facebook.com/alshuhud",1,ar?"الصق النص في منشور جديد على الصفحة، وتظهر معاينة القطعة وحدها من الرابط.":"Paste into a new post on the Page; the link brings the piece preview by itself."],
+   ["li",ar?"لينكدإن":"LinkedIn",t.long,"https://www.linkedin.com/company/alshuhud/",1,ar?"صفحة لينكدإن بالإنجليزية أساساً: الأفضل نص English.":"Paste into a new post on the company page."],
+   ["th","Threads",t.short,`https://www.threads.net/intent/post?text=${E(t.short)}`,0,""],
+   ["ig",ar?"إنستغرام":"Instagram",ig,"https://www.instagram.com/alshuhud_org/",1,ar?"إنستغرام لا يقبل منشوراً بلا صورة، والرابط فيه لا يُضغط: النص هنا للتعليق تحت صورة القطعة أو غلافها.":"Instagram needs an image and its links do not click: this is the caption under the piece photo or its cover."],
+   ["tg",ar?"تيليغرام":"Telegram",`${msg}\n\n${link}`,`https://t.me/share/url?url=${E(link)}&text=${E(msg)}`,0,""],
+   ["wa",ar?"واتساب":"WhatsApp",`${msg}\n\n${link}`,`https://wa.me/?text=${E(msg+"\n\n"+link)}`,0,""]];
+  POSTS={};P.forEach(x=>POSTS[x[0]]=x);
+  const lgB=(k,n)=>`<button type="button" class="btn${lg===k?" on":""}" data-act="plg" data-lg="${k}">${n}</button>`;
+  return `<div class="posts"><div class="posts-top"><b>${en0?"📣 Platform posts":"📣 منشورات المنصات"}</b><span class="posts-lg">${lgB("ar","عربي")}${lgB("en","English")}</span></div>
+    <p class="posts-g">${en0?"Text only, from the piece itself. «Open» fills the text where the platform allows; otherwise the text is copied and the page opens: paste it there.":"نص فقط، من القطعة نفسها. زر «افتح» يملأ النص حيث تسمح المنصة؛ وإلا يُنسخ النص وتُفتح الصفحة فتلصقه."}${noEn?`<br><b>${en0?"No English version yet: the Arabic text is shown.":"لا نسخة إنجليزية لهذه القطعة بعد: يظهر النص العربي."}</b>`:""}</p>
+    ${P.map(([k,n,tx,u,cp,g])=>`<div class="posts-row"><div class="posts-h"><b>${n}</b>${k==="x"?`<span class="cap-n">${tx.length-link.length+23}/280</span>`:""}</div>
+      <textarea readonly dir="${ar?"rtl":"ltr"}" rows="${k==="x"||k==="th"||k==="tg"||k==="wa"?5:9}">${esc(tx)}</textarea>${g?`<small>${g}</small>`:""}
+      <div class="posts-b"><button type="button" class="btn" data-act="pcopy" data-k="${k}">${en0?"Copy":"انسخ"}</button><button type="button" class="btn" data-act="popen" data-k="${k}">${cp?(en0?"Copy and open "+n:"انسخ وافتح "+n):(en0?"Open "+n:"افتح "+n)} ↗</button></div></div>`).join("")}</div>`}
 function pieceUrl(id){return "https://alshuhud.org/p/"+(SHORTID[id]?SHORTID[id]:encodeURIComponent(id)+".html")}
 /* real links on piece cards (29 Nov 2026, Kamal): right-click or Ctrl/middle-click opens the piece in a new tab; a plain click still opens it in place */
 function pieceHref(id){const u=pieceUrl(id);return isEn()&&SHORTID[id]?u.replace("/p/","/en/p/"):u}
@@ -1300,7 +1324,7 @@ function imgFail(el){
   /* the event photo would not load: the narrator's photo takes the whole frame */
   const nr=el.parentNode&&el.parentNode.querySelector("img.narr");if(nr&&nr!==el){el.dataset.fb=nr.getAttribute("src");el.src=nr.dataset.full||nr.src;nr.remove();return}const w=el.closest(".tz-img");if(w){w.classList.add("noimg");el.remove()}else{const a=el.closest(".att-wrap");if(a)a.hidden=true}}
 /* the narrator's own photo: its card photo, its reference photo, or Wikipedia (never another piece's event photo) */
-function narrImg(raw){let k="",d={};try{k=spKey(raw);d=spDocs[k]||{}}catch(e){}
+window.__m=3;function narrImg(raw){let k="",d={};try{k=spKey(raw);d=spDocs[k]||{}}catch(e){}
   const own=pubImg(d.imageUrl)||d.extImg;if(own)return {img:own,credit:d.credit||""};
   const n=raw.en&&raw.en.animalName;if(n&&WIKIIMG[n])return {img:WIKIIMG[n],credit:"Wikipedia"};
   try{const s=spInfo(k);const w=spWiki[k];if(w&&w.img)return {img:w.img,credit:"Wikipedia"};if(s.img&&s.img!==pieceImg(raw.imageUrl)&&!items.some(x=>x.id!==raw.id&&pieceImg(x.imageUrl)===s.img))return {img:s.img,credit:s.credit||""}}catch(e){}
@@ -1336,7 +1360,7 @@ const RADAR_SRC={ar:["الأناضول","الجزيرة نت","الشرق الأ
 let radarAll=[],radarShown=12,radarAt="",reqIds=new Set();
 async function loadRadar(){try{const r=await fetch(RADAR_URL+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const l=await r.json();if(Array.isArray(l)){radarAll=l;renderRadar();try{renderPicks()}catch(e){}}}catch(e){}
   try{const r=await fetch(RADAR_URL.replace("feed.json","feed-status.json")+"?t="+Date.now(),{cache:"no-store"});if(r.ok){const j=await r.json();radarAt=j&&j.at||"";radarFoot()}}catch(e){}}
-window.__m=3;function agoTxt(iso){const m=Math.max(1,Math.round((Date.now()-Date.parse(iso))/60000));const en=isEn();
+function agoTxt(iso){const m=Math.max(1,Math.round((Date.now()-Date.parse(iso))/60000));const en=isEn();
   if(m<60)return en?m+" min ago":"منذ "+m+" د";const h=Math.round(m/60);if(h<24)return en?h+" h ago":"منذ "+h+" س";const d=Math.round(h/24);return en?d+" d ago":"منذ "+d+(d===1?" يوم":" أيام")}
 /* the whole radar list, newest first: the first screen keeps at most two items per outlet, older items follow as the reader scrolls */
 /* the Arabic page shows Arabic sources plus the world's press and bodies (English, French) through their machine translation; the English page shows English and French */
@@ -1452,7 +1476,7 @@ addEventListener("popstate",()=>{if(!PIECE_URLS&&!NR_URLS)return;const id=NR_URL
 function openPiece(id){openId=openId===id?null:id;{const fqi=$("#feed-q");if(openId&&fqi&&fqi.value){fqi.value="";fqi.blur()}}setPieceUrl(openId);renderFeed(true);if(openId){const c=$(`#feed .card[data-id="${CSS.escape(id)}"]`);if(c)pinPiece(c)}}
 /* opening a piece lands on it at once, with no slide through the page (4 Dec 2026, Kamal's video): an instant jump, then the piece is held in place
    for a moment while the photos above it finish loading and would otherwise push it down */
-function pinPiece(c){c.scrollIntoView({behavior:"instant",block:"start"});const want=c.getBoundingClientRect().top,t0=performance.now();let moved=false;
+window.__m=4;function pinPiece(c){c.scrollIntoView({behavior:"instant",block:"start"});const want=c.getBoundingClientRect().top,t0=performance.now();let moved=false;
   const stop=()=>{moved=true};addEventListener("wheel",stop,{once:true,passive:true});addEventListener("touchstart",stop,{once:true,passive:true});addEventListener("keydown",stop,{once:true});
   const hold=()=>{if(moved||!c.isConnected)return;const d=c.getBoundingClientRect().top-want;if(Math.abs(d)>2)window.scrollBy({top:d,behavior:"instant"});if(performance.now()-t0<1500)requestAnimationFrame(hold)};requestAnimationFrame(hold)}
 $("#feed").addEventListener("click",e=>{if(e.target.closest("[data-more]")){shown+=12;renderFeed();return}const hg=e.target.closest("[data-hgo]");if(hg){if(newTabClick(e))return;e.preventDefault();{const nb=document.querySelector(`nav.main [role=tab][data-view="${hg.dataset.hgo}"]`);if(nb)nb.click()}return}const t=e.target.closest("[data-open]");if(t){if(e.target.closest("a.tz-link")&&newTabClick(e))return;e.preventDefault();openPiece(t.dataset.open)}});
@@ -1471,6 +1495,10 @@ $("#feed").addEventListener("click",async e=>{
   const b=e.target.closest("[data-act]");if(!b)return;
   const id=b.closest(".card").dataset.id;const raw=items.find(x=>x.id===id);if(!raw)return;const i=L(raw);
   const act=b.dataset.act;
+  if(act==="posts"){postsId=postsId===id?null:id;renderFeed(true);if(postsId){const pn=$(`#feed .card[data-id="${CSS.escape(id)}"] .posts`);if(pn)pn.scrollIntoView({behavior:"instant",block:"nearest"})}return}
+  if(act==="plg"){postsLg=b.dataset.lg;renderFeed(true);return}
+  if(act==="pcopy"||act==="popen"){const x=POSTS[b.dataset.k];if(!x)return;if(act==="popen")window.open(x[3],"_blank","noopener");
+    if(act==="pcopy"||x[4]){try{await navigator.clipboard.writeText(x[2]);toast(isEn()?"Copied":"نُسخ النص")}catch(_){const ta=b.closest(".posts-row").querySelector("textarea");ta.select();document.execCommand("copy");toast(isEn()?"Copied":"نُسخ النص")}}return}
   if(act==="edit"){editId=id;renderFeed(true);return}
   if(act==="ed-cancel"){editId=null;renderFeed(true);return}
   if(act==="ed-save"){editSave(raw,b.closest("[data-ed]"));return}
@@ -1498,7 +1526,7 @@ async function copy(t){try{await navigator.clipboard.writeText(t);toast(T("copie
 
 /* ---------- tracker ---------- */
 let track=[],trackOld=false,fromTrack=null;
-window.__m=4;function fmtDay(d){try{return new Date(d+"T12:00:00").toLocaleDateString(isEn()?"en-GB":"ar",{day:"numeric",month:"long"})}catch(e){return d}}
+function fmtDay(d){try{return new Date(d+"T12:00:00").toLocaleDateString(isEn()?"en-GB":"ar",{day:"numeric",month:"long"})}catch(e){return d}}
 function renderTrack(){
   $("#tr-order").textContent=trackOld?T("newestFirst"):T("oldestFirst");
   const list=trackOld?[...track].reverse():track;
@@ -1607,7 +1635,7 @@ const saveNarr=()=>{try{localStorage.setItem("shuhud-voice",JSON.stringify({gend
 const MALE=/maged|majed|tarik|naayf|hamed|shakir|fahed|omar|bassel|moaz|rami|taim|saleh|hamdan|jamal|ali\b|hamza|daniel|alex\b|tom\b|aaron|arthur|guy\b|ryan|christopher|eric|davis|andrew|brian|fred|oliver|george|male/i;
 const FEMALE=/laila|layla|mariam|maryam|hoda|salma|zariyah|amany|amina|fatima|sana|rana|iman|noura|mouna|hala|sara\b|aysha|samantha|karen|serena|ava\b|jenny|aria\b|sonia|libby|moira|emma|susan|victoria|female/i;
 let voicesCache=[];
-function loadVoices(){voicesCache=speechSynthesis.getVoices();return voicesCache}
+window.__m=5;function loadVoices(){voicesCache=speechSynthesis.getVoices();return voicesCache}
 if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
 function voiceGender(v){return MALE.test(v.name)?"m":FEMALE.test(v.name)?"f":"?"}
 function voiceScore(v,lang){let s=0;const n=v.name;
@@ -1658,7 +1686,7 @@ function playNarration(i,lang,bar){
   /* tell the reader when the chosen kind of voice does not exist on this device */
   if(bar&&!azOn()){const want=NARR.gender,has=voicesFor(lang).some(x=>voiceGender(x)===want);const n=bar.querySelector(".narr-miss");if(n)n.textContent=has||NARR.voice?"":(want==="f"?T("nNoFemale"):T("nNoMale"))}
 }
-window.__m=5;function narrBar(card,i,lang){
+function narrBar(card,i,lang){
   document.querySelectorAll(".narr").forEach(n=>n.remove());
   const az=azOn(),list=az?AZ_VOICES[lang].map(v=>({name:v[0],label:v[2],g:v[1]})):voicesFor(lang),bar=document.createElement("div");bar.className="narr";
   const opts=list.map(v=>`<option value="${esc(v.name)}">${esc(az?v.label:v.name.replace(/\s*\(.*?\)\s*/g," ").replace(/Microsoft|Google/g,"").trim())}${!az&&/natural|neural|online|enhanced|premium/i.test(v.name)?" ★":""}</option>`).join("");
@@ -1760,7 +1788,7 @@ async function addFiles(list){
     if(a.kind==="doc"){a.status="reading";renderFiles();try{a.text=await extractText(f);a.status=a.text?"ok":"unsupported"}catch(e){a.status="fail"}renderFiles()}
   }
 }
-function fileStatus(a){return a.status==="reading"?T("reading"):a.status==="ok"?T("readOk")(a.text.length):a.status==="unsupported"?T("readUnsupported"):a.status==="fail"?T("readFail"):""}
+window.__m=6;function fileStatus(a){return a.status==="reading"?T("reading"):a.status==="ok"?T("readOk")(a.text.length):a.status==="unsupported"?T("readUnsupported"):a.status==="fail"?T("readFail"):""}
 function renderFiles(){
   $("#files").innerHTML=att.map(a=>`<div class="file">${a.kind==="image"?`<img src="${a.url}" alt="">`:`<div class="ic">${a.kind==="audio"?"🎙":"📄"}</div>`}
     <div class="meta"><div>${esc(a.file.name)}</div><small>${a.kind==="image"?T("imgSeen"):a.kind==="audio"?T("audNote"):esc(fileStatus(a))}</small>
@@ -1812,7 +1840,7 @@ if(window.SHUHUD_STANDALONE){$("#d-az-box").hidden=false;{const c=azCfg()||{};$(
       catch(e){toast(e&&e.code===401?T("ghBad"):T("pubFail"))}finally{g.disabled=false}}}$("#k-save").onclick=()=>{window.shuhudKey.set($("#k-key").value.trim());location.reload()}}
 
 /* ---------- generation (both languages at once) ---------- */
-window.__m=6;function buildPrompt(){
+function buildPrompt(){
   const roster=REGIONS.map(R=>`[${R.en}]\n`+Object.entries(ROSTER).filter(([k,r])=>r.r===R.k).map(([k,r])=>`${k}: ${r.n} / ${ROSTER_EN[k][0]} (${r.b})`).join("\n")).join("\n");
   const docs=att.filter(a=>a.kind==="doc"&&a.text).map(a=>`--- Document: ${a.file.name} ---\n${a.text}`).join("\n\n");
   const audio=att.filter(a=>a.kind==="audio"&&a.transcript).map(a=>`--- Audio recording (${a.file.name}) ---\n${a.transcript}`).join("\n\n");
@@ -1929,7 +1957,7 @@ const MX=x=>CL==="en"?CWd-x:x;                       /* positions are written ri
 const AL=a=>CL==="en"?(a==="right"?"left":a==="left"?"right":a):a;
 const DIR=()=>CL==="en"?"ltr":"rtl";
 const FR=(ctx,x,y,w,h)=>ctx.fillRect(CL==="en"?CWd-x-w:x,y,w,h);
-function setCanvasLang(i,W){CWd=W;CL=isEn()&&i.en?"en":"ar"}
+window.__m=7;function setCanvasLang(i,W){CWd=W;CL=isEn()&&i.en?"en":"ar"}
 let downloads=null,stItem=null,stMode="cards",stUrls=[],stAbort=null;
 const SIZES={info:[["long",1080,0],["4x5",1080,1350],["1x1",1080,1080],["9x16",1080,1920],["16x9",1920,1080],["a4",1240,1754]],cards:[["4x5",1080,1350],["3x4",1080,1440],["1x1",1080,1080],["9x16",1080,1920]],video:[["9x16",1080,1920],["16x9v",1920,1080],["4x5",1080,1350],["1x1",1080,1080]],nl:[["16x9",1600,900]]};
 
@@ -1964,7 +1992,7 @@ function cCap(t,n=CL==="en"?15:12){t=stripMd(String(t||"")).trim();if(cWords(t)<
 function cWitness(i){const p=stripMd(String(i.dispatch||"")).split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
   const pool=[];p.slice(0,3).forEach((par,pi)=>par.split(/(?<=[.!؟?])\s+/).forEach(sen=>sen.split(/[،؛;]\s*|,\s+/).forEach(c=>{c=c.replace(/^(ثم|and|but)\s+/i,"").replace(/^و(?=ال)/,"").replace(/[.!؟?]+$/,"").trim();const w=cWords(c);if(w>=5&&w<=(CL==="en"?15:12))pool.push({c,pi,fp:/(^|\s)(أنا|نحن|أعيش|أسبح|أطير|أزحف)|[^\s]+(تُ|ت|نا)(\s|$)|\b(I|we|my|our)\b/i.test(c)})})));
   const f=pool.find(x=>x.fp)||pool[0];return f?f.c:cCap(proQuote(i))}
-window.__m=7;function cNum(f){const v=String(f.value||""),m=v.match(/(نحو\s+|حتى\s+|أكثر من\s+|أقل من\s+|(?:fewer|less|more) than\s+|(?:over|about|nearly|almost|around|up to)\s+|~|\+|−|-)?[$€£]?[\d٠-٩][\d٠-٩,.٫]*(\s*(%|٪)|\s+(?:trillion|billion|million|تريليونات|تريليون|مليارات|مليار|ملايين|مليون|آلاف|ألف)(?=[\s،,.]|$))?/i);
+function cNum(f){const v=String(f.value||""),m=v.match(/(نحو\s+|حتى\s+|أكثر من\s+|أقل من\s+|(?:fewer|less|more) than\s+|(?:over|about|nearly|almost|around|up to)\s+|~|\+|−|-)?[$€£]?[\d٠-٩][\d٠-٩,.٫]*(\s*(%|٪)|\s+(?:trillion|billion|million|تريليونات|تريليون|مليارات|مليار|ملايين|مليون|آلاف|ألف)(?=[\s،,.]|$))?/i);
   if(!m)return{big:"",rest:cCap(v+(f.label?" "+f.label:""))};const big=m[0].trim(),rest=(v.slice(0,m.index)+v.slice(m.index+m[0].length)).replace(/\s+/g," ").trim();return{big,rest:cCap(rest||f.label||"")}}
 /* scene texts the editor changed, per piece and language; a missing key keeps the automatic text, an empty one drops the scene */
 let CINE_AUTO={};const cLang=()=>CL==="en"?"en":"ar";
