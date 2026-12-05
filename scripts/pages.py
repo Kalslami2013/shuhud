@@ -153,10 +153,10 @@ def head(title, desc, url, img, extra="", lang="ar", alt=None):
 """
 
 SC = ('<div class="sc">' + "".join(f'<a href="{e(href(x))}" target="_blank" rel="noopener me" title="{e(x.get("name") or x.get("platform"))}" aria-label="{e(x.get("name") or x.get("platform"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS.get(x.get("platform"), ICONS["web"])}"/></svg></a>' for x in socials) + "</div>") if socials else ""
-FOOT_EN = f"""<footer><div class="wrap">{SC}<a href="https://alshuhud.substack.com/" target="_blank" rel="noopener" style="display:block;margin:0 auto 14px;padding:10px 14px;max-width:560px;border:1px solid #c9921f;border-radius:12px;text-decoration:none;color:inherit;text-align:center">📬 The Shuhud weekly: one story in your inbox every week, free · <b>Subscribe</b></a>Shuhud · شهود: the world's crises told by the creatures who live them. <a href="{BASE}?lang=en">alshuhud.org</a> · <a href="{BASE}en/privacy/">Privacy</a></div></footer>
+FOOT_EN = f"""<footer><div class="wrap">{SC}<a href="https://alshuhud.substack.com/" target="_blank" rel="noopener" style="display:block;margin:0 auto 14px;padding:10px 14px;max-width:560px;border:1px solid #c9921f;border-radius:12px;text-decoration:none;color:inherit;text-align:center">📬 The Shuhud weekly: one story in your inbox every week, free · <b>Subscribe</b></a>Shuhud · شهود: Human crises, as the other species live them. <a href="{BASE}?lang=en">alshuhud.org</a> · <a href="{BASE}en/privacy/">Privacy</a></div></footer>
 </body></html>
 """
-FOOT = f"""<footer><div class="wrap">{SC}<a href="https://alshuhud.substack.com/" target="_blank" rel="noopener" style="display:block;margin:0 auto 14px;padding:10px 14px;max-width:560px;border:1px solid #c9921f;border-radius:12px;text-decoration:none;color:inherit;text-align:center">📬 نشرة شهود الأسبوعية: قصة واحدة كل أسبوع في بريدك، مجاناً · <b>اشترك</b></a>شهود · Shuhud — أزمات العالم بلسان الكائنات التي تعيشها. <a href="{BASE}">alshuhud.org</a> · <a href="{BASE}privacy/">الخصوصية</a></div></footer>
+FOOT = f"""<footer><div class="wrap">{SC}<a href="https://alshuhud.substack.com/" target="_blank" rel="noopener" style="display:block;margin:0 auto 14px;padding:10px 14px;max-width:560px;border:1px solid #c9921f;border-radius:12px;text-decoration:none;color:inherit;text-align:center">📬 نشرة شهود الأسبوعية: قصة واحدة كل أسبوع في بريدك، مجاناً · <b>اشترك</b></a>شهود · Shuhud — أزمات البشر كما تعيشها الكائنات الأخرى. <a href="{BASE}">alshuhud.org</a> · <a href="{BASE}privacy/">الخصوصية</a></div></footer>
 </body></html>
 """
 
@@ -406,7 +406,7 @@ for p in items:
     if p["id"] not in built: continue
     d = date_of(p)
     rows.append(f'<li><a href="{SHORT[p["id"]]}">{e(p["headline"])}</a><small>{p.get("animalEmoji","")} {e(p.get("animalName"))} · {nice(d) if d else ""}</small></li>')
-arch = head("كل القطع | شهود — أزمات العالم بلسان الكائنات التي تعيشها",
+arch = head("كل القطع | شهود — أزمات البشر كما تعيشها الكائنات الأخرى",
             "أرشيف قطع شهود: أزمات العالم من زاويتها البيئية بلسان الكائنات التي تعيشها، بالعربية والإنجليزية.", BASE + "p/", "", "", "ar", {"ar": BASE + "p/", "en": BASE + "en/p/", "x-default": BASE + "p/"})
 with open("p/index.html", "w", encoding="utf8") as fh:
     fh.write(arch + f'<main class="wrap"><article><h1>كل القطع</h1><div class="meta">{len(rows)} قطعة</div><ul class="list">' + "\n".join(rows) + "</ul></article></main>" + FOOT)
@@ -600,7 +600,7 @@ if en_files:
         en = p.get("en") or {}
         d = date_of(p)
         rows_en.append(f'<li><a href="{SHORT[p["id"]]}">{e(en["headline"])}</a><small>{p.get("animalEmoji","")} {e(en.get("animalName") or "")} · {nice(d, False) if d else ""}</small></li>')
-    arch_en = head("All pieces | Shuhud: the world's crises told by the creatures who live them",
+    arch_en = head("All pieces | Shuhud: Human crises, as the other species live them",
                    "The Shuhud archive: the world's crises seen through their environmental impact, told in the first person by the creatures who live them, in English and Arabic.",
                    BASE + "en/p/", "", "", "en", {"ar": BASE + "p/", "en": BASE + "en/p/", "x-default": BASE + "p/"})
     with open("en/p/index.html", "w", encoding="utf8") as fh:
